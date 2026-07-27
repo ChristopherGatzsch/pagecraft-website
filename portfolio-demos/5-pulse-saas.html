@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F1EFEE" />
+<meta name="description" content="PULSE — die Analytics-Plattform für Teams, die Klarheit wollen. Alle Tools verbinden, Reports automatisieren, schneller entscheiden. Fiktive Demo von Pagecraft." />
+<meta name="author" content="Pagecraft" />
+<meta name="color-scheme" content="light" />
+<meta property="og:title" content="PULSE — Klarheit für dein Team." />
+<meta property="og:description" content="Echtzeit-Analytics & Reporting für moderne Teams. (Fiktive Pagecraft-Demo)" />
+<meta property="og:type" content="website" />
+<meta name="robots" content="index, follow" />
+<title>PULSE — Klarheit für dein Team.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B92418'/%3E%3Cpath d='M5 18 h5 l2.5 -8 4 13 3 -9 2.5 4 h5' fill='none' stroke='%23F1EFEE' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --brand:#B92418;
+    --brand-soft:#f3ddd9;
+    --lime:#D0D142;
+    --bg:#F1EFEE;
+    --bg-soft:#F3F1EC;
+    --card:#ffffff;
+    --ink:#3D3D3D;
+    --ink-strong:#262626;
+    --ink-mute:#858585;
+    --line:#e4e0da;
+    --line-strong:#d4cfc6;
+    --status-green:#379079;
+    --beige:#CDBFA1;
+    --beige-soft:#ece3d2;
+    --radius:16px;
+    --radius-sm:11px;
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-weight:400;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.62;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  h1,h2,h3,h4{font-weight:800;color:var(--ink-strong);letter-spacing:-.018em;line-height:1.12;}
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  /* ---------- Scroll progress ---------- */
+  .progress{
+    position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;
+    transform:scaleX(0);background:var(--brand);z-index:200;will-change:transform;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:999px;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+    white-space:nowrap;
+  }
+  .btn-cta{background:var(--lime);color:#1d1d1d;box-shadow:0 1px 0 rgba(0,0,0,.04);}
+  .btn-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(176,177,40,.34);}
+  .btn-cta:active{transform:translateY(0);}
+  .btn-ghost{background:var(--card);color:var(--ink-strong);border:1px solid var(--line-strong);}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--ink-mute);}
+  .btn-dark{background:var(--ink-strong);color:#fff;}
+  .btn-dark:hover{transform:translateY(-2px);background:#000;}
+  .btn-lg{padding:15px 30px;font-size:1rem;}
+
+  /* ---------- Navbar ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(241,239,238,.82);
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease),background .3s var(--ease);
+  }
+  header.nav.scrolled{border-bottom-color:var(--line);background:rgba(241,239,238,.94);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;color:var(--ink-strong);letter-spacing:-.02em;}
+  .brand .mark{width:32px;height:32px;border-radius:9px;flex:0 0 auto;}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{font-size:.93rem;font-weight:600;color:var(--ink);position:relative;transition:color .2s;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;border-radius:2px;background:var(--brand);transition:width .25s var(--ease);}
+  .nav-links a:hover{color:var(--ink-strong);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:16px;}
+  .ghost-link{font-size:.93rem;font-weight:700;color:var(--ink);transition:color .2s;}
+  .ghost-link:hover{color:var(--brand);}
+
+  .burger{display:none;flex-direction:column;gap:5px;width:42px;height:42px;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line-strong);background:var(--card);}
+  .burger span{width:19px;height:2px;background:var(--ink-strong);border-radius:2px;transition:transform .3s var(--ease),opacity .2s var(--ease);}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;inset:68px 0 auto 0;z-index:90;
+    background:rgba(241,239,238,.98);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding:16px 28px 26px;display:none;flex-direction:column;gap:4px;
+    transform:translateY(-12px);opacity:0;transition:transform .3s var(--ease),opacity .3s var(--ease);
+  }
+  .mobile-menu.show{display:flex;transform:translateY(0);opacity:1;}
+  .mobile-menu a{padding:12px 8px;font-weight:600;font-size:1.02rem;border-radius:9px;color:var(--ink);}
+  .mobile-menu a:hover{background:var(--bg-soft);color:var(--ink-strong);}
+  .mobile-menu .btn{margin-top:10px;}
+
+  /* ---------- Section heading ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--brand);margin-bottom:15px;
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--brand);border-radius:2px;}
+  .sec-head{max-width:640px;margin:0 auto 50px;text-align:center;}
+  .sec-head .eyebrow{justify-content:center;}
+  h2.sec-h{font-size:clamp(1.85rem,4vw,2.7rem);}
+  .sec-sub{color:var(--ink);font-size:1.06rem;margin-top:16px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:78px 0 92px;}
+  .hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;}
+  .pill-badge{
+    display:inline-flex;align-items:center;gap:9px;font-size:.8rem;font-weight:700;
+    padding:7px 14px;border-radius:999px;color:var(--brand);
+    background:var(--brand-soft);margin-bottom:24px;
+  }
+  .pill-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--status-green);box-shadow:0 0 0 3px rgba(55,144,121,.2);}
+  h1.hero-h{font-size:clamp(2.4rem,5.6vw,3.85rem);line-height:1.06;}
+  h1.hero-h .u{color:var(--brand);}
+  .hero-sub{font-size:clamp(1.04rem,2vw,1.2rem);color:var(--ink);max-width:520px;margin:22px 0 32px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .hero-note{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:.88rem;color:var(--ink-mute);font-weight:600;}
+  .hero-note svg{color:var(--status-green);flex:0 0 auto;}
+
+  /* hero CSS dashboard mockup (structured, self-sizing — no absolute collapse) */
+  .hero-visual{position:relative;}
+  .px{will-change:transform;}
+  .window{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 24px 60px rgba(40,38,34,.12),0 6px 16px rgba(40,38,34,.06);
+    overflow:hidden;
+  }
+  .win-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-soft);}
+  .win-bar .tdot{width:10px;height:10px;border-radius:50%;}
+  .tdot.r{background:#e0635a;} .tdot.y{background:#e3b341;} .tdot.g{background:#5fb98a;}
+  .win-bar .crumb{margin-left:12px;font-size:.74rem;font-weight:700;color:var(--ink-mute);}
+  .win-body{padding:18px;}
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;}
+  .kpi{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:13px;}
+  .kpi .lbl{font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mute);}
+  .kpi .val{font-size:1.18rem;font-weight:800;color:var(--ink-strong);margin-top:3px;}
+  .kpi .chg{font-size:.62rem;font-weight:700;color:var(--status-green);}
+  .kpi .chg.dn{color:var(--brand);}
+  .chart-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:13px;padding:15px;}
+  .chart-box .ct{display:flex;align-items:center;justify-content:space-between;font-size:.7rem;font-weight:700;color:var(--ink-mute);margin-bottom:10px;}
+  .chart-box .ct b{color:var(--ink-strong);font-weight:800;font-size:.82rem;}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:96px;}
+  .bars i{flex:1;border-radius:5px 5px 0 0;background:var(--beige);transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ease);}
+  .bars i.hi{background:var(--brand);}
+  .reveal-in .bars i{transform:scaleY(1);}
+
+  .chip-stat{
+    position:absolute;background:var(--card);border:1px solid var(--line);border-radius:13px;
+    box-shadow:0 12px 28px rgba(40,38,34,.12);padding:11px 14px;display:flex;align-items:center;gap:11px;
+  }
+  .chip-stat .ci{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;color:#fff;}
+  .chip-stat .ct2{font-size:.64rem;color:var(--ink-mute);font-weight:700;}
+  .chip-stat .cv{font-size:.98rem;font-weight:800;color:var(--ink-strong);}
+  .chip-a{top:-22px;left:-26px;}
+  .chip-b{bottom:-20px;right:-22px;}
+
+  /* ---------- Logo strip ---------- */
+  .logos{padding:18px 0 8px;}
+  .logos p{text-align:center;font-size:.82rem;font-weight:700;color:var(--ink-mute);letter-spacing:.04em;margin-bottom:26px;}
+  .logo-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:30px 48px;}
+  .logo-row span{font-weight:800;font-size:1.05rem;color:var(--ink-mute);letter-spacing:-.01em;opacity:.78;transition:opacity .2s,color .2s;}
+  .logo-row span:hover{opacity:1;color:var(--ink);}
+
+  /* ---------- Features ---------- */
+  .features{padding:92px 0;}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .feat-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);
+  }
+  .feat-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(40,38,34,.10);border-color:var(--line-strong);}
+  .feat-card.wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;}
+  .f-ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:16px;background:var(--brand);}
+  .f-ico.dark{background:var(--ink-strong);}
+  .feat-card h3{font-size:1.12rem;margin-bottom:8px;}
+  .feat-card p{color:var(--ink);font-size:.95rem;}
+  .f-vis{margin-top:18px;}
+  .spark{width:100%;height:70px;}
+  .line-path{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s var(--ease);}
+  .reveal-in .line-path{stroke-dashoffset:0;}
+  .heat{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;}
+  .heat i{aspect-ratio:1;border-radius:3px;background:var(--line);opacity:0;transform:scale(.5);transition:opacity .5s var(--ease),transform .5s var(--ease);}
+  .reveal-in .heat i{opacity:1;transform:scale(1);}
+  .heat i.l1{background:var(--beige-soft);} .heat i.l2{background:var(--beige);} .heat i.l3{background:var(--brand);}
+  .donut{display:flex;align-items:center;gap:16px;}
+  .donut svg circle.fg{transition:stroke-dashoffset 1.3s var(--ease);}
+  .donut .dl b{font-size:1.4rem;font-weight:800;color:var(--ink-strong);display:block;}
+  .donut .dl span{color:var(--ink-mute);font-weight:600;font-size:.82rem;}
+  .stk{display:flex;align-items:flex-end;gap:7px;}
+  .stk i{flex:1;border-radius:5px 5px 0 0;background:var(--beige);}
+  .stk i.hi{background:var(--brand);}
+
+  /* ---------- Product showcase (crossfade panels via .active) ---------- */
+  .showcase{padding:88px 0;background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sc-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 34px;max-width:720px;}
+  .sc-tab{
+    padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--ink);
+    background:var(--card);border:1px solid var(--line-strong);transition:background .2s,color .2s,border-color .2s;
+  }
+  .sc-tab.active{background:var(--ink-strong);color:#fff;border-color:var(--ink-strong);}
+  .sc-stage{max-width:960px;margin:0 auto;}
+  .sc-frame{position:relative;}
+  .sc-panel{
+    position:absolute;inset:0;opacity:0;pointer-events:none;
+    transition:opacity .5s var(--ease);
+  }
+  .sc-panel.active{opacity:1;pointer-events:auto;position:relative;}
+  .panel-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;}
+  .pcard .pt{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:12px;}
+  .pcard .pbig{font-size:2rem;font-weight:800;color:var(--ink-strong);letter-spacing:-.02em;}
+  .pcard .psub{font-size:.8rem;color:var(--status-green);font-weight:700;margin-top:2px;}
+  .plist{display:grid;gap:11px;}
+  .prow{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);}
+  .prow .pi{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:0 0 auto;font-size:.78rem;font-weight:800;}
+  .prow .pn{font-size:.86rem;font-weight:700;color:var(--ink-strong);}
+  .prow .px2{font-size:.74rem;color:var(--ink-mute);}
+  .prow .ptag{margin-left:auto;font-size:.62rem;font-weight:800;padding:4px 9px;border-radius:999px;flex:0 0 auto;}
+  .ptag.ok{color:var(--status-green);background:rgba(55,144,121,.13);}
+  .ptag.crit{color:var(--brand);background:var(--brand-soft);}
+  .ptag.info{color:#6a5a36;background:var(--beige-soft);}
+  .src-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+  .src{border:1px solid var(--line);border-radius:12px;padding:14px 12px;background:var(--card);display:flex;flex-direction:column;gap:9px;}
+  .src .si{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem;}
+  .src .sn{font-size:.8rem;font-weight:700;color:var(--ink-strong);}
+  .src .sc{font-size:.66rem;font-weight:700;color:var(--status-green);display:inline-flex;align-items:center;gap:5px;}
+  .src .sc .d{width:6px;height:6px;border-radius:50%;background:var(--status-green);}
+  .sc-cap{text-align:center;margin-top:22px;color:var(--ink-mute);font-size:.9rem;font-weight:600;}
+
+  /* ---------- How it works (static steps, no pinning) ---------- */
+  .how{padding:92px 0;}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;position:relative;
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .step:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(40,38,34,.10);}
+  .step .num{
+    width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    background:var(--bg-soft);border:1px solid var(--line);color:var(--brand);font-weight:800;font-size:1.05rem;margin-bottom:18px;
+  }
+  .step h3{font-size:1.15rem;margin-bottom:8px;}
+  .step p{color:var(--ink);font-size:.95rem;}
+
+  /* ---------- Stats band (flat, no gradient) ---------- */
+  .stats{padding:14px 0 92px;}
+  .stats-inner{background:var(--ink-strong);color:#fff;border-radius:22px;padding:52px 40px;}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center;}
+  .stat .big{font-size:clamp(2rem,4.6vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff;}
+  .stat .big .suf{color:var(--lime);}
+  .stat .cap{margin-top:10px;color:#c7c2ba;font-size:.92rem;font-weight:600;}
+
+  /* ---------- Integrations ---------- */
+  .integ{padding:92px 0;background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .integ-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+  .icell{
+    aspect-ratio:1/.78;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease);
+  }
+  .icell:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(40,38,34,.09);border-color:var(--line-strong);}
+  .icell .il{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.9rem;}
+  .icell .iname{font-size:.78rem;font-weight:700;color:var(--ink);}
+  .integ-more{text-align:center;margin-top:30px;color:var(--ink-mute);font-size:.94rem;font-weight:600;}
+  .integ-more a{color:var(--brand);font-weight:800;}
+
+  /* ---------- Pricing ---------- */
+  .pricing{padding:92px 0;}
+  .toggle-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 44px;flex-wrap:wrap;}
+  .toggle-wrap span{font-weight:700;font-size:.94rem;color:var(--ink-mute);transition:color .2s;}
+  .toggle-wrap span.active{color:var(--ink-strong);}
+  .toggle{width:54px;height:30px;border-radius:999px;background:var(--line-strong);position:relative;transition:background .3s var(--ease);}
+  .toggle.on{background:var(--brand);}
+  .toggle .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .3s var(--ease);}
+  .toggle.on .knob{transform:translateX(24px);}
+  .save-pill{font-size:.7rem;font-weight:800;color:#5a5b1a;background:rgba(208,209,66,.34);padding:4px 9px;border-radius:999px;}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;}
+  .plan{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;
+    display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .plan:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(40,38,34,.10);}
+  .plan.featured{border:2px solid var(--brand);box-shadow:0 18px 46px rgba(185,36,24,.14);}
+  .plan .pop{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--brand);color:#fff;margin-bottom:14px;}
+  .plan .pname{font-size:1.12rem;font-weight:800;color:var(--ink-strong);}
+  .plan .pdesc{font-size:.88rem;margin:6px 0 18px;color:var(--ink-mute);}
+  .plan .price{font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink-strong);}
+  .plan .price .per{font-size:.9rem;font-weight:600;color:var(--ink-mute);}
+  .plan .price-note{font-size:.8rem;color:var(--ink-mute);margin-top:6px;min-height:18px;}
+  .plan ul{margin:22px 0 24px;display:grid;gap:11px;}
+  .plan li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;color:var(--ink);}
+  .plan li svg{flex:0 0 auto;margin-top:3px;color:var(--status-green);}
+  .plan .btn{margin-top:auto;width:100%;}
+  .price-foot{text-align:center;margin-top:32px;color:var(--ink-mute);font-size:.92rem;}
+  .price-foot svg{vertical-align:-3px;margin-right:6px;color:var(--status-green);}
+
+  /* ---------- Testimonials ---------- */
+  .testi{padding:88px 0;background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .quote{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;}
+  .stars{display:flex;gap:3px;margin-bottom:14px;color:var(--brand);font-size:1rem;letter-spacing:2px;}
+  .quote p{font-size:1rem;color:var(--ink);line-height:1.62;margin-bottom:20px;}
+  .who{display:flex;align-items:center;gap:12px;margin-top:auto;}
+  .ava{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.92rem;flex:0 0 auto;}
+  .who .nm{font-weight:800;font-size:.9rem;color:var(--ink-strong);}
+  .who .rl{font-size:.78rem;color:var(--ink-mute);}
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:92px 0;}
+  .faq-list{max-width:760px;margin:0 auto;display:grid;gap:12px;}
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;transition:box-shadow .3s var(--ease),border-color .3s var(--ease);}
+  .faq-item.open{box-shadow:0 12px 30px rgba(40,38,34,.08);border-color:var(--line-strong);}
+  .faq-q{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;font-weight:700;font-size:1.02rem;color:var(--ink-strong);}
+  .faq-q .ic{flex:0 0 auto;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--bg-soft);color:var(--brand);transition:transform .3s var(--ease),background .3s var(--ease),color .3s;}
+  .faq-item.open .faq-q .ic{transform:rotate(45deg);background:var(--brand);color:#fff;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease);}
+  .faq-a p{padding:0 22px 22px;color:var(--ink);font-size:.96rem;}
+
+  /* ---------- Final CTA ---------- */
+  .cta{padding:24px 0 92px;}
+  .cta-inner{
+    border-radius:24px;padding:64px 40px;text-align:center;color:#fff;
+    background:var(--ink-strong);position:relative;overflow:hidden;
+  }
+  .cta-inner h2{font-size:clamp(1.9rem,4.4vw,2.8rem);color:#fff;}
+  .cta-inner p{font-size:1.08rem;color:#c7c2ba;margin:16px auto 30px;max-width:520px;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .cta-inner .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.34);}
+  .cta-inner .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+  .cta-note{margin-top:20px;font-size:.88rem;color:#a8a39b;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--bg-soft);border-top:1px solid var(--line);padding:56px 0 30px;color:var(--ink);}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;}
+  .foot-brand .brand{margin-bottom:12px;}
+  .foot-brand p{font-size:.9rem;max-width:280px;color:var(--ink-mute);}
+  .foot-col h4{font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px;color:var(--ink-strong);}
+  .foot-col a{display:block;font-size:.9rem;padding:5px 0;color:var(--ink);transition:color .2s;}
+  .foot-col a:hover{color:var(--brand);}
+  .pc-foot{margin-top:46px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;}
+  .pc-made{display:flex;align-items:center;gap:11px;}
+  .pc-made .pc-txt{font-size:.86rem;color:var(--ink);}
+  .pc-made .pc-txt b{color:var(--ink-strong);font-weight:800;}
+  .pc-made a{color:var(--brand);font-weight:700;}
+  .pc-links{display:flex;align-items:center;gap:18px;font-size:.86rem;}
+  .pc-links a{color:var(--ink);font-weight:700;}
+  .pc-links a:hover{color:var(--brand);}
+  .disclaimer{margin-top:18px;font-size:.78rem;color:var(--ink-mute);line-height:1.6;max-width:880px;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s var(--ease),transform .65s var(--ease);}
+  .reveal.reveal-in{opacity:1;transform:none;}
+  .reveal[data-d="1"]{transition-delay:.07s;}
+  .reveal[data-d="2"]{transition-delay:.14s;}
+  .reveal[data-d="3"]{transition-delay:.21s;}
+  .reveal[data-d="4"]{transition-delay:.28s;}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:980px){
+    .nav-links,.nav-cta .ghost-link,.nav-cta .btn-cta{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;gap:50px;}
+    .hero-visual{max-width:480px;margin:0 auto;width:100%;}
+    .feat-grid{grid-template-columns:repeat(2,1fr);}
+    .feat-card.wide{grid-column:span 2;}
+    .steps{grid-template-columns:1fr;max-width:460px;margin:0 auto;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:34px 20px;}
+    .integ-grid{grid-template-columns:repeat(4,1fr);}
+    .price-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto;}
+    .plan.featured{order:-1;}
+    .testi-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto;}
+    .panel-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px;}
+    .feat-grid{grid-template-columns:1fr;}
+    .feat-card.wide{grid-column:span 1;grid-template-columns:1fr;}
+    .integ-grid{grid-template-columns:repeat(3,1fr);}
+    .stats-grid{grid-template-columns:1fr;}
+    .stats-inner{padding:38px 24px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .chip-a,.chip-b{display:none;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important;scroll-behavior:auto !important;transition:none !important;}
+    .reveal{opacity:1 !important;transform:none !important;}
+    .px{transform:none !important;}
+    .bars i{transform:scaleY(1) !important;}
+    .heat i{opacity:1 !important;transform:none !important;}
+    .line-path{stroke-dashoffset:0 !important;}
+    .sc-panel{position:relative;opacity:1 !important;pointer-events:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="PULSE Startseite">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#B92418"/>
+        <path d="M5 18 h5 l2.5 -8 4 13 3 -9 2.5 4 h5" fill="none" stroke="#F1EFEE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      PULSE
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#features">Funktionen</a>
+      <a href="#product">Produkt</a>
+      <a href="#how">So funktioniert's</a>
+      <a href="#pricing">Preise</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <button type="button" class="ghost-link">Anmelden</button>
+      <a href="#pricing" class="btn btn-cta">Kostenlos starten</a>
+      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features">Funktionen</a>
+  <a href="#product">Produkt</a>
+  <a href="#how">So funktioniert's</a>
+  <a href="#pricing">Preise</a>
+  <a href="#faq">FAQ</a>
+  <button type="button" class="ghost-link">Anmelden</button>
+  <a href="#pricing" class="btn btn-cta">Kostenlos starten</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill-badge reveal"><span class="dot"></span> Neu · KI-Anomalie-Erkennung in Echtzeit</span>
+      <h1 class="hero-h reveal" data-d="1">Klarheit für dein Team — <span class="u">in Echtzeit.</span></h1>
+      <p class="hero-sub reveal" data-d="2">PULSE verbindet all eure Tools, verwandelt rohe Daten in klare Antworten und automatisiert Reports, die ihr sonst von Hand gebaut hättet. Eine Plattform. Volle Übersicht.</p>
+      <div class="hero-actions reveal" data-d="3">
+        <a href="#pricing" class="btn btn-cta btn-lg">Kostenlos starten
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#product" class="btn btn-ghost btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Produkt ansehen
+        </a>
+      </div>
+      <div class="hero-note reveal" data-d="4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        14 Tage gratis · keine Kreditkarte · in 2 Minuten startklar
+      </div>
+    </div>
+
+    <!-- HERO VISUAL: self-sizing structured CSS mockup (no absolute-collapse) -->
+    <div class="hero-visual reveal" data-d="2">
+      <div class="window px" data-speed="0.03">
+        <div class="win-bar">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span class="crumb">app.pulse.demo / uebersicht</span>
+        </div>
+        <div class="win-body">
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">Aktive Nutzer</div><div class="val">18.240</div><div class="chg">+12,4 %</div></div>
+            <div class="kpi"><div class="lbl">Umsatz</div><div class="val">94,7k €</div><div class="chg">+8,1 %</div></div>
+            <div class="kpi"><div class="lbl">Abbruchrate</div><div class="val">2,3 %</div><div class="chg dn">-0,6 %</div></div>
+          </div>
+          <div class="chart-box">
+            <div class="ct"><span>Wochenverlauf</span><b>+24 % ggü. Vorwoche</b></div>
+            <div class="bars">
+              <i style="height:46%"></i><i style="height:60%"></i><i style="height:38%"></i>
+              <i style="height:72%"></i><i style="height:54%"></i><i class="hi" style="height:92%"></i>
+              <i style="height:68%"></i><i style="height:80%"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chip-stat chip-a px" data-speed="-0.08">
+        <div class="ci" style="background:var(--status-green)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg>
+        </div>
+        <div><div class="ct2">Conversion</div><div class="cv">+19,2 %</div></div>
+      </div>
+      <div class="chip-stat chip-b px" data-speed="0.1">
+        <div class="ci" style="background:var(--brand)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        </div>
+        <div><div class="ct2">Alert gelöst</div><div class="cv">in 4 Min.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<section class="logos">
+  <div class="wrap">
+    <p>Vertraut von schnell wachsenden Teams — fiktive Beispielkunden</p>
+    <div class="logo-row reveal">
+      <span>Nordwind</span><span>Lumio</span><span>Frachtbar</span><span>Kollektiv 9</span><span>Helia</span><span>Trasto</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Funktionen</span>
+      <h2 class="sec-h">Alles, um aus Daten Entscheidungen zu machen</h2>
+      <p class="sec-sub">Kein Tool-Wirrwarr mehr. PULSE buendelt Kennzahlen, Trends und Warnsignale an einem klaren Ort.</p>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-card wide reveal">
+        <div>
+          <div class="f-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+          </div>
+          <h3>Live-Dashboards ohne Code</h3>
+          <p>Zieh Kennzahlen per Drag &amp; Drop zusammen. Jede Zahl aktualisiert sich in Echtzeit — ohne dass jemand einen Report exportieren muss.</p>
+        </div>
+        <div class="f-vis">
+          <svg class="spark" viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true">
+            <polyline class="line-path" points="0,55 40,48 80,52 120,32 160,38 200,18 240,26 280,10 320,16" fill="none" stroke="#B92418" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="feat-card reveal" data-d="1">
+        <div class="f-ico dark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v4H4zM4 18h16"/></svg>
+        </div>
+        <h3>Automatische Reports</h3>
+        <p>Wochen- und Monatsberichte landen puenktlich im Postfach deines Teams — fertig formatiert.</p>
+        <div class="f-vis donut">
+          <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
+            <circle cx="37" cy="37" r="30" fill="none" stroke="#e4e0da" stroke-width="9"/>
+            <circle class="fg" cx="37" cy="37" r="30" fill="none" stroke="#379079" stroke-width="9" stroke-linecap="round" stroke-dasharray="188.4" stroke-dashoffset="56" transform="rotate(-90 37 37)"/>
+          </svg>
+          <div class="dl"><b>70 %</b><span>weniger Handarbeit</span></div>
+        </div>
+      </div>
+
+      <div class="feat-card reveal" data-d="2">
+        <div class="f-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.6L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.6-.4z"/></svg>
+        </div>
+        <h3>KI-Anomalie-Alerts</h3>
+        <p>PULSE erkennt ungewoehnliche Ausschlaege und meldet sie, bevor sie zum Problem werden.</p>
+        <div class="f-vis">
+          <div class="heat" aria-hidden="true">
+            <i class="l1"></i><i></i><i class="l2"></i><i></i><i class="l1"></i><i class="l3"></i><i></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i class="l2"></i>
+            <i></i><i class="l2"></i><i></i><i class="l1"></i><i class="l3"></i><i></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i class="l2"></i><i></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-card reveal" data-d="1">
+        <div class="f-ico dark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M15 20c0-2 2-3.4 4-3.4"/></svg>
+        </div>
+        <h3>Geteilte Teamansicht</h3>
+        <p>Alle sehen dieselben Zahlen. Schluss mit Versionschaos in der Tabelle.</p>
+      </div>
+
+      <div class="feat-card wide reveal" data-d="2">
+        <div>
+          <div class="f-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+          </div>
+          <h3>40+ Integrationen</h3>
+          <p>Verbinde Datenquellen, Zahlungsanbieter und Support-Tools in wenigen Klicks. Keine Schnittstellen-Bastelei.</p>
+        </div>
+        <div class="f-vis">
+          <div class="stk" style="height:88px">
+            <i style="height:40%"></i><i style="height:62%"></i><i class="hi" style="height:85%"></i><i style="height:54%"></i><i style="height:70%"></i><i style="height:48%"></i><i class="hi" style="height:92%"></i><i style="height:64%"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT SHOWCASE (crossfade panels) -->
+<section class="showcase" id="product">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Produkt</span>
+      <h2 class="sec-h">Ein Blick — und du weisst, woran du bist</h2>
+      <p class="sec-sub">Drei Ansichten, dieselbe Quelle. Wechsle zwischen Übersicht, Datenquellen und Alerts.</p>
+    </div>
+
+    <div class="sc-tabs reveal" role="tablist">
+      <button class="sc-tab active" data-panel="0" role="tab">Dashboard</button>
+      <button class="sc-tab" data-panel="1" role="tab">Datenquellen</button>
+      <button class="sc-tab" data-panel="2" role="tab">Alerts</button>
+    </div>
+
+    <div class="sc-stage reveal" data-d="1">
+      <div class="sc-frame">
+        <!-- Panel 0: dashboard -->
+        <div class="sc-panel active" data-panel="0">
+          <div class="panel-grid">
+            <div class="pcard">
+              <div class="pt">Umsatz · letzte 8 Wochen</div>
+              <div class="pbig">512.480 €</div>
+              <div class="psub">+18,4 % im Quartal</div>
+              <div class="stk" style="height:150px;margin-top:14px">
+                <i style="height:44%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:72%"></i><i style="height:60%"></i><i class="hi" style="height:90%"></i><i style="height:74%"></i><i style="height:84%"></i>
+              </div>
+            </div>
+            <div class="plist">
+              <div class="pcard" style="padding:16px"><div class="pt">Aktive Nutzer</div><div class="pbig" style="font-size:1.5rem">18.240</div><div class="psub">+12,4 %</div></div>
+              <div class="pcard" style="padding:16px"><div class="pt">Conversion</div><div class="pbig" style="font-size:1.5rem">3,9 %</div><div class="psub">+0,4 pp</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1: sources -->
+        <div class="sc-panel" data-panel="1">
+          <div class="src-grid">
+            <div class="src"><div class="si" style="background:var(--brand)">DB</div><div class="sn">Postgres</div><div class="sc"><span class="d"></span>verbunden</div></div>
+            <div class="src"><div class="si" style="background:var(--ink-strong)">Za</div><div class="sn">Zahlungen</div><div class="sc"><span class="d"></span>verbunden</div></div>
+            <div class="src"><div class="si" style="background:var(--status-green)">An</div><div class="sn">Web-Analytics</div><div class="sc"><span class="d"></span>verbunden</div></div>
+            <div class="src"><div class="si" style="background:var(--beige)">CS</div><div class="sn">Support-Tickets</div><div class="sc"><span class="d"></span>verbunden</div></div>
+            <div class="src"><div class="si" style="background:var(--brand)">CR</div><div class="sn">CRM</div><div class="sc"><span class="d"></span>verbunden</div></div>
+            <div class="src"><div class="si" style="background:var(--ink-strong)">Sh</div><div class="sn">Shop</div><div class="sc"><span class="d"></span>verbunden</div></div>
+          </div>
+        </div>
+
+        <!-- Panel 2: alerts -->
+        <div class="sc-panel" data-panel="2">
+          <div class="plist">
+            <div class="prow">
+              <div class="pi" style="background:var(--brand)">!</div>
+              <div><div class="pn">Abbruchrate im Checkout gestiegen</div><div class="px2">Schritt „Zahlung" · +2,1 pp seit gestern</div></div>
+              <span class="ptag crit">Kritisch</span>
+            </div>
+            <div class="prow">
+              <div class="pi" style="background:var(--status-green)">✓</div>
+              <div><div class="pn">Ladezeit wieder im Zielbereich</div><div class="px2">Median 0,9 s · automatisch gelöst</div></div>
+              <span class="ptag ok">Gelöst</span>
+            </div>
+            <div class="prow">
+              <div class="pi" style="background:var(--beige)">i</div>
+              <div><div class="pn">Neuer Traffic-Peak erkannt</div><div class="px2">Quelle: Newsletter · +340 Sitzungen</div></div>
+              <span class="ptag info">Hinweis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sc-cap">Beispielhafte Oberflaeche — fiktive Demo-Daten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS (static, no pinning) -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">So funktioniert's</span>
+      <h2 class="sec-h">In drei Schritten startklar</h2>
+      <p class="sec-sub">Kein Onboarding-Marathon. Verbinden, einrichten, loslegen.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" data-d="1">
+        <div class="num">1</div>
+        <h3>Quellen verbinden</h3>
+        <p>Wähle aus 40+ Integrationen und verknüpfe deine Tools per Klick. PULSE synchronisiert automatisch.</p>
+      </div>
+      <div class="step reveal" data-d="2">
+        <div class="num">2</div>
+        <h3>Dashboard bauen</h3>
+        <p>Stelle dir die Kennzahlen zusammen, die wirklich zaehlen — per Drag &amp; Drop, ganz ohne Code.</p>
+      </div>
+      <div class="step reveal" data-d="3">
+        <div class="num">3</div>
+        <h3>Automatisch informiert</h3>
+        <p>Reports und Alerts laufen von selbst. Du bekommst Antworten, statt Tabellen zu pflegen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-inner reveal">
+      <div class="stats-grid">
+        <div class="stat"><div class="big" data-count="2400"><span>2.400</span><span class="suf">+</span></div><div class="cap">Teams nutzen PULSE</div></div>
+        <div class="stat"><div class="big" data-count="40"><span>40</span><span class="suf">+</span></div><div class="cap">Integrationen</div></div>
+        <div class="stat"><div class="big"><span>99,9</span><span class="suf"> %</span></div><div class="cap">Verfügbarkeit</div></div>
+        <div class="stat"><div class="big" data-count="70"><span>70</span><span class="suf"> %</span></div><div class="cap">weniger Handarbeit</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="integ">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Integrationen</span>
+      <h2 class="sec-h">Verbindet sich mit deinem Stack</h2>
+      <p class="sec-sub">Fiktive Beispiel-Integrationen — Demo ohne echte Markenbindung.</p>
+    </div>
+    <div class="integ-grid reveal">
+      <div class="icell"><div class="il" style="background:var(--brand)">Pg</div><div class="iname">Postgres</div></div>
+      <div class="icell"><div class="il" style="background:var(--ink-strong)">Za</div><div class="iname">Zahlungen</div></div>
+      <div class="icell"><div class="il" style="background:var(--status-green)">An</div><div class="iname">Analytics</div></div>
+      <div class="icell"><div class="il" style="background:var(--beige)">Cr</div><div class="iname">CRM</div></div>
+      <div class="icell"><div class="il" style="background:var(--brand)">Sh</div><div class="iname">Shop</div></div>
+      <div class="icell"><div class="il" style="background:var(--ink-strong)">Su</div><div class="iname">Support</div></div>
+      <div class="icell"><div class="il" style="background:var(--status-green)">Ma</div><div class="iname">Mailer</div></div>
+      <div class="icell"><div class="il" style="background:var(--beige)">Ch</div><div class="iname">Chat</div></div>
+      <div class="icell"><div class="il" style="background:var(--brand)">Cl</div><div class="iname">Cloud</div></div>
+      <div class="icell"><div class="il" style="background:var(--ink-strong)">Bi</div><div class="iname">Billing</div></div>
+      <div class="icell"><div class="il" style="background:var(--status-green)">Fo</div><div class="iname">Formulare</div></div>
+      <div class="icell"><div class="il" style="background:var(--beige)">Ap</div><div class="iname">API</div></div>
+    </div>
+    <p class="integ-more">… und 28 weitere. <button type="button">Alle Integrationen ansehen →</button></p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Preise</span>
+      <h2 class="sec-h">Faire Preise, mitwachsend</h2>
+      <p class="sec-sub">Starte gratis. Upgrade, wenn dein Team waechst. Beispielpreise einer fiktiven Demo.</p>
+    </div>
+
+    <div class="toggle-wrap reveal">
+      <span id="lblM" class="active">Monatlich</span>
+      <button class="toggle" id="billToggle" aria-label="Abrechnung umschalten"><span class="knob"></span></button>
+      <span id="lblY">Jaehrlich</span>
+      <span class="save-pill">2 Monate gratis</span>
+    </div>
+
+    <div class="price-grid">
+      <div class="plan reveal" data-d="1">
+        <div class="pname">Start</div>
+        <div class="pdesc">Für kleine Teams, die loslegen.</div>
+        <div class="price"><span data-m="0" data-y="0">0</span> €<span class="per">/Monat</span></div>
+        <div class="price-note">Für immer kostenlos</div>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 3 Dashboards</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 5 Integrationen</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 7 Tage Datenhistorie</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> E-Mail-Support</li>
+        </ul>
+        <button type="button" class="btn btn-ghost">Kostenlos starten</button>
+      </div>
+
+      <div class="plan featured reveal" data-d="2">
+        <div class="pop">Beliebt</div>
+        <div class="pname">Team</div>
+        <div class="pdesc">Für wachsende Teams mit mehr Bedarf.</div>
+        <div class="price"><span data-m="29" data-y="24">29</span> €<span class="per">/Nutzer · Monat</span></div>
+        <div class="price-note" id="teamNote">monatlich abgerechnet</div>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Unbegrenzte Dashboards</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Alle 40+ Integrationen</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> KI-Anomalie-Alerts</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Automatische Reports</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Prioritaets-Support</li>
+        </ul>
+        <button type="button" class="btn btn-cta">14 Tage testen</button>
+      </div>
+
+      <div class="plan reveal" data-d="3">
+        <div class="pname">Enterprise</div>
+        <div class="pdesc">Für Organisationen mit hohen Anforderungen.</div>
+        <div class="price">Individuell</div>
+        <div class="price-note">nach Bedarf</div>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> SSO &amp; SCIM</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Rollen &amp; Rechte</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Unbegrenzte Historie</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Persönlicher Ansprechpartner</li>
+        </ul>
+        <button type="button" class="btn btn-dark">Vertrieb kontaktieren</button>
+      </div>
+    </div>
+    <p class="price-foot">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+      30 Tage Geld-zurück-Garantie · jederzeit kuendbar
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Kunden</span>
+      <h2 class="sec-h">Teams, die nicht mehr raten</h2>
+      <p class="sec-sub">Fiktive Stimmen einer Demo — frei erfunden.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="quote reveal" data-d="1">
+        <div class="stars" aria-label="5 von 5">★★★★★</div>
+        <p>„Wir haben Reports frueher von Hand gebaut. Jetzt sind sie montags um neun fertig im Postfach. Das spart uns jede Woche Stunden."</p>
+        <div class="who"><div class="ava" style="background:var(--brand)">LK</div><div><div class="nm">Lena Kortig</div><div class="rl">Head of Ops, Nordwind (fiktiv)</div></div></div>
+      </div>
+      <div class="quote reveal" data-d="2">
+        <div class="stars" aria-label="5 von 5">★★★★★</div>
+        <p>„Der Anomalie-Alert hat uns einen Checkout-Fehler gemeldet, bevor ein Kunde sich beschwert hat. Allein das war den Wechsel wert."</p>
+        <div class="who"><div class="ava" style="background:var(--status-green)">MR</div><div><div class="nm">Marek Rauh</div><div class="rl">CTO, Lumio (fiktiv)</div></div></div>
+      </div>
+      <div class="quote reveal" data-d="3">
+        <div class="stars" aria-label="5 von 5">★★★★★</div>
+        <p>„Endlich schauen alle auf dieselben Zahlen. Die Diskussionen drehen sich um Entscheidungen, nicht mehr um die richtige Tabelle."</p>
+        <div class="who"><div class="ava" style="background:var(--ink-strong)">SV</div><div><div class="nm">Sophie Vogt</div><div class="rl">Gruenderin, Helia (fiktiv)</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-h">Haeufige Fragen</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">Wie lange dauert die Einrichtung?<span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Die meisten Teams sind in unter zehn Minuten startklar. Quelle verbinden, Dashboard zusammenstellen, fertig — ganz ohne technische Vorkenntnisse.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Brauche ich eine Kreditkarte für den Test?<span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Nein. Der 14-Tage-Test laeuft ohne Zahlungsdaten und endet automatisch — es wird nichts abgebucht.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Sind meine Daten sicher?<span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>In dieser fiktiven Demo werden keine echten Daten verarbeitet. Ein reales Produkt wuerde Verschlüsselung, Zugriffsrollen und EU-Hosting beschreiben.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Kann ich jederzeit kuendigen?<span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Ja. Kostenpflichtige Plaene sind monatlich kuendbar — kein Mindestvertrag, keine Kuendigungsfrist.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-inner reveal">
+      <h2>Bereit, zu sehen, was wirklich passiert?</h2>
+      <p>Starte kostenlos und hab in wenigen Minuten dein erstes Live-Dashboard.</p>
+      <div class="cta-actions">
+        <button type="button" class="btn btn-cta btn-lg">Kostenlos starten</button>
+        <a href="mailto:hallo@pulse.demo" class="btn btn-ghost btn-lg">Demo anfragen</a>
+      </div>
+      <p class="cta-note">14 Tage gratis · keine Kreditkarte · jederzeit kuendbar</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand" aria-label="PULSE">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#B92418"/>
+            <path d="M5 18 h5 l2.5 -8 4 13 3 -9 2.5 4 h5" fill="none" stroke="#F1EFEE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          PULSE
+        </a>
+        <p>Die Analytics-Plattform für Teams, die Klarheit statt Tabellenchaos wollen. Eine fiktive Demo.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Produkt</h4>
+        <a href="#features">Funktionen</a>
+        <a href="#product">Produkt</a>
+        <a href="#pricing">Preise</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h4>Unternehmen</h4>
+        <button type="button">Über uns</button>
+        <button type="button">Blog</button>
+        <button type="button">Karriere</button>
+        <a href="mailto:hallo@pulse.demo">Kontakt</a>
+      </div>
+      <div class="foot-col">
+        <h4>Rechtliches</h4>
+        <button type="button">Impressum</button>
+        <button type="button">Datenschutz</button>
+        <button type="button">AGB</button>
+      </div>
+    </div>
+
+    <div class="pc-foot">
+      <div class="pc-made">
+        <svg viewBox="0 0 44 42" width="30" height="29" aria-hidden="true">
+          <rect x="6" y="0" width="28" height="30" rx="5" fill="#C28E2A" opacity="0.1"/>
+          <rect x="6" y="0" width="28" height="30" rx="5" fill="none" stroke="#C28E2A" stroke-width="2"/>
+          <text x="20" y="21.5" text-anchor="middle" fill="#B07D1F" font-family="'DM Serif Display','Georgia',serif" font-size="21">P</text>
+          <rect x="0" y="6" width="28" height="30" rx="5" fill="none" stroke="#C28E2A" stroke-width="2"/>
+          <circle cx="34" cy="29" r="3.4" fill="#C8341C"/>
+        </svg>
+        <div class="pc-txt">Konzipiert &amp; gestaltet von <b>Pagecraft</b> — <a href="https://page-craft.de" target="_blank" rel="noopener">page-craft.de</a><br>
+        &copy; <span id="yr">2026</span> PULSE (fiktive Demo)</div>
+      </div>
+      <div class="pc-links">
+        <a href="../portfolio.html">&larr; Alle Referenzen</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Hinweis: PULSE ist eine frei erfundene Marke für eine Design-Referenz von Pagecraft. Alle Namen, Kunden, Logos, Zitate, Kennzahlen, Preise und Kontaktdaten (z. B. <em>hallo@pulse.demo</em>, <em>app.pulse.demo</em>) sind fiktiv und dienen ausschließlich Demonstrationszwecken. Es besteht kein echtes Produkt, kein realer Anbieter und keine Telefonnummer.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var richMotion = !reduce && window.matchMedia("(hover:hover)").matches && window.innerWidth > 880;
+
+  /* year */
+  var yr = document.getElementById("yr");
+  if(yr) yr.textContent = new Date().getFullYear();
+
+  /* nav scrolled + progress bar */
+  var nav = document.getElementById("nav");
+  var prog = document.getElementById("progress");
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if(nav) nav.classList.toggle("scrolled", y > 8);
+    if(prog){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.transform = "scaleX(" + (h > 0 ? Math.min(y/h,1) : 0) + ")";
+    }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* burger / mobile menu */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  if(burger && menu){
+    burger.addEventListener("click", function(){
+      var open = menu.classList.toggle("show");
+      burger.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    menu.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){
+        menu.classList.remove("show");
+        burger.classList.remove("open");
+        burger.setAttribute("aria-expanded","false");
+      });
+    });
+  }
+
+  /* reveal on scroll */
+  var reveals = [].slice.call(document.querySelectorAll(".reveal"));
+  if("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("reveal-in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.16, rootMargin:"0px 0px -8% 0px"});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("reveal-in"); });
+  }
+
+  /* count up stats (final value kept as static fallback) */
+  function runCount(){
+    document.querySelectorAll(".big[data-count]").forEach(function(el){
+      var target = parseFloat(el.getAttribute("data-count"));
+      var numSpan = el.querySelector("span:first-child");
+      if(!numSpan) return;
+      var finalText = numSpan.textContent;
+      if(reduce) return;
+      var start = null, dur = 1300;
+      function frame(t){
+        if(start === null) start = t;
+        var p = Math.min((t - start)/dur, 1);
+        var ease = 1 - Math.pow(1 - p, 3);
+        var v = Math.round(target * ease);
+        numSpan.textContent = v.toLocaleString("de-DE");
+        if(p < 1) requestAnimationFrame(frame);
+        else numSpan.textContent = finalText;
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  var statsEl = document.querySelector(".stats-inner");
+  if(statsEl && "IntersectionObserver" in window && !reduce){
+    var io2 = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ runCount(); io2.disconnect(); } });
+    }, {threshold:.4});
+    io2.observe(statsEl);
+  }
+
+  /* product showcase tabs (discrete .active class -> CSS opacity crossfade) */
+  var tabs = [].slice.call(document.querySelectorAll(".sc-tab"));
+  var panels = [].slice.call(document.querySelectorAll(".sc-panel"));
+  var current = 0, autoTimer = null;
+  function showPanel(i){
+    current = i;
+    tabs.forEach(function(t,k){ t.classList.toggle("active", k===i); });
+    panels.forEach(function(p,k){ p.classList.toggle("active", k===i); });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click", function(){ showPanel(i); restartAuto(); });
+  });
+  function restartAuto(){
+    if(autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+    if(reduce || panels.length < 2) return;
+    autoTimer = setInterval(function(){ showPanel((current+1) % panels.length); }, 4200);
+  }
+  restartAuto();
+
+  /* pricing toggle */
+  var billToggle = document.getElementById("billToggle");
+  var lblM = document.getElementById("lblM"), lblY = document.getElementById("lblY");
+  var teamNote = document.getElementById("teamNote");
+  if(billToggle){
+    billToggle.addEventListener("click", function(){
+      var yearly = billToggle.classList.toggle("on");
+      if(lblM) lblM.classList.toggle("active", !yearly);
+      if(lblY) lblY.classList.toggle("active", yearly);
+      document.querySelectorAll(".price span[data-m]").forEach(function(s){
+        s.textContent = yearly ? s.getAttribute("data-y") : s.getAttribute("data-m");
+      });
+      if(teamNote) teamNote.textContent = yearly ? "jaehrlich abgerechnet · 2 Monate gratis" : "monatlich abgerechnet";
+    });
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      a.style.maxHeight = open ? (a.scrollHeight + "px") : "0px";
+    });
+  });
+
+  /* continuous lerp parallax (translate3d) — no scroll hijack */
+  if(richMotion){
+    var pxEls = [].slice.call(document.querySelectorAll(".px")).map(function(el){
+      return { el: el, speed: parseFloat(el.getAttribute("data-speed")) || 0, cur: 0 };
+    });
+    var running = true;
+    function loop(){
+      var y = window.pageYOffset || 0;
+      pxEls.forEach(function(o){
+        var tgt = y * o.speed;
+        o.cur += (tgt - o.cur) * 0.08;
+        o.el.style.transform = "translate3d(0," + o.cur.toFixed(2) + "px,0)";
+      });
+      if(running) requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* smooth anchor, guard empty # */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if(id === "#" || id.length < 2){ e.preventDefault(); return; }
+      var t = document.querySelector(id);
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"}); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

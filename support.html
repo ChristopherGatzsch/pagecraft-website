@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta name="generator" content="PageCraft engine 2026">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Support — Pagecraft</title>
+<meta name="description" content="Support & Hilfe von Pagecraft — Problem melden, Ticket einreichen. Wir kümmern uns und antworten per E-Mail." />
+<link rel="canonical" href="https://page-craft.de/support.html" />
+<meta property="og:title" content="Support — Pagecraft" />
+<meta property="og:description" content="Support & Hilfe von Pagecraft — Problem melden, Ticket einreichen. Wir kümmern uns und antworten per E-Mail." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://page-craft.de/support.html" />
+<meta property="og:site_name" content="PageCraft" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:image" content="https://page-craft.de/favicon-512.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link href="https://fonts.bunny.net/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0B0F1A" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#FAFBFD" media="(prefers-color-scheme: light)" />
+<link rel="stylesheet" href="styles.css?v=12">
+<script src="theme-init.js?v=2"></script>
+<style>
+  .sup-form{max-width:680px}
+  .sup-form .field{margin-bottom:16px}
+  .sup-form label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  /* 16px: darunter zoomt iOS beim Antippen ins Feld und kommt nicht zurueck (21.07.2026) */
+  .sup-form input[type=text],.sup-form input[type=email],.sup-form select,.sup-form textarea{
+    width:100%;padding:12px 13px;border:1px solid var(--border,#d9d9e3);border-radius:8px;
+    background:var(--bg-secondary,#fff);color:var(--text-primary,#111);font-size:16px;font-family:inherit}
+  .sup-form textarea{min-height:140px;resize:vertical}
+  .sup-type{display:flex;gap:12px;flex-wrap:wrap}
+  .sup-type label{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;
+    border:1px solid var(--border,#d9d9e3);border-radius:8px;padding:10px 16px;flex:1;min-width:200px}
+  .sup-consent{display:flex;gap:12px;align-items:center;font-size:13.5px;line-height:1.5;margin:6px 0 18px}
+  /* Zustimmungskaestchen war 13x13 px - auf dem Handy kaum zu treffen (21.07.2026) */
+  .sup-consent input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand,#1E3A8A)}
+  .sup-type input[type=radio]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brand,#1E3A8A)}
+  @media (pointer:coarse),(max-width:1024px){
+    .sup-type label{min-height:44px}
+    .sup-form .field label{padding:2px 0}
+  }
+  .sup-status{display:none;margin:14px 0;padding:12px 14px;border-radius:8px;font-size:14px}
+  .sup-status.ok{display:block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+  .sup-status.err{display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+  .legal-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+  .legal-card{border:1px solid var(--border,#e5e5ee);border-radius:10px;padding:16px 18px}
+  .legal-card h3{margin:0 0 6px;font-size:15px}
+  .legal-card p{margin:0;font-size:13.5px;color:var(--text-secondary,#555);line-height:1.55}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class='logo' href='/'>
+      <img class="logo-img for-dark" src="images/logo.svg" alt="Pagecraft Logo"><img class="logo-img for-light" src="images/logo-light.svg" alt="Pagecraft Logo">
+      <span class="badge">Studio · 2026</span>
+    </a>
+    <nav>
+      <ul class="nav-list">
+        <li><a class='nav-link' href='/'>Studio</a></li>
+        <li><a class='nav-link' href='/portfolio'>Portfolio</a></li>
+        <li><a class='nav-link' href='/ablauf'>Ablauf</a></li>
+        <li><a class='nav-link' href='/ueber-uns'>Über uns</a></li>
+        <li><a class='nav-link' href='/faq'>FAQ</a></li>
+        <li><a class='nav-link active' href='/support'>Support</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Theme wechseln" title="Theme wechseln">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class='nav-cta' href='/pakete'>Pakete entdecken</a>
+      <button class="hamburger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href='/'>Studio</a>
+  <a href='/portfolio'>Portfolio</a>
+  <a href='/ablauf'>Ablauf</a>
+  <a href='/ueber-uns'>Über uns</a>
+  <a href='/faq'>FAQ</a>
+  <a href='/support'>Support</a>
+  <a class='mobile-cta' href='/pakete'>Pakete entdecken</a>
+</div>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Support</span>
+    <h1>Wir kümmern uns.</h1>
+    <p class="lead">Ein Problem, eine Frage zu Ihrer Webseite oder zum Partner-Programm? Reichen Sie ein Ticket ein — Sie bekommen eine Bestätigung per E-Mail und wir melden uns so schnell wie möglich.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Allgemeine rechtliche Hinweise -->
+    <div class="legal-cards">
+      <div class="legal-card">
+        <h3>⏱️ Reaktionszeit</h3>
+        <p>Wir antworten in der Regel innerhalb von 24–48&nbsp;Stunden (werktags) per E-Mail. Die automatische Eingangsbestätigung kann ein paar Minuten dauern — bitte auch im Spam-Ordner schauen.</p>
+      </div>
+      <div class="legal-card">
+        <h3>↩️ Widerruf &amp; Gewährleistung</h3>
+        <p>Verbraucher haben ein 14-tägiges Widerrufsrecht (Details in der <a href='/widerruf'>Widerrufsbelehrung</a>). Es gelten unsere <a href='/agb'>AGB</a>; Mängel beheben wir im Rahmen der gesetzlichen Gewährleistung.</p>
+      </div>
+      <div class="legal-card">
+        <h3>🔒 Datenschutz</h3>
+        <p>Ihre Angaben verarbeiten wir ausschließlich zur Bearbeitung Ihrer Anfrage. Mehr dazu in der <a href='/datenschutz'>Datenschutzerklärung</a>. Sie können jederzeit Auskunft über Ihre gespeicherten Daten verlangen.</p>
+      </div>
+    </div>
+
+    <!-- Ticket-Formular -->
+    <div class="sup-form" style="margin-top:36px">
+      <h2 style="margin:0 0 6px">Ticket einreichen</h2>
+      <p class="muted" style="margin:0 0 20px">Beschreiben Sie Ihr Anliegen — wir kümmern uns.</p>
+
+      <form id="support-form" autocomplete="on">
+        <div class="field">
+          <label>Ich bin …</label>
+          <div class="sup-type">
+            <label><input type="radio" name="sup_type" value="kunde" checked> 👤 Kunde / Webseiten-Anfrage</label>
+            <label><input type="radio" name="sup_type" value="network"> 🤝 Partner / Network-Programm</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sup-name">Name</label>
+          <input type="text" id="sup-name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="sup-email">E-Mail (für unsere Antwort)</label>
+          <input type="email" id="sup-email" autocomplete="email" placeholder="ihr.name@beispiel.de" required>
+        </div>
+        <div class="field">
+          <label for="sup-subject">Betreff</label>
+          <input type="text" id="sup-subject" placeholder="Worum geht es?" required>
+        </div>
+        <div class="field">
+          <label for="sup-message">Ihr Anliegen</label>
+          <textarea id="sup-message" placeholder="Beschreiben Sie Ihr Problem oder Ihre Frage so genau wie möglich." required></textarea>
+        </div>
+        <!-- Honeypot (für Menschen unsichtbar) -->
+        <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Bitte leer lassen <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <label class="sup-consent">
+          <input type="checkbox" id="sup-consent" required>
+          <span>Ich habe die <a href='/datenschutz' target='_blank'>Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu. *</span>
+        </label>
+        <div class="sup-status" id="sup-status"></div>
+        <button class="btn btn-primary" type="submit" id="sup-submit">Ticket absenden</button>
+      </form>
+
+      <!-- Erfolgs-Ansicht (nach Absenden) -->
+      <div id="sup-done" style="display:none;text-align:center;padding:24px 0">
+        <div style="font-size:42px">✅</div>
+        <h2 style="margin:8px 0">Ticket eingereicht.</h2>
+        <p id="sup-done-line" class="lead" style="margin:6px auto;max-width:520px"></p>
+        <p class="muted" style="margin-top:8px">Wir melden uns innerhalb von 24 Stunden per E-Mail — bitte schauen Sie dann auch in Ihren Spam-Ordner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--
+  Netlify-Form-Detection: Dieses Form wird beim Deploy gescannt. Sichtbare Felder
+  (nicht "hidden"), damit Netlify sie erkennt — per CSS aus dem Sichtfeld geschoben.
+-->
+<form aria-hidden='true' method='post' name='support' data-netlify='true' netlify-honeypot='website' style='position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden'>
+  <input type="hidden" name="form-name" value="support">
+  <input name="ticket_number"><input name="ticket_type"><input name="name">
+  <input name="email"><input name="subject"><textarea name="message"></textarea>
+  <input name="datenschutz"><input name="website">
+</form>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo-img for-dark" src="images/logo.svg" alt="Pagecraft Logo"><img class="logo-img for-light" src="images/logo-light.svg" alt="Pagecraft Logo">
+        <p>Webseiten, die wirken — moderne, mobil-optimierte Webseiten für Selbstständige, KMU und Vereine. Festpreis, schnell live.</p>
+      </div>
+      <div><h4>Angebot</h4><ul><li><a href='/pakete'>Pakete</a></li><li><a href='/portfolio'>Portfolio</a></li><li><a href='/ablauf'>Ablauf</a></li><li><a href='/faq'>FAQ</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href='/ueber-uns'>Über uns</a></li><li><a href='/support'>Support</a></li><li><a href='/impressum'>Impressum</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href='/datenschutz'>Datenschutz</a></li><li><a href='/agb'>AGB</a></li><li><a href='/widerruf'>Widerruf</a></li><li><a href="#" data-cookie-settings>Cookie-Einstellungen</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pagecraft · Deutschland</span>
+      <span>Support &amp; Anfragen: <a href='/support'>Ticket einreichen</a></span>
+    </div>
+  </div>
+</footer>
+
+</main>
+<script src="cookies.js?v=2"></script>
+<script src="script.js?v=7"></script>
+<script src="support.js?v=2"></script>
+</body>
+</html>

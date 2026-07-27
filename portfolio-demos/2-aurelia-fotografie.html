@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELIA — Fotografie &amp; Visual Art</title>
+<meta name="description" content="AURELIA — editorial Fotografie und visuelle Kunst. Porträt, Hochzeit, Editorial und Commercial. Ruhige, hochwertige Bildsprache mit Galerie-Ästhetik aus Hamburg.">
+<meta name="author" content="AURELIA">
+<meta name="theme-color" content="#f6f3ee">
+<meta name="color-scheme" content="light">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AURELIA — Fotografie &amp; Visual Art">
+<meta property="og:description" content="Editorial Fotografie und visuelle Kunst. Ruhige, hochwertige Bildsprache mit Galerie-Ästhetik.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Inline-SVG-Favicon -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f3ee'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='22' font-style='italic' text-anchor='middle' fill='%231a1714'%3EA%3C/text%3E%3Ccircle cx='25' cy='9' r='2.4' fill='%23b06a48'/%3E%3C/svg%3E">
+
+<!-- Google Fonts: Fraunces (Display-Serif) + Manrope (Sans) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===================================================================
+   AURELIA — Fotografie & Visual Art
+   Editorial · ruhig · hochwertig · Galerie-Ästhetik
+   Apple-Stil: Sticky-Scroll-Storytelling, full-bleed Hero,
+   horizontale Galerie, Hell/Dunkel-Wechsel, custom Cursor.
+   Library-frei. Eigenes JS. prefers-reduced-motion respektiert.
+   =================================================================== */
+
+:root{
+  --cream:      #f6f3ee;
+  --cream-2:    #efe9e0;
+  --cream-3:    #e8e0d3;
+  --ink:        #1a1714;
+  --ink-soft:   #4a443d;
+  --ink-faint:  #837a6e;
+  --line:       #ddd5c9;
+  --line-soft:  #e6ded2;
+  --terra:      #b06a48;
+  --terra-soft: #c98b6c;
+  --terra-deep: #8f5236;
+  --sand:       #c9b89c;
+  --dark:       #211d18;
+  --dark-2:     #15120e;
+  --white:      #fbfaf7;
+
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans:  "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Apple-Easing */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.15, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --maxw: 1320px;
+  --maxw-wide: 1560px;
+  --gut: clamp(1.2rem, 5vw, 4rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+html{
+  scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+body{
+  font-family:var(--sans);
+  background:var(--cream);
+  color:var(--ink);
+  font-weight:400;
+  line-height:1.65;
+  font-size:clamp(15px,1.05vw,17px);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+img{ display:block; max-width:100%; height:auto; }
+a{ color:inherit; text-decoration:none; }
+
+::selection{ background:var(--terra); color:var(--cream); }
+
+/* ---------- Typo-Bausteine ---------- */
+.label{
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:.72rem;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--terra);
+}
+.label-muted{ color:var(--ink-soft); }
+
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-weight:400;
+  line-height:1.04;
+  letter-spacing:-.01em;
+}
+
+/* ---------- Layout ---------- */
+.wrap{
+  width:100%;
+  max-width:var(--maxw);
+  margin-inline:auto;
+  padding-inline:var(--gut);
+}
+.wrap-wide{ max-width:var(--maxw-wide); }
+section{ position:relative; }
+
+/* =================================================================
+   SCROLL-PROGRESS-BAR
+   ================================================================= */
+.progress{
+  position:fixed; top:0; left:0; right:0;
+  height:2px; z-index:1200;
+  background:transparent;
+  pointer-events:none;
+}
+.progress > i{
+  display:block; height:100%; width:0%;
+  background:linear-gradient(90deg,var(--terra),var(--terra-soft));
+  transform-origin:left;
+  will-change:width;
+}
+
+/* =================================================================
+   CUSTOM CURSOR
+   ================================================================= */
+.cursor-dot,.cursor-ring{
+  position:fixed;
+  top:0; left:0;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  will-change:transform;
+}
+.cursor-dot{
+  width:7px; height:7px;
+  background:var(--ink);
+  transition:width .3s var(--ease), height .3s var(--ease), background .3s var(--ease);
+}
+.cursor-ring{
+  width:40px; height:40px;
+  border:1px solid rgba(26,23,20,.45);
+  transition:width .35s var(--ease), height .35s var(--ease),
+             border-color .35s var(--ease), background .35s var(--ease);
+}
+.cursor-ring.hover{
+  width:74px; height:74px;
+  border-color:transparent;
+  background:rgba(176,106,72,.14);
+}
+.cursor-dot.hover{ width:0; height:0; }
+.cursor-ring.view{
+  width:86px; height:86px;
+  border-color:transparent;
+  background:rgba(26,23,20,.92);
+}
+.cursor-ring.dark-ctx{ border-color:rgba(246,243,238,.5); }
+.cursor-dot.dark-ctx{ background:var(--cream); }
+.cursor-ring .view-label{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--sans); font-size:.58rem; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--cream);
+  opacity:0; transition:opacity .3s var(--ease);
+}
+.cursor-ring.view .view-label{ opacity:1; }
+
+/* =================================================================
+   NAVBAR
+   ================================================================= */
+header.nav{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:1000;
+  padding:1.5rem 0;
+  transition:background .5s var(--ease), padding .5s var(--ease),
+             box-shadow .5s var(--ease), border-color .5s var(--ease);
+  border-bottom:1px solid transparent;
+}
+header.nav.scrolled{
+  background:rgba(246,243,238,.82);
+  backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  padding:1rem 0;
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  width:100%; max-width:var(--maxw); margin-inline:auto;
+  padding-inline:var(--gut);
+}
+.brand{
+  display:flex; align-items:center; gap:.55rem;
+  font-family:var(--serif);
+  font-size:1.5rem;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  font-weight:400;
+  padding-left:.42em;
+}
+.brand .dot{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--terra);
+  display:inline-block;
+  margin-bottom:.7em;
+}
+.nav-links{
+  display:flex; align-items:center; gap:clamp(1.4rem,3vw,2.8rem);
+  list-style:none;
+}
+.nav-links a{
+  font-size:.78rem; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase;
+  position:relative; padding:.3rem 0;
+  color:var(--ink-soft);
+  transition:color .35s var(--ease);
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:-2px;
+  width:100%; height:1px; background:var(--terra);
+  transform:scaleX(0); transform-origin:right;
+  transition:transform .45s var(--ease);
+}
+.nav-links a:hover{ color:var(--ink); }
+.nav-links a:hover::after{ transform:scaleX(1); transform-origin:left; }
+.nav-cta{
+  border:1px solid var(--ink);
+  padding:.62rem 1.3rem !important;
+  border-radius:40px;
+  color:var(--ink) !important;
+  transition:background .4s var(--ease), color .4s var(--ease) !important;
+}
+.nav-cta::after{ display:none; }
+.nav-cta:hover{ background:var(--ink); color:var(--cream) !important; }
+
+/* Hamburger */
+.burger{
+  display:none;
+  flex-direction:column; gap:5px;
+  width:30px; height:22px; justify-content:center;
+  background:none; border:none; cursor:none;
+  z-index:1100;
+}
+.burger span{
+  display:block; width:100%; height:1.5px;
+  background:var(--ink);
+  transition:transform .4s var(--ease), opacity .3s var(--ease);
+}
+.burger.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(2){ opacity:0; }
+.burger.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile-Menü */
+.mobile-menu{
+  position:fixed; inset:0;
+  background:var(--cream);
+  z-index:1050;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:1.4rem;
+  opacity:0; visibility:hidden;
+  transition:opacity .5s var(--ease), visibility .5s var(--ease);
+}
+.mobile-menu.open{ opacity:1; visibility:visible; }
+.mobile-menu a{
+  font-family:var(--serif);
+  font-size:clamp(1.9rem,8vw,2.8rem);
+  color:var(--ink);
+  opacity:0; transform:translateY(20px);
+  transition:opacity .5s var(--ease), transform .5s var(--ease), color .3s var(--ease);
+}
+.mobile-menu.open a{ opacity:1; transform:translateY(0); }
+.mobile-menu.open a:nth-child(1){ transition-delay:.08s; }
+.mobile-menu.open a:nth-child(2){ transition-delay:.13s; }
+.mobile-menu.open a:nth-child(3){ transition-delay:.18s; }
+.mobile-menu.open a:nth-child(4){ transition-delay:.23s; }
+.mobile-menu.open a:nth-child(5){ transition-delay:.28s; }
+.mobile-menu.open a:nth-child(6){ transition-delay:.33s; }
+.mobile-menu.open a:nth-child(7){ transition-delay:.38s; }
+.mobile-menu a:hover{ color:var(--terra); }
+.mobile-menu .mm-foot{
+  font-family:var(--sans); font-size:.72rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-faint); margin-top:1.4rem;
+}
+
+/* =================================================================
+   HERO (full-bleed, scrollgebundener Zoom)
+   ================================================================= */
+.hero{
+  position:relative;
+  height:100vh; min-height:600px;
+  display:flex; align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute; inset:-6% 0 -6% 0;
+  z-index:0;
+  background:linear-gradient(140deg,#cdbfac 0%,#b59a82 45%,#6e5a4a 100%);
+  will-change:transform;
+  transform:scale(1.04);
+}
+.hero-bg img{
+  width:100%; height:100%; object-fit:cover;
+  opacity:0;
+  transition:opacity 1.4s var(--ease);
+}
+.hero-bg img.loaded{ opacity:1; }
+.hero::after{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg,rgba(20,16,12,.34) 0%,rgba(20,16,12,0) 26%,rgba(20,16,12,0) 50%,rgba(20,16,12,.6) 100%);
+}
+.hero-content{
+  position:relative; z-index:2;
+  width:100%; max-width:var(--maxw);
+  margin-inline:auto;
+  padding-inline:var(--gut);
+  padding-bottom:clamp(3rem,8vh,6rem);
+  color:var(--cream);
+}
+.hero-eyebrow{
+  color:var(--cream);
+  opacity:.9;
+  margin-bottom:1.4rem;
+  display:flex; align-items:center; gap:1rem;
+}
+.hero-eyebrow::before{
+  content:""; width:54px; height:1px; background:var(--cream); opacity:.7;
+}
+.hero h1{
+  font-size:clamp(3rem,11vw,9rem);
+  color:var(--white);
+  font-weight:300;
+  line-height:.96;
+  max-width:14ch;
+  text-shadow:0 2px 40px rgba(0,0,0,.25);
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:400;
+  color:var(--sand);
+}
+/* zeilenweiser Reveal */
+.line-mask{ display:block; overflow:hidden; }
+.line-mask > span{
+  display:block;
+  transform:translateY(110%);
+  transition:transform 1.1s var(--ease);
+}
+.hero.lit .line-mask > span{ transform:translateY(0); }
+.hero.lit .line-mask:nth-child(2) > span{ transition-delay:.12s; }
+.hero-sub{
+  margin-top:1.8rem;
+  max-width:46ch;
+  font-size:clamp(1rem,1.4vw,1.2rem);
+  font-weight:300;
+  color:var(--cream);
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 1s var(--ease) .5s, transform 1s var(--ease) .5s;
+}
+.hero.lit .hero-sub{ opacity:.92; transform:none; }
+.scroll-hint{
+  position:absolute; bottom:2rem; right:var(--gut); z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:.8rem;
+  color:var(--cream);
+  font-size:.66rem; letter-spacing:.28em; text-transform:uppercase;
+  writing-mode:vertical-rl;
+}
+.scroll-hint .bar{
+  width:1px; height:54px;
+  background:linear-gradient(var(--cream),transparent);
+  animation:scrollbar 2.2s var(--ease) infinite;
+}
+@keyframes scrollbar{
+  0%{ transform:scaleY(0); transform-origin:top; }
+  45%{ transform:scaleY(1); transform-origin:top; }
+  55%{ transform:scaleY(1); transform-origin:bottom; }
+  100%{ transform:scaleY(0); transform-origin:bottom; }
+}
+
+/* =================================================================
+   REVEAL-ANIMATIONEN
+   ================================================================= */
+.reveal{
+  opacity:0;
+  transform:translateY(38px);
+  transition:opacity 1s var(--ease), transform 1.1s var(--ease);
+  will-change:opacity,transform;
+}
+.reveal.in{ opacity:1; transform:none; }
+.reveal.d1{ transition-delay:.08s; }
+.reveal.d2{ transition-delay:.16s; }
+.reveal.d3{ transition-delay:.24s; }
+.reveal.d4{ transition-delay:.32s; }
+
+.img-reveal{ position:relative; overflow:hidden; }
+.img-reveal img{
+  width:100%; height:100%; object-fit:cover;
+  clip-path:inset(0 0 100% 0);
+  transform:scale(1.18);
+  transition:clip-path 1.3s var(--ease), transform 1.6s var(--ease), opacity .8s var(--ease);
+  opacity:.4;
+  will-change:clip-path,transform;
+}
+.img-reveal.in img{
+  clip-path:inset(0 0 0 0);
+  transform:scale(1);
+  opacity:1;
+}
+
+/* =================================================================
+   INTRO-STATEMENT (großes editoriales Statement)
+   ================================================================= */
+.intro{
+  padding:clamp(7rem,18vh,13rem) 0 clamp(4rem,9vh,7rem);
+  text-align:center;
+}
+.intro .label{ display:inline-block; margin-bottom:2rem; }
+.intro p.big{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(1.7rem,4.4vw,3.4rem);
+  line-height:1.18;
+  letter-spacing:-.01em;
+  max-width:24ch;
+  margin-inline:auto;
+}
+.intro p.big em{ font-style:italic; color:var(--terra); }
+/* Wort-für-Wort-Aufhellung beim Scrollen */
+.intro p.big .w{
+  color:var(--cream-3);
+  transition:color .5s var(--ease);
+}
+.intro p.big .w.lit{ color:var(--ink); }
+.intro p.big em .w.lit{ color:var(--terra); }
+
+/* =================================================================
+   STORY — kontinuierlicher Editorial-Fluss (KEIN Pin)
+   normaler Fluss · Reveal per IntersectionObserver · lerp-Parallax
+   ================================================================= */
+.story{
+  position:relative;
+  background:var(--cream);
+  padding:clamp(5rem,12vh,9rem) 0 clamp(4rem,11vh,8rem);
+  overflow:hidden;
+}
+.story-head{
+  text-align:center;
+  margin-bottom:clamp(3rem,8vh,5.5rem);
+  padding-inline:var(--gut);
+}
+.story-head .label{ color:var(--terra); }
+.story-head h2{
+  font-size:clamp(2.2rem,6vw,4.6rem);
+  font-weight:300; color:var(--ink);
+  margin-top:.8rem; line-height:1.05;
+}
+.story-head h2 em{ font-style:italic; color:var(--terra); }
+
+.story-flow{
+  display:flex; flex-direction:column;
+  gap:clamp(3.5rem,9vh,7rem);
+}
+.story-scene{
+  display:grid;
+  grid-template-columns:1.12fr .88fr;
+  gap:clamp(1.8rem,4vw,3.6rem);
+  align-items:center;
+}
+.story-scene:nth-child(even){ direction:rtl; }
+.story-scene:nth-child(even) > *{ direction:ltr; }
+.ss-media{
+  position:relative; overflow:hidden; border-radius:2px;
+  aspect-ratio:4/5;
+  background:linear-gradient(160deg,#2a241d,#14110d);
+}
+.story-scene.wide .ss-media{ aspect-ratio:4/3; }
+.ss-media img{
+  position:absolute; inset:-14% 0; width:100%; height:128%;
+  object-fit:cover; will-change:transform;
+}
+.ss-cap .cap-no{
+  font-family:var(--sans); font-size:.72rem; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--terra); font-weight:600;
+  margin-bottom:1rem;
+}
+.ss-cap .cap-txt{
+  font-family:var(--serif); font-style:italic; font-weight:300;
+  font-size:clamp(1.3rem,2.8vw,2.1rem); line-height:1.36;
+  color:var(--ink); max-width:24ch;
+}
+
+/* =================================================================
+   SECTION HEADER (geteilt)
+   ================================================================= */
+.section-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:2rem; flex-wrap:wrap;
+  margin-bottom:clamp(2.5rem,6vw,4.5rem);
+}
+.section-head h2{
+  font-size:clamp(2.4rem,6vw,5rem);
+  font-weight:300;
+  max-width:16ch;
+}
+.section-head h2 em{ font-style:italic; color:var(--terra); }
+.section-head p{
+  color:var(--ink-soft);
+  max-width:34ch;
+  font-size:.95rem;
+}
+
+/* =================================================================
+   STATEMENT / ABOUT
+   ================================================================= */
+.statement{
+  padding:clamp(5rem,12vh,9rem) 0 clamp(4rem,10vh,7rem);
+}
+.statement-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(2.5rem,7vw,6rem);
+  align-items:center;
+}
+.statement-portrait{
+  position:relative;
+  aspect-ratio:4/5;
+  background:linear-gradient(160deg,#d8c8b2,#9c8369);
+  border-radius:2px;
+}
+.statement-portrait .parallax-img{
+  position:absolute; inset:-10% 0;
+}
+.statement-portrait .tag{
+  position:absolute; left:-1.2rem; bottom:2rem;
+  background:var(--cream); color:var(--ink);
+  padding:.8rem 1.4rem;
+  font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+  font-weight:600;
+  box-shadow:0 18px 50px rgba(26,23,20,.14);
+}
+.statement-text h2{
+  font-size:clamp(2.2rem,5vw,4rem);
+  margin:1.4rem 0 2rem;
+  font-weight:300;
+}
+.statement-text h2 em{ font-style:italic; color:var(--terra); }
+.statement-text p{
+  color:var(--ink-soft);
+  margin-bottom:1.3rem;
+  max-width:52ch;
+}
+.sig{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.7rem;
+  margin-top:2rem;
+  color:var(--ink);
+}
+.statement-meta{
+  display:flex; gap:clamp(1.5rem,4vw,3.5rem);
+  margin-top:2.4rem;
+  flex-wrap:wrap;
+}
+.statement-meta .num{
+  font-family:var(--serif);
+  font-size:2.6rem;
+  line-height:1;
+  display:block;
+  color:var(--ink);
+}
+.statement-meta small{
+  font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-soft);
+}
+
+/* =================================================================
+   PORTFOLIO / SERIEN — Filter-Tabs + asymmetrisches Masonry
+   ================================================================= */
+.portfolio{ padding:clamp(3rem,8vh,6rem) 0 clamp(6rem,14vh,10rem); }
+.filter-tabs{
+  display:flex; flex-wrap:wrap; gap:.6rem;
+  margin-bottom:clamp(2.2rem,5vw,3.4rem);
+}
+.filter-tabs button{
+  font-family:var(--sans); font-weight:500;
+  font-size:.74rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-soft);
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:40px;
+  padding:.6rem 1.25rem;
+  cursor:none;
+  transition:background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
+}
+.filter-tabs button:hover{ border-color:var(--ink); color:var(--ink); }
+.filter-tabs button.active{
+  background:var(--ink); color:var(--cream); border-color:var(--ink);
+}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:clamp(1rem,2vw,1.6rem);
+}
+.gitem{
+  position:relative;
+  overflow:hidden;
+  cursor:none;
+  background:#c8b9a4;
+  border-radius:2px;
+  transition:opacity .6s var(--ease), transform .6s var(--ease), filter .6s var(--ease);
+}
+.gitem.hide{
+  opacity:0; transform:scale(.96);
+  position:absolute; pointer-events:none;
+  width:0; height:0; overflow:hidden; margin:0; padding:0;
+}
+.gitem .frame{ position:absolute; inset:-9% 0; }
+.gitem img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1.2s var(--ease), filter .8s var(--ease);
+  will-change:transform;
+}
+.gitem:hover img{ transform:scale(1.07); filter:saturate(1.05) brightness(.94); }
+.gitem .overlay{
+  position:absolute; inset:0; z-index:2;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:1.6rem;
+  background:linear-gradient(180deg,rgba(20,16,12,0) 40%,rgba(20,16,12,.62) 100%);
+  opacity:0; transform:translateY(12px);
+  transition:opacity .55s var(--ease), transform .55s var(--ease);
+}
+.gitem:hover .overlay{ opacity:1; transform:none; }
+.gitem .overlay .cat{
+  font-size:.66rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--sand); font-weight:600; margin-bottom:.4rem;
+}
+.gitem .overlay .ttl{
+  font-family:var(--serif); font-size:1.5rem; color:var(--cream);
+  font-weight:400; line-height:1.1;
+}
+/* asymmetrische Spans */
+.g-tall{ grid-column:span 5; aspect-ratio:4/5; }
+.g-wide{ grid-column:span 7; aspect-ratio:7/5; }
+.g-sq  { grid-column:span 4; aspect-ratio:1/1; }
+.g-big { grid-column:span 8; aspect-ratio:16/9; }
+.g-med { grid-column:span 5; aspect-ratio:3/4; }
+.g-med2{ grid-column:span 7; aspect-ratio:16/10; }
+.g-col4{ grid-column:span 4; aspect-ratio:3/4; }
+
+.gallery-empty{
+  display:none;
+  text-align:center; padding:3rem 0;
+  font-family:var(--serif); font-style:italic; color:var(--ink-soft);
+  font-size:1.3rem;
+}
+
+/* =================================================================
+   HORIZONTALE GALERIE (kontinuierlicher Seitwärts-Drift, KEIN Pin)
+   ================================================================= */
+.hgal{
+  position:relative;
+  background:var(--cream-2);
+  border-block:1px solid var(--line);
+}
+/* Bühne ist EINE Viewporthöhe, normaler Fluss (NICHT sticky): die Bühne
+   zieht beim Scrollen durch, der Track driftet kontinuierlich seitwärts. */
+.hgal-stage{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.hgal-head{
+  position:absolute; top:clamp(5.5rem,12vh,8rem); left:var(--gut); z-index:3;
+}
+.hgal-head .label{ margin-bottom:.6rem; display:block; }
+.hgal-head h2{
+  font-size:clamp(2rem,5vw,4rem); font-weight:300; max-width:14ch;
+}
+.hgal-head h2 em{ font-style:italic; color:var(--terra); }
+.hgal-track{
+  display:flex; gap:clamp(1rem,2.4vw,2rem);
+  padding-inline:var(--gut);
+  will-change:transform;
+  align-items:center;
+}
+.hcard{
+  position:relative;
+  flex:0 0 auto;
+  width:clamp(260px,42vw,560px);
+  aspect-ratio:3/4;
+  overflow:hidden;
+  border-radius:2px;
+  background:#bcaf99;
+  cursor:none;
+}
+.hcard.land{ aspect-ratio:4/3; width:clamp(320px,52vw,700px); }
+.hcard img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1.3s var(--ease);
+}
+.hcard:hover img{ transform:scale(1.05); }
+.hcard .cap{
+  position:absolute; left:0; bottom:0; right:0; z-index:2;
+  padding:1.5rem;
+  background:linear-gradient(180deg,transparent,rgba(20,16,12,.62));
+  color:var(--cream);
+}
+.hcard .cap .c-cat{
+  font-size:.64rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--sand); font-weight:600; display:block; margin-bottom:.3rem;
+}
+.hcard .cap .c-ttl{
+  font-family:var(--serif); font-size:1.35rem; line-height:1.1;
+}
+.hgal-progress{
+  position:absolute; bottom:clamp(2.5rem,7vh,4rem); left:var(--gut); right:var(--gut); z-index:3;
+  height:1px; background:var(--line);
+}
+.hgal-progress i{
+  display:block; height:100%; width:0%;
+  background:var(--terra); transform-origin:left;
+}
+.hgal-hint{
+  position:absolute; bottom:clamp(3.4rem,8vh,5rem); right:var(--gut); z-index:3;
+  font-size:.66rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ink-soft); display:flex; align-items:center; gap:.6rem;
+}
+
+/* =================================================================
+   EDITORIAL-STRECKE (dunkle Bühne, versetzt)
+   ================================================================= */
+.editorial{
+  padding:clamp(4rem,12vh,8rem) 0;
+  background:var(--dark);
+  color:var(--cream);
+  overflow:hidden;
+}
+.editorial .label{ color:var(--terra-soft); }
+.editorial > .wrap > .section-head h2{ color:var(--white); }
+.editorial > .wrap > .section-head p{ color:rgba(246,243,238,.66); }
+.edit-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(2.5rem,7vw,6rem);
+  align-items:center;
+  margin-bottom:clamp(4rem,10vh,7rem);
+}
+.edit-row:last-child{ margin-bottom:0; }
+.edit-row.reverse{ direction:rtl; }
+.edit-row.reverse > *{ direction:ltr; }
+.edit-figure{
+  position:relative;
+  aspect-ratio:5/6;
+  overflow:hidden;
+  background:linear-gradient(160deg,#3a322a,#1c1812);
+  border-radius:2px;
+}
+.edit-figure .parallax-img{ position:absolute; inset:-12% 0; }
+.edit-text h3{
+  font-size:clamp(2rem,4.5vw,3.4rem);
+  font-weight:300;
+  margin:1.2rem 0 1.6rem;
+  color:var(--white);
+}
+.edit-text h3 em{ font-style:italic; color:var(--sand); }
+.edit-text p{
+  color:rgba(246,243,238,.72);
+  margin-bottom:1.2rem;
+  max-width:48ch;
+}
+.edit-text .link-arrow{
+  display:inline-flex; align-items:center; gap:.7rem;
+  margin-top:1rem;
+  font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+  font-weight:600; color:var(--cream);
+}
+.edit-text .link-arrow svg{ transition:transform .5s var(--ease); }
+.edit-text .link-arrow:hover svg{ transform:translateX(8px); }
+
+/* =================================================================
+   LEISTUNGEN / APPROACH — "+"-aufklappbare Karten
+   ================================================================= */
+.services{ padding:clamp(6rem,15vh,10rem) 0; }
+.svc-list{
+  border-top:1px solid var(--line);
+}
+.svc-item{
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.svc-head{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:clamp(1.5rem,5vw,4rem);
+  align-items:center;
+  padding:clamp(1.8rem,4vw,3rem) 0;
+  cursor:none;
+  transition:padding-left .5s var(--ease);
+}
+.svc-item:hover .svc-head{ padding-left:1.2rem; }
+.svc-item .svc-num{
+  font-family:var(--serif);
+  font-size:1rem; color:var(--terra);
+  font-variant-numeric:tabular-nums;
+}
+.svc-item h3{
+  font-size:clamp(1.6rem,3.5vw,2.6rem);
+  font-weight:400;
+  transition:color .4s var(--ease);
+}
+.svc-item:hover h3{ color:var(--terra); }
+.svc-plus{
+  position:relative; width:26px; height:26px; flex:0 0 26px;
+}
+.svc-plus::before,.svc-plus::after{
+  content:""; position:absolute; left:50%; top:50%;
+  background:var(--terra);
+  transition:transform .45s var(--ease), opacity .45s var(--ease);
+}
+.svc-plus::before{ width:18px; height:1.5px; transform:translate(-50%,-50%); }
+.svc-plus::after{ width:1.5px; height:18px; transform:translate(-50%,-50%); }
+.svc-item.open .svc-plus::after{ transform:translate(-50%,-50%) rotate(90deg); opacity:0; }
+.svc-body{
+  display:grid; grid-template-rows:0fr;
+  transition:grid-template-rows .55s var(--ease);
+}
+.svc-body > div{ overflow:hidden; }
+.svc-item.open .svc-body{ grid-template-rows:1fr; }
+.svc-body-inner{
+  padding:0 0 clamp(1.8rem,4vw,2.8rem) 0;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(1.5rem,5vw,4rem); align-items:start;
+}
+.svc-body-inner p{ color:var(--ink-soft); max-width:46ch; }
+.svc-body-inner ul{ list-style:none; display:grid; gap:.7rem; }
+.svc-body-inner li{
+  display:flex; gap:.7rem; align-items:baseline;
+  font-size:.92rem; color:var(--ink-soft);
+}
+.svc-body-inner li::before{
+  content:""; width:5px; height:5px; border-radius:50%;
+  background:var(--terra); flex:0 0 5px; transform:translateY(-2px);
+}
+.svc-price{
+  font-family:var(--serif); font-style:italic; color:var(--ink);
+  font-size:1.05rem; margin-top:1rem;
+}
+@media(max-width:760px){
+  .svc-head{ grid-template-columns:auto 1fr auto; }
+  .svc-body-inner{ grid-template-columns:1fr; }
+}
+
+/* =================================================================
+   PRINTS / EDITIONEN — Produktkarten
+   ================================================================= */
+.prints{
+  padding:clamp(5rem,12vh,9rem) 0;
+  background:var(--cream-2);
+  border-block:1px solid var(--line);
+}
+.prints-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(1.5rem,3vw,2.6rem);
+}
+.print-card{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:3px;
+  overflow:hidden;
+  display:flex; flex-direction:column;
+  transition:transform .6s var(--ease), box-shadow .6s var(--ease), border-color .6s var(--ease);
+}
+.print-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 28px 70px rgba(26,23,20,.12);
+  border-color:var(--sand);
+}
+.print-media{
+  position:relative; aspect-ratio:4/5; overflow:hidden;
+  background:#c8b9a4; cursor:none;
+}
+.print-media img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1.2s var(--ease);
+}
+.print-card:hover .print-media img{ transform:scale(1.05); }
+.print-badge{
+  position:absolute; top:1rem; left:1rem; z-index:2;
+  background:rgba(246,243,238,.92);
+  font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
+  font-weight:600; color:var(--terra);
+  padding:.4rem .8rem; border-radius:40px;
+}
+.print-info{ padding:1.6rem 1.6rem 1.8rem; display:flex; flex-direction:column; gap:.5rem; flex:1; }
+.print-info .p-cat{
+  font-size:.64rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ink-faint); font-weight:600;
+}
+.print-info h3{ font-size:1.55rem; font-weight:400; }
+.print-info p{ font-size:.88rem; color:var(--ink-soft); flex:1; }
+.print-foot{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:.8rem; padding-top:1rem; border-top:1px solid var(--line-soft);
+}
+.print-price{ font-family:var(--serif); font-size:1.25rem; color:var(--ink); }
+.print-price small{ font-family:var(--sans); font-size:.7rem; color:var(--ink-faint); }
+.print-buy{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.7rem; letter-spacing:.16em; text-transform:uppercase;
+  font-weight:600; color:var(--terra);
+}
+.print-buy svg{ transition:transform .4s var(--ease); }
+.print-card:hover .print-buy svg{ transform:translateX(5px); }
+
+/* =================================================================
+   PRESSE / STIMMEN
+   ================================================================= */
+.press{
+  padding:clamp(4rem,10vh,7rem) 0;
+  background:var(--cream);
+}
+.press-logos{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:clamp(2rem,6vw,5rem);
+  margin-bottom:clamp(3.5rem,8vh,6rem);
+}
+.press-logos span{
+  font-family:var(--serif);
+  font-size:clamp(1.1rem,2.4vw,1.7rem);
+  letter-spacing:.12em;
+  color:var(--ink-soft);
+  opacity:.7;
+  transition:opacity .4s var(--ease), color .4s var(--ease);
+}
+.press-logos span:hover{ opacity:1; color:var(--ink); }
+.quotes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(1.5rem,4vw,3rem);
+}
+.quote{
+  padding:2.4rem 0 0;
+  border-top:1px solid var(--line);
+}
+.quote .mark{
+  font-family:var(--serif); font-size:3.4rem; line-height:.4;
+  color:var(--terra); display:block; margin-bottom:1rem;
+}
+.quote p{
+  font-family:var(--serif);
+  font-size:clamp(1.1rem,1.8vw,1.35rem);
+  font-style:italic;
+  line-height:1.5;
+  color:var(--ink);
+  margin-bottom:1.6rem;
+}
+.quote .who{
+  font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+  font-weight:600; color:var(--ink-soft);
+}
+
+/* =================================================================
+   DUNKLE FULL-BLEED ZITAT-BÜHNE
+   ================================================================= */
+.bigquote{
+  position:relative;
+  min-height:88vh;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  color:var(--cream);
+  overflow:hidden;
+  background:var(--dark-2);
+}
+.bigquote .bq-bg{
+  position:absolute; inset:-8% 0; z-index:0;
+  background:linear-gradient(160deg,#2a241d,#100d0a);
+  will-change:transform;
+}
+.bigquote .bq-bg img{
+  width:100%; height:100%; object-fit:cover; opacity:.34;
+}
+.bigquote::after{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:radial-gradient(circle at 50% 45%,rgba(15,12,9,.2),rgba(15,12,9,.86));
+}
+.bigquote .bq-inner{
+  position:relative; z-index:2;
+  padding-inline:var(--gut); max-width:60rem;
+}
+.bigquote .label{ color:var(--terra-soft); display:inline-block; margin-bottom:1.6rem; }
+.bigquote h2{
+  font-size:clamp(2rem,5.4vw,4.6rem);
+  font-weight:300; line-height:1.12; color:var(--white);
+}
+.bigquote h2 em{ font-style:italic; color:var(--sand); }
+.bigquote .bq-who{
+  margin-top:2rem; font-size:.74rem; letter-spacing:.22em;
+  text-transform:uppercase; color:rgba(246,243,238,.62);
+}
+
+/* =================================================================
+   KONTAKT
+   ================================================================= */
+.contact{ padding:clamp(6rem,15vh,11rem) 0; }
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(2.5rem,7vw,6rem);
+  align-items:start;
+}
+.contact-left h2{
+  font-size:clamp(2.6rem,7vw,5.5rem);
+  font-weight:300;
+  line-height:1;
+  margin:1.6rem 0 2rem;
+}
+.contact-left h2 em{ font-style:italic; color:var(--terra); }
+.contact-left p{ color:var(--ink-soft); max-width:38ch; margin-bottom:2.5rem; }
+.contact-detail{
+  display:block; margin-bottom:1.4rem;
+}
+.contact-detail small{
+  font-size:.7rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--terra); font-weight:600; display:block; margin-bottom:.3rem;
+}
+.contact-detail a, .contact-detail span{
+  font-family:var(--serif); font-size:1.3rem; color:var(--ink);
+}
+.contact-detail a{ transition:color .35s var(--ease); }
+.contact-detail a:hover{ color:var(--terra); }
+
+/* Formular */
+form{ display:grid; gap:1.6rem; }
+.field{ position:relative; }
+.field input,.field textarea,.field select{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid var(--line);
+  padding:.9rem 0;
+  font-family:var(--sans);
+  font-size:1rem;
+  color:var(--ink);
+  cursor:none;
+  transition:border-color .4s var(--ease);
+}
+.field textarea{ resize:vertical; min-height:90px; }
+.field select{ appearance:none; cursor:none; }
+.field label{
+  position:absolute; left:0; top:.9rem;
+  font-size:1rem; color:var(--ink-soft);
+  pointer-events:none;
+  transition:transform .4s var(--ease), font-size .4s var(--ease), color .4s var(--ease);
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  outline:none; border-color:var(--terra);
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label,
+.field.filled label{
+  transform:translateY(-1.5rem);
+  font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--terra);
+}
+.field-row{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; }
+button.submit{
+  justify-self:start;
+  margin-top:.8rem;
+  background:var(--ink); color:var(--cream);
+  border:1px solid var(--ink);
+  padding:1rem 2.4rem;
+  border-radius:40px;
+  font-family:var(--sans); font-weight:600;
+  font-size:.82rem; letter-spacing:.16em; text-transform:uppercase;
+  cursor:none;
+  display:inline-flex; align-items:center; gap:.8rem;
+  transition:background .4s var(--ease), color .4s var(--ease), gap .4s var(--ease);
+}
+button.submit:hover{ background:var(--terra); border-color:var(--terra); gap:1.3rem; }
+.form-note{
+  font-size:.78rem; color:var(--ink-soft); margin-top:.4rem;
+}
+.form-success{
+  display:none;
+  padding:1.2rem 1.4rem;
+  border:1px solid var(--terra);
+  background:rgba(176,106,72,.06);
+  color:var(--ink);
+  font-size:.92rem;
+  border-radius:2px;
+}
+.form-success.show{ display:block; }
+
+/* =================================================================
+   FOOTER
+   ================================================================= */
+footer.site{
+  background:var(--dark);
+  color:var(--cream);
+  padding:clamp(4rem,9vh,6rem) 0 2.5rem;
+}
+.footer-top{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:2rem; flex-wrap:wrap;
+  padding-bottom:clamp(3rem,7vh,5rem);
+  border-bottom:1px solid rgba(246,243,238,.14);
+}
+.footer-top h2{
+  font-size:clamp(2.4rem,7vw,5.5rem);
+  font-weight:300;
+  color:var(--white);
+  line-height:.98;
+}
+.footer-top h2 em{ font-style:italic; color:var(--sand); }
+.footer-social{ display:flex; gap:1.6rem; flex-wrap:wrap; }
+.footer-social a{
+  font-size:.78rem; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(246,243,238,.7);
+  position:relative; padding-bottom:.2rem;
+  transition:color .35s var(--ease);
+}
+.footer-social a::after{
+  content:""; position:absolute; left:0; bottom:0; width:100%; height:1px;
+  background:var(--sand); transform:scaleX(0); transform-origin:right;
+  transition:transform .4s var(--ease);
+}
+.footer-social a:hover{ color:var(--cream); }
+.footer-social a:hover::after{ transform:scaleX(1); transform-origin:left; }
+.footer-mid{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:2rem; padding:clamp(2.5rem,6vh,4rem) 0;
+  border-bottom:1px solid rgba(246,243,238,.14);
+}
+.footer-col h4{
+  font-family:var(--sans); font-size:.7rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--sand); font-weight:600;
+  margin-bottom:1.1rem;
+}
+.footer-col a, .footer-col span{
+  display:block; font-size:.86rem; color:rgba(246,243,238,.66);
+  margin-bottom:.55rem; transition:color .3s var(--ease);
+}
+.footer-col a:hover{ color:var(--cream); }
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center;
+  gap:1rem; flex-wrap:wrap;
+  padding-top:2.5rem;
+  font-size:.76rem; color:rgba(246,243,238,.55);
+  letter-spacing:.04em;
+}
+.footer-bottom a{ color:var(--sand); transition:color .3s var(--ease); }
+.footer-bottom a:hover{ color:var(--cream); }
+.pagecraft-credit{ letter-spacing:.1em; }
+@media(max-width:760px){ .footer-mid{ grid-template-columns:1fr 1fr; } }
+
+/* =================================================================
+   LIGHTBOX
+   ================================================================= */
+.lightbox{
+  position:fixed; inset:0; z-index:5000;
+  background:rgba(20,16,12,.94);
+  backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  padding:clamp(1.5rem,6vw,5rem);
+  opacity:0; visibility:hidden;
+  transition:opacity .5s var(--ease), visibility .5s var(--ease);
+}
+.lightbox.open{ opacity:1; visibility:visible; }
+.lightbox figure{
+  position:relative;
+  max-width:1100px; width:100%;
+  transform:scale(.92);
+  transition:transform .6s var(--ease);
+}
+.lightbox.open figure{ transform:scale(1); }
+.lightbox img{
+  width:100%; max-height:78vh; object-fit:contain;
+  border-radius:2px;
+  box-shadow:0 40px 120px rgba(0,0,0,.5);
+}
+.lightbox figcaption{
+  margin-top:1.2rem;
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:1rem; flex-wrap:wrap;
+  color:var(--cream);
+}
+.lightbox figcaption .lb-title{
+  font-family:var(--serif); font-size:1.5rem; font-weight:400;
+}
+.lightbox figcaption .lb-cat{
+  font-size:.7rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--sand); font-weight:600;
+}
+.lb-count{
+  font-size:.7rem; letter-spacing:.2em; color:rgba(246,243,238,.5);
+}
+.lb-close{
+  position:absolute; top:clamp(1rem,3vw,2rem); right:clamp(1rem,3vw,2rem);
+  width:48px; height:48px; border-radius:50%;
+  border:1px solid rgba(246,243,238,.4);
+  background:none; color:var(--cream);
+  display:flex; align-items:center; justify-content:center;
+  cursor:none;
+  transition:background .35s var(--ease), transform .35s var(--ease);
+}
+.lb-close:hover{ background:rgba(246,243,238,.14); transform:rotate(90deg); }
+.lb-nav{
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:54px; height:54px; border-radius:50%;
+  border:1px solid rgba(246,243,238,.3);
+  background:none; color:var(--cream);
+  display:flex; align-items:center; justify-content:center;
+  cursor:none;
+  transition:background .35s var(--ease);
+}
+.lb-nav:hover{ background:rgba(246,243,238,.14); }
+.lb-prev{ left:clamp(.5rem,2vw,1.5rem); }
+.lb-next{ right:clamp(.5rem,2vw,1.5rem); }
+
+/* =================================================================
+   RESPONSIVE
+   ================================================================= */
+@media(max-width:980px){
+  .statement-grid{ grid-template-columns:1fr; }
+  .statement-portrait{ max-width:440px; }
+  .edit-row,.edit-row.reverse{ grid-template-columns:1fr; direction:ltr; }
+  .contact-grid{ grid-template-columns:1fr; }
+  .quotes{ grid-template-columns:1fr; }
+  .quote{ padding-top:1.8rem; }
+  .prints-grid{ grid-template-columns:1fr 1fr; }
+  .gallery{ grid-template-columns:repeat(6,1fr); }
+  .g-tall,.g-med,.g-col4{ grid-column:span 3; }
+  .g-wide,.g-sq,.g-big,.g-med2{ grid-column:span 6; }
+  .g-sq{ aspect-ratio:4/3; }
+}
+@media(max-width:760px){
+  .nav-links{ display:none; }
+  .burger{ display:flex; }
+  .nav-cta{ display:none; }
+  .gallery{ grid-template-columns:1fr; gap:1rem; }
+  .g-tall,.g-wide,.g-sq,.g-big,.g-med,.g-med2,.g-col4{ grid-column:1/-1; }
+  .g-tall,.g-med,.g-col4{ aspect-ratio:4/5; }
+  .g-wide,.g-big,.g-med2{ aspect-ratio:4/3; }
+  .prints-grid{ grid-template-columns:1fr; }
+  .field-row{ grid-template-columns:1fr; }
+  .scroll-hint{ display:none; }
+  .lb-nav{ width:44px; height:44px; }
+
+  /* Story-Fluss -> einspaltig gestapelt */
+  .story-scene{ grid-template-columns:1fr; gap:1.2rem; }
+  .story-scene:nth-child(even){ direction:ltr; }
+  .ss-cap .cap-txt{ max-width:none; }
+
+  /* Horizontale Galerie -> snap-scroll */
+  .hgal-stage{ position:relative; height:auto; display:block; padding:clamp(3rem,8vh,5rem) 0; }
+  .hgal-head{ position:static; padding-inline:var(--gut); margin-bottom:1.6rem; }
+  .hgal-track{
+    overflow-x:auto; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch; transform:none !important;
+    padding-bottom:1rem;
+  }
+  .hcard{ scroll-snap-align:center; width:78vw; }
+  .hcard.land{ width:86vw; }
+  .hgal-progress,.hgal-hint{ display:none; }
+}
+@media(max-width:760px) and (pointer:coarse){
+  body{ cursor:auto; }
+  .cursor-dot,.cursor-ring{ display:none; }
+  a,button,.gitem,.svc-head,input,textarea,select,.burger,.lb-close,.lb-nav,
+  .field input,.field textarea,.field select,.hcard,.print-media,.filter-tabs button{ cursor:auto; }
+  button.submit{ cursor:pointer; }
+}
+
+/* prefers-reduced-motion — scrollgebundene Effekte aus, alles sichtbar */
+@media(prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition-duration:.01ms !important; }
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+  .img-reveal img{ clip-path:none !important; transform:none !important; opacity:1 !important; }
+  .hero-bg,.parallax-img,.gitem .frame,.bq-bg{ transform:none !important; }
+  .hero .line-mask > span{ transform:none !important; }
+  .hero-sub{ opacity:1 !important; transform:none !important; }
+  .intro p.big .w{ color:var(--ink) !important; }
+  .intro p.big em .w{ color:var(--terra) !important; }
+  /* Story-Fluss: Bilder statisch, kein Drift */
+  .ss-media img{ position:absolute !important; inset:0 !important; height:100% !important; transform:none !important; }
+  /* Horizontale Galerie -> normaler Scroll */
+  .hgal-stage{ position:relative !important; height:auto; padding:4rem 0; display:block; }
+  .hgal-head{ position:static !important; padding-inline:var(--gut); margin-bottom:1.6rem; }
+  .hgal-track{ overflow-x:auto; transform:none !important; }
+  .hgal-progress,.hgal-hint{ display:none; }
+  .cursor-dot,.cursor-ring{ display:none; }
+  body{ cursor:auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll-Progress -->
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-ring" id="cursorRing"><span class="view-label">Ansehen</span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ========================= NAVBAR ========================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" data-cursor="hover">Aurelia<span class="dot"></span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#statement">Atelier</a></li>
+        <li><a href="#portfolio">Serien</a></li>
+        <li><a href="#horizon">Galerie</a></li>
+        <li><a href="#services">Leistungen</a></li>
+        <li><a href="#prints">Editionen</a></li>
+        <li><a href="#contact" class="nav-cta">Anfrage</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile-Menü -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#statement">Atelier</a>
+  <a href="#portfolio">Serien</a>
+  <a href="#horizon">Galerie</a>
+  <a href="#services">Leistungen</a>
+  <a href="#prints">Editionen</a>
+  <a href="#contact">Anfrage</a>
+  <span class="mm-foot">Hamburg · seit 2012</span>
+</div>
+
+<!-- ========================= HERO ========================= -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg">
+    <img
+      src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1900&q=80"
+      alt="Porträt einer Frau in warmem Tageslicht, editorial fotografiert"
+      onload="this.classList.add('loaded')">
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow label" style="color:var(--cream)">Fotografie &amp; Visual Art — seit 2012</p>
+    <h1>
+      <span class="line-mask"><span>Licht, das <em>bleibt.</em></span></span>
+      <span class="line-mask"><span>Bilder, die ruhen.</span></span>
+    </h1>
+    <p class="hero-sub">
+      Ich bin Aurelia — Fotografin für Porträt, Editorial und stille Momente.
+      Mein Anspruch ist eine Bildsprache, die nicht laut sein muss, um zu berühren.
+    </p>
+  </div>
+  <div class="scroll-hint">
+    <span>Scrollen</span>
+    <span class="bar"></span>
+  </div>
+</section>
+
+<!-- ========================= INTRO-STATEMENT ========================= -->
+<section class="intro">
+  <div class="wrap">
+    <p class="label reveal">Eine Haltung, kein Filter</p>
+    <p class="big" id="introBig">
+      <span>Ich</span> <span>fotografiere</span> <span>Menschen</span> <span>so,</span>
+      <span>wie</span> <span>sie</span> <span>sind,</span> <span>wenn</span>
+      <span>sie</span> <span>glauben,</span> <span>dass</span> <span>niemand</span>
+      <span>hinsieht</span> <span>—</span> <em><span>ehrlich,</span> <span>ruhig,</span>
+      <span>für</span> <span>immer.</span></em>
+    </p>
+  </div>
+</section>
+
+<!-- ========================= STORY 1 — Serie "Lumen" (Editorial-Fluss) ========================= -->
+<section class="story" id="story1">
+  <div class="wrap">
+    <div class="story-head reveal">
+      <span class="label">Serie · Lumen</span>
+      <h2>Ein Gesicht, <em>fünf Wahrheiten</em></h2>
+    </div>
+
+    <div class="story-flow">
+      <figure class="story-scene reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1503185912284-5271ff81b9a8?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Editorial-Porträt einer Frau mit dramatischem Seitenlicht" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">01 — Ankommen</div>
+          <p class="cap-txt">Die ersten Minuten gehören dem Zögern. Noch trägt jeder seine Fassung wie einen Mantel.</p>
+        </figcaption>
+      </figure>
+      <figure class="story-scene reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Profil einer Frau im weichen Fensterlicht" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">02 — Stille</div>
+          <p class="cap-txt">Dann kommt der Moment, in dem das Posieren vergessen wird — und das Licht übernimmt.</p>
+        </figcaption>
+      </figure>
+      <figure class="story-scene reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Nahaufnahme eines Mannes mit ruhigem, direktem Blick" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">03 — Blick</div>
+          <p class="cap-txt">Ein Blick, der nichts mehr beweisen will. Genau hier beginnt das Bild zu atmen.</p>
+        </figcaption>
+      </figure>
+      <figure class="story-scene reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Porträt einer Frau, das Gesicht halb im Schatten" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">04 — Schatten</div>
+          <p class="cap-txt">Was wir verbergen, erzählt oft mehr als das, was wir zeigen. Auch der Schatten ist Porträt.</p>
+        </figcaption>
+      </figure>
+      <figure class="story-scene reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Junge Frau lacht im Gegenlicht" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">05 — Freiheit</div>
+          <p class="cap-txt">Und am Ende, wenn niemand mehr hinsieht, fällt das letzte Lachen ehrlich aus.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= STATEMENT / ABOUT ========================= -->
+<section class="statement" id="statement">
+  <div class="wrap">
+    <div class="statement-grid">
+      <div class="statement-portrait img-reveal reveal" data-cursor="hover">
+        <div class="parallax-img" data-parallax="0.12">
+          <img
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1100&q=80"
+            alt="Porträt von Aurelia, der Fotografin, in natürlichem Licht"
+            loading="lazy">
+        </div>
+        <span class="tag">Aurelia Vogt · Hamburg</span>
+      </div>
+      <div class="statement-text">
+        <p class="label reveal">Das Atelier</p>
+        <h2 class="reveal d1">Ich fotografiere nicht, was ich sehe — sondern <em>wie es sich anfühlt.</em></h2>
+        <p class="reveal d2">
+          Begonnen hat alles mit einer geliehenen Kamera und der Frage, warum manche Bilder
+          uns jahrelang im Gedächtnis bleiben. Heute, mehr als ein Jahrzehnt später, gilt
+          dieselbe Frage jedem Auftrag: Was bleibt, wenn das Offensichtliche verschwindet?
+        </p>
+        <p class="reveal d2">
+          Meine Arbeiten leben von zurückhaltendem Licht, ehrlichen Gesten und einer Ruhe,
+          die Menschen erlaubt, ganz sie selbst zu sein. Kein Posieren, kein Lärm —
+          nur der präzise Moment, in dem ein Gesicht aufhört, eine Rolle zu spielen.
+        </p>
+        <p class="sig reveal d3">Aurelia</p>
+        <div class="statement-meta reveal d3">
+          <div><span class="num">12+</span><small>Jahre Erfahrung</small></div>
+          <div><span class="num">240</span><small>Projekte weltweit</small></div>
+          <div><span class="num">9</span><small>Magazin-Strecken</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= PORTFOLIO / SERIEN (Filter) ========================= -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal">Ausgewählte <em>Serien</em></h2>
+      <p class="reveal d1">Eine Auswahl aus zwölf Jahren Arbeit — Porträt, Architektur,
+        Natur, Mode und Reise. Jedes Bild ist Teil einer größeren Erzählung.</p>
+    </div>
+
+    <div class="filter-tabs reveal d1" id="filterTabs">
+      <button class="active" data-filter="all">Alle</button>
+      <button data-filter="portrait">Porträt</button>
+      <button data-filter="editorial">Editorial</button>
+      <button data-filter="mode">Mode</button>
+      <button data-filter="architektur">Architektur</button>
+      <button data-filter="natur">Natur</button>
+      <button data-filter="reise">Reise</button>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <!-- 1 -->
+      <figure class="gitem g-tall img-reveal reveal" data-cat-key="portrait" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80"
+              data-title="Stilles Profil" data-cat="Porträt · 2023">
+        <div class="frame" data-parallax="0.07">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=80"
+               alt="Porträt einer Frau im Profil, weiches Seitenlicht" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Porträt · 2023</span><span class="ttl">Stilles Profil</span></figcaption>
+      </figure>
+
+      <!-- 2 -->
+      <figure class="gitem g-wide img-reveal reveal d1" data-cat-key="architektur" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=80"
+              data-title="Beton &amp; Himmel" data-cat="Architektur · 2022">
+        <div class="frame" data-parallax="0.05">
+          <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=80"
+               alt="Moderne Architektur, geometrische Betonfassade gegen Himmel" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Architektur · 2022</span><span class="ttl">Beton &amp; Himmel</span></figcaption>
+      </figure>
+
+      <!-- 3 -->
+      <figure class="gitem g-sq img-reveal reveal" data-cat-key="natur" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80"
+              data-title="Goldene Stunde" data-cat="Natur · 2021">
+        <div class="frame" data-parallax="0.08">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1100&q=80"
+               alt="Sonnenstrahlen über einer weiten Berglandschaft" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Natur · 2021</span><span class="ttl">Goldene Stunde</span></figcaption>
+      </figure>
+
+      <!-- 4 -->
+      <figure class="gitem g-med img-reveal reveal d1" data-cat-key="mode" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=80"
+              data-title="Leinen &amp; Licht" data-cat="Mode · 2023">
+        <div class="frame" data-parallax="0.06">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1100&q=80"
+               alt="Modeaufnahme einer Frau in heller Leinenkleidung" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Mode · 2023</span><span class="ttl">Leinen &amp; Licht</span></figcaption>
+      </figure>
+
+      <!-- 5 -->
+      <figure class="gitem g-med2 img-reveal reveal d2" data-cat-key="reise" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80"
+              data-title="Nordlicht" data-cat="Reise · 2022">
+        <div class="frame" data-parallax="0.05">
+          <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=80"
+               alt="Weite skandinavische Landschaft mit kühlem Licht" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Reise · 2022</span><span class="ttl">Nordlicht</span></figcaption>
+      </figure>
+
+      <!-- 6 -->
+      <figure class="gitem g-big img-reveal reveal" data-cat-key="portrait" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1600&q=80"
+              data-title="Der Blick" data-cat="Porträt · 2024">
+        <div class="frame" data-parallax="0.05">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1500&q=80"
+               alt="Nahaufnahme eines Mannes mit direktem, ruhigem Blick" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Porträt · 2024</span><span class="ttl">Der Blick</span></figcaption>
+      </figure>
+
+      <!-- 7 -->
+      <figure class="gitem g-tall img-reveal reveal d1" data-cat-key="editorial" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=80"
+              data-title="Unbeschwert" data-cat="Editorial · 2023">
+        <div class="frame" data-parallax="0.07">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1100&q=80"
+               alt="Junge Frau lacht im Gegenlicht, editorial" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Editorial · 2023</span><span class="ttl">Unbeschwert</span></figcaption>
+      </figure>
+
+      <!-- 8 -->
+      <figure class="gitem g-col4 img-reveal reveal d2" data-cat-key="mode" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80"
+              data-title="Wollweiß" data-cat="Mode · 2024">
+        <div class="frame" data-parallax="0.07">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1100&q=80"
+               alt="Modeporträt einer Frau in hellem Wollmantel" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Mode · 2024</span><span class="ttl">Wollweiß</span></figcaption>
+      </figure>
+
+      <!-- 9 -->
+      <figure class="gitem g-col4 img-reveal reveal" data-cat-key="portrait" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1600&q=80"
+              data-title="Halbschatten" data-cat="Porträt · 2022">
+        <div class="frame" data-parallax="0.07">
+          <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=80"
+               alt="Porträt einer Frau, halb im Schatten" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Porträt · 2022</span><span class="ttl">Halbschatten</span></figcaption>
+      </figure>
+
+      <!-- 10 -->
+      <figure class="gitem g-col4 img-reveal reveal d1" data-cat-key="natur" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=80"
+              data-title="See im Nebel" data-cat="Natur · 2023">
+        <div class="frame" data-parallax="0.07">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=80"
+               alt="Stiller Bergsee im Morgennebel" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Natur · 2023</span><span class="ttl">See im Nebel</span></figcaption>
+      </figure>
+
+      <!-- 11 -->
+      <figure class="gitem g-wide img-reveal reveal d1" data-cat-key="reise" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1600&q=80"
+              data-title="Hochland" data-cat="Reise · 2021">
+        <div class="frame" data-parallax="0.05">
+          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1400&q=80"
+               alt="Weite Hochlandlandschaft mit dramatischem Himmel" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Reise · 2021</span><span class="ttl">Hochland</span></figcaption>
+      </figure>
+
+      <!-- 12 -->
+      <figure class="gitem g-med img-reveal reveal d2" data-cat-key="editorial" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1521146764736-56c929d59c83?auto=format&fit=crop&w=1600&q=80"
+              data-title="Zwischen Wänden" data-cat="Editorial · 2024">
+        <div class="frame" data-parallax="0.06">
+          <img src="https://images.unsplash.com/photo-1521146764736-56c929d59c83?auto=format&fit=crop&w=1100&q=80"
+               alt="Editorial-Aufnahme einer Frau in minimalistischem Raum" loading="lazy">
+        </div>
+        <figcaption class="overlay"><span class="cat">Editorial · 2024</span><span class="ttl">Zwischen Wänden</span></figcaption>
+      </figure>
+
+      <p class="gallery-empty" id="galleryEmpty">In dieser Kategorie liegen aktuell keine Arbeiten vor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= HORIZONTALE GALERIE (Seitwärts-Drift, kein Pin) ========================= -->
+<section class="hgal" id="horizon">
+  <div class="hgal-stage">
+    <div class="hgal-head">
+      <span class="label">Im Vorbeigehen</span>
+      <h2>Eine <em>Wand</em> aus Bildern</h2>
+    </div>
+    <div class="hgal-track" id="hgalTrack">
+      <figure class="hcard" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1600&q=80"
+              data-title="Der Sucher" data-cat="Porträt">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Porträt eines Mannes mit nachdenklichem Ausdruck" loading="lazy">
+        <figcaption class="cap"><span class="c-cat">Porträt</span><span class="c-ttl">Der Sucher</span></figcaption>
+      </figure>
+      <figure class="hcard land" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1700&q=80"
+              data-title="Grünes Tal" data-cat="Natur">
+        <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1200&q=80" alt="Sattgrünes Tal unter weitem Himmel" loading="lazy">
+        <figcaption class="cap"><span class="c-cat">Natur</span><span class="c-ttl">Grünes Tal</span></figcaption>
+      </figure>
+      <figure class="hcard" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=1600&q=80"
+              data-title="Im Rauch" data-cat="Editorial">
+        <img src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=900&q=80" alt="Editorial-Porträt eines Mannes im weichen Licht" loading="lazy">
+        <figcaption class="cap"><span class="c-cat">Editorial</span><span class="c-ttl">Im Rauch</span></figcaption>
+      </figure>
+      <figure class="hcard" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?auto=format&fit=crop&w=1600&q=80"
+              data-title="Salzluft" data-cat="Mode">
+        <img src="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?auto=format&fit=crop&w=900&q=80" alt="Modeaufnahme am Meer im Abendlicht" loading="lazy">
+        <figcaption class="cap"><span class="c-cat">Mode</span><span class="c-ttl">Salzluft</span></figcaption>
+      </figure>
+      <figure class="hcard land" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1700&q=80"
+              data-title="Bergkamm" data-cat="Reise">
+        <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=80" alt="Bergkamm im Morgenlicht über den Wolken" loading="lazy">
+        <figcaption class="cap"><span class="c-cat">Reise</span><span class="c-ttl">Bergkamm</span></figcaption>
+      </figure>
+      <figure class="hcard" data-cursor="view"
+              data-img="https://images.unsplash.com/photo-1496360166961-10a51d5f367a?auto=format&fit=crop&w=1600&q=80"
+              data-title="Hände" data-cat="Detail">
+        <img src="https://images.unsplash.com/photo-1496360166961-10a51d5f367a?auto=format&fit=crop&w=900&q=80" alt="Detailaufnahme zweier Hände im warmen Licht" loading="lazy">
+        <figcaption class="cap"><span class="c-cat">Detail</span><span class="c-ttl">Hände</span></figcaption>
+      </figure>
+    </div>
+    <div class="hgal-progress"><i id="hgalBar"></i></div>
+    <div class="hgal-hint">
+      Weiterscrollen
+      <svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= EDITORIAL-STRECKE (dunkel) ========================= -->
+<section class="editorial" id="editorial">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal">Aus dem <em>Archiv</em></h2>
+      <p class="reveal d1">Zwei Auftragsstrecken, die mir besonders nah sind — beide
+        entstanden aus einer einzigen Frage, beide weit über den Auftrag hinausgewachsen.</p>
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-figure img-reveal reveal" data-cursor="view"
+           data-img="https://images.unsplash.com/photo-1503185912284-5271ff81b9a8?auto=format&fit=crop&w=1600&q=80"
+           data-title="Zwischen den Zeiten" data-cat="Editorial · Hamburg">
+        <div class="parallax-img" data-parallax="0.1">
+          <img src="https://images.unsplash.com/photo-1503185912284-5271ff81b9a8?auto=format&fit=crop&w=1200&q=80"
+               alt="Editorial-Porträt einer Frau mit dramatischem Licht und Schatten" loading="lazy">
+        </div>
+      </div>
+      <div class="edit-text">
+        <p class="label reveal">Strecke No. 04</p>
+        <h3 class="reveal d1">Zwischen den <em>Zeiten</em></h3>
+        <p class="reveal d2">
+          Eine Auftragsstrecke über das Älterwerden — ohne Beschönigung, ohne Pathos.
+          Sechs Frauen zwischen 24 und 71, fotografiert im selben Licht, am selben Fenster,
+          mit demselben Respekt.
+        </p>
+        <p class="reveal d2">
+          Entstanden ist eine Serie, die zeigt, dass Schönheit keine Frage des Alters ist,
+          sondern der Aufmerksamkeit, mit der man jemandem begegnet.
+        </p>
+        <a href="#contact" class="link-arrow reveal d3" data-cursor="hover">
+          Strecke anfragen
+          <svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="edit-row reverse">
+      <div class="edit-figure img-reveal reveal" data-cursor="view"
+           data-img="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1600&q=80"
+           data-title="Stadt im Nebel" data-cat="Reportage · Reise">
+        <div class="parallax-img" data-parallax="0.1">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80"
+               alt="Stadtansicht im Morgennebel, ruhige Reportagefotografie" loading="lazy">
+        </div>
+      </div>
+      <div class="edit-text">
+        <p class="label reveal">Strecke No. 07</p>
+        <h3 class="reveal d1">Stadt im <em>Nebel</em></h3>
+        <p class="reveal d2">
+          Drei Morgen in einer fremden Stadt, immer zur blauen Stunde, immer bevor der
+          erste Mensch erwachte. Eine Liebeserklärung an die Stille, bevor der Tag beginnt.
+        </p>
+        <p class="reveal d2">
+          Diese Reportage entstand frei, ohne Auftrag — und wurde später von einem
+          internationalen Reisemagazin als Doppelseite gedruckt.
+        </p>
+        <a href="#portfolio" class="link-arrow reveal d3" data-cursor="hover">
+          Mehr Serien ansehen
+          <svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= BIG-QUOTE-BÜHNE (dunkel, full-bleed) ========================= -->
+<section class="bigquote">
+  <div class="bq-bg" data-parallax="0.14">
+    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1900&q=80"
+         alt="Weite, ruhige Landschaft im Dämmerlicht als Hintergrund" loading="lazy">
+  </div>
+  <div class="bq-inner">
+    <span class="label">Credo</span>
+    <h2 class="reveal">„Ein gutes Bild zeigt nicht, wie jemand aussieht — sondern <em>wie es war, ihm zu begegnen.</em>“</h2>
+    <p class="bq-who reveal d2">Aurelia Vogt</p>
+  </div>
+</section>
+
+<!-- ========================= LEISTUNGEN (aufklappbar) ========================= -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal">Wie wir <em>zusammenarbeiten</em></h2>
+      <p class="reveal d1">Vier Felder, ein Versprechen: ehrliche Bilder, mit Sorgfalt
+        gemacht und in Ruhe übergeben. Tippen Sie ein Feld an für Details.</p>
+    </div>
+
+    <div class="svc-list" id="svcList">
+      <article class="svc-item reveal">
+        <div class="svc-head" data-cursor="hover">
+          <span class="svc-num">01</span>
+          <h3>Porträt</h3>
+          <span class="svc-plus"></span>
+        </div>
+        <div class="svc-body"><div><div class="svc-body-inner">
+          <p>Persönliche Sessions im Studio oder an Ihrem Lieblingsort. Für Menschen, die ein
+             Bild von sich möchten, das sich nicht wie eine Maske anfühlt. Wir beginnen mit
+             einem Gespräch, nicht mit der Kamera.
+             <span class="svc-price">Ab 480 € · ca. 90 Minuten · 12 finale Bilder</span></p>
+          <ul>
+            <li>Vorgespräch &amp; Moodboard inklusive</li>
+            <li>Studio im Atelier oder Outdoor in Hamburg</li>
+            <li>Sorgfältige Bildauswahl gemeinsam mit Ihnen</li>
+            <li>Hochwertige Retusche, natürlich gehalten</li>
+            <li>Lieferung über private Online-Galerie</li>
+          </ul>
+        </div></div></div>
+      </article>
+
+      <article class="svc-item reveal d1">
+        <div class="svc-head" data-cursor="hover">
+          <span class="svc-num">02</span>
+          <h3>Hochzeit</h3>
+          <span class="svc-plus"></span>
+        </div>
+        <div class="svc-body"><div><div class="svc-body-inner">
+          <p>Den ganzen Tag begleitend, nie inszenierend. Ich halte fest, was ohnehin
+             geschieht — die Blicke, die niemand bemerkt, die echten Tränen, das Lachen danach.
+             <span class="svc-price">Ab 1.900 € · ganztägige Begleitung</span></p>
+          <ul>
+            <li>Kennenlern-Termin lange vor dem Tag</li>
+            <li>Dokumentarischer Stil, kein Dauer-Posieren</li>
+            <li>Zweitfotograf:in auf Wunsch</li>
+            <li>300+ bearbeitete Bilder als Online-Galerie</li>
+            <li>Optional: gedrucktes Fine-Art-Album</li>
+          </ul>
+        </div></div></div>
+      </article>
+
+      <article class="svc-item reveal">
+        <div class="svc-head" data-cursor="hover">
+          <span class="svc-num">03</span>
+          <h3>Editorial</h3>
+          <span class="svc-plus"></span>
+        </div>
+        <div class="svc-body"><div><div class="svc-body-inner">
+          <p>Bildstrecken für Magazine, Verlage und Kulturhäuser. Konzeptstark, ruhig
+             erzählt, vom ersten Moodboard bis zur druckfertigen Datei.
+             <span class="svc-price">Auf Anfrage · Tages- oder Projektsatz</span></p>
+          <ul>
+            <li>Konzeptentwicklung &amp; Bildregie</li>
+            <li>Casting- und Location-Beratung</li>
+            <li>Set-Betreuung mit kleinem Team</li>
+            <li>Druckfertige Daten nach Magazin-Standard</li>
+            <li>Erfahrung mit nationalen &amp; internationalen Titeln</li>
+          </ul>
+        </div></div></div>
+      </article>
+
+      <article class="svc-item reveal d1">
+        <div class="svc-head" data-cursor="hover">
+          <span class="svc-num">04</span>
+          <h3>Commercial</h3>
+          <span class="svc-plus"></span>
+        </div>
+        <div class="svc-body"><div><div class="svc-body-inner">
+          <p>Markenfotografie für Labels, die Wert auf Haltung legen. Produkte, Räume und
+             Gesichter, die zur Identität einer Marke werden — nicht zur Werbung.
+             <span class="svc-price">Auf Anfrage · projektbasiert</span></p>
+          <ul>
+            <li>Brand-Workshop zur Bildwelt</li>
+            <li>Kampagnen-, Produkt- &amp; Interieurfotografie</li>
+            <li>Konsistente Bildsprache über alle Kanäle</li>
+            <li>Nutzungsrechte klar &amp; fair geregelt</li>
+            <li>Lieferung in allen benötigten Formaten</li>
+          </ul>
+        </div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= STORY 2 — Prozess (Editorial-Fluss) ========================= -->
+<section class="story" id="story2">
+  <div class="wrap">
+    <div class="story-head reveal">
+      <span class="label">Der Weg zum Bild</span>
+      <h2>Vier <em>Schritte</em>, ein Ergebnis</h2>
+    </div>
+
+    <div class="story-flow">
+      <figure class="story-scene wide reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Kameradetail und Notizen auf einem Holztisch" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">01 — Zuhören</div>
+          <p class="cap-txt">Bevor eine Kamera ausgepackt wird, sprechen wir. Wer sind Sie? Was soll bleiben?</p>
+        </figcaption>
+      </figure>
+      <figure class="story-scene wide reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Atelier mit weichem Tageslicht und Pflanzen" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">02 — Vorbereiten</div>
+          <p class="cap-txt">Licht, Ort und Stimmung werden geplant — damit am Set Raum für das Unerwartete bleibt.</p>
+        </figcaption>
+      </figure>
+      <figure class="story-scene wide reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Fotografin am Werk, Hände an der Kamera" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">03 — Fotografieren</div>
+          <p class="cap-txt">Ruhig, ohne Eile. Die besten Bilder entstehen meist, wenn niemand mehr „bereit“ sein will.</p>
+        </figcaption>
+      </figure>
+      <figure class="story-scene wide reveal">
+        <div class="ss-media">
+          <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&w=1400&q=80"
+               data-pdrift="0.05" alt="Abzüge und Bildauswahl auf einem Lichttisch" loading="lazy">
+        </div>
+        <figcaption class="ss-cap">
+          <div class="cap-no">04 — Übergeben</div>
+          <p class="cap-txt">Eine sorgfältige Auswahl, fein bearbeitet, in Ruhe übergeben — kein Stapel, eine Erzählung.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= PRINTS / EDITIONEN ========================= -->
+<section class="prints" id="prints">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal">Prints &amp; <em>Editionen</em></h2>
+      <p class="reveal d1">Ausgewählte Arbeiten als limitierte Fine-Art-Prints — auf Velthorn-Papier,
+        nummeriert und signiert. Demo-Preise.</p>
+    </div>
+
+    <div class="prints-grid">
+      <article class="print-card reveal" data-cursor="hover">
+        <div class="print-media" data-cursor="view"
+             data-img="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80"
+             data-title="Goldene Stunde" data-cat="Print · Edition 25">
+          <span class="print-badge">Edition / 25</span>
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80" alt="Print: Sonnenstrahlen über einer Berglandschaft" loading="lazy">
+        </div>
+        <div class="print-info">
+          <span class="p-cat">Natur · Fine-Art</span>
+          <h3>Goldene Stunde</h3>
+          <p>Das letzte Licht über den Bergen — auf mattem Baryt-Papier, ein warmer Ankerpunkt für jeden Raum.</p>
+          <div class="print-foot">
+            <span class="print-price">ab 180 €<small> / 40×50</small></span>
+            <span class="print-buy">Anfragen <svg width="16" height="8" viewBox="0 0 16 8" fill="none"><path d="M0 4h13M11 1l3 3-3 3" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="print-card reveal d1" data-cursor="hover">
+        <div class="print-media" data-cursor="view"
+             data-img="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1700&q=80"
+             data-title="Bergkamm" data-cat="Print · Edition 15">
+          <span class="print-badge">Edition / 15</span>
+          <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80" alt="Print: Bergkamm über den Wolken" loading="lazy">
+        </div>
+        <div class="print-info">
+          <span class="p-cat">Reise · Fine-Art</span>
+          <h3>Bergkamm</h3>
+          <p>Ein Morgen über den Wolken, festgehalten in feinen Grautönen. Streng limitiert.</p>
+          <div class="print-foot">
+            <span class="print-price">ab 220 €<small> / 50×70</small></span>
+            <span class="print-buy">Anfragen <svg width="16" height="8" viewBox="0 0 16 8" fill="none"><path d="M0 4h13M11 1l3 3-3 3" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="print-card reveal d2" data-cursor="hover">
+        <div class="print-media" data-cursor="view"
+             data-img="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1600&q=80"
+             data-title="Der Sucher" data-cat="Print · Edition 10">
+          <span class="print-badge">Edition / 10</span>
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Print: Porträt eines nachdenklichen Mannes" loading="lazy">
+        </div>
+        <div class="print-info">
+          <span class="p-cat">Porträt · Fine-Art</span>
+          <h3>Der Sucher</h3>
+          <p>Ein Porträt, das nichts behauptet. Auf strukturiertem Velthorn-Papier, jeder Abzug signiert.</p>
+          <div class="print-foot">
+            <span class="print-price">ab 260 €<small> / 40×50</small></span>
+            <span class="print-buy">Anfragen <svg width="16" height="8" viewBox="0 0 16 8" fill="none"><path d="M0 4h13M11 1l3 3-3 3" stroke="currentColor" stroke-width="1.2"/></svg></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= PRESSE / STIMMEN ========================= -->
+<section class="press">
+  <div class="wrap">
+    <p class="label label-muted reveal" style="text-align:center; margin-bottom:2.5rem;">Veröffentlicht &amp; ausgezeichnet in</p>
+    <div class="press-logos reveal d1">
+      <span>STILRAUM</span>
+      <span>Atelier Journal</span>
+      <span>Kontur</span>
+      <span>Nordlicht Magazin</span>
+      <span>Halbton Magazin</span>
+      <span>Sehweise</span>
+    </div>
+
+    <div class="quotes">
+      <blockquote class="quote reveal">
+        <span class="mark">&ldquo;</span>
+        <p>Aurelia hat einen Moment eingefangen, von dem wir nicht wussten, dass es ihn gab.
+           Diese Bilder sind das Ehrlichste, was wir je über uns in Händen hielten.</p>
+        <span class="who">Lena &amp; Jonas — Hochzeit, Sylt</span>
+      </blockquote>
+
+      <blockquote class="quote reveal d1">
+        <span class="mark">&ldquo;</span>
+        <p>Eine Bildsprache von seltener Ruhe. Aurelias Strecke hat unsere Septemberausgabe
+           getragen — Leserzuschriften wie selten zuvor.</p>
+        <span class="who">Redaktion — Kontur Magazin</span>
+      </blockquote>
+
+      <blockquote class="quote reveal d2">
+        <span class="mark">&ldquo;</span>
+        <p>Professionell, einfühlsam, kompromisslos in der Qualität. Für unsere Markenkampagne
+           war die Zusammenarbeit ein Glücksfall — und das Ergebnis zeitlos.</p>
+        <span class="who">Mara Hoss — Creative Director, Norné Studio</span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= KONTAKT ========================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="label reveal">Kontakt</p>
+        <h2 class="reveal d1">Erzählen Sie mir von Ihrem <em>Projekt.</em></h2>
+        <p class="reveal d2">
+          Ob Porträt, Hochzeit oder eine ganze Bildstrecke — schreiben Sie mir, was Ihnen
+          vorschwebt. Ich melde mich innerhalb von zwei Werktagen persönlich zurück.
+        </p>
+
+        <div class="reveal d2">
+          <span class="contact-detail">
+            <small>E-Mail</small>
+            <a href="mailto:atelier@aurelia-studio.demo" data-cursor="hover">atelier@aurelia-studio.demo</a>
+          </span>
+          <span class="contact-detail">
+            <small>Atelier</small>
+            <span>Morgensteig 7 · 10000 Hamburg</span>
+          </span>
+          <span class="contact-detail">
+            <small>Verfügbarkeit</small>
+            <span>Aufträge ab Frühjahr 2026</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="reveal d1">
+        <form id="contactForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <input type="text" id="name" name="name" placeholder=" " required>
+              <label for="name">Ihr Name</label>
+            </div>
+            <div class="field">
+              <input type="email" id="email" name="email" placeholder=" " required>
+              <label for="email">E-Mail-Adresse</label>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field filled">
+              <select id="art" name="art">
+                <option value="portrait">Porträt</option>
+                <option value="hochzeit">Hochzeit</option>
+                <option value="editorial">Editorial</option>
+                <option value="commercial">Commercial</option>
+                <option value="print">Print / Edition</option>
+                <option value="anderes">Etwas anderes</option>
+              </select>
+              <label for="art">Art des Projekts</label>
+            </div>
+            <div class="field">
+              <input type="text" id="termin" name="termin" placeholder=" ">
+              <label for="termin">Wunschzeitraum</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <textarea id="nachricht" name="nachricht" placeholder=" " required></textarea>
+            <label for="nachricht">Ihre Nachricht</label>
+          </div>
+
+          <button type="submit" class="submit" data-cursor="hover">
+            Anfrage senden
+            <svg width="20" height="10" viewBox="0 0 20 10" fill="none"><path d="M0 5h17M14 1l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+          </button>
+          <p class="form-note">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur Bearbeitung der Anfrage zu.</p>
+          <div class="form-success" id="formSuccess">
+            Vielen Dank — Ihre Anfrage ist angekommen. Ich melde mich in Kürze persönlich bei Ihnen.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="site" id="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <h2>Sehen wir uns <em>im Licht?</em></h2>
+      <div class="footer-social">
+        <a href="#contact" data-cursor="hover">Instagram</a>
+        <a href="#contact" data-cursor="hover">Behance</a>
+        <a href="#contact" data-cursor="hover">Pinterest</a>
+        <a href="mailto:atelier@aurelia-studio.demo" data-cursor="hover">E-Mail</a>
+      </div>
+    </div>
+    <div class="footer-mid">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#statement" data-cursor="hover">Atelier</a>
+        <a href="#portfolio" data-cursor="hover">Serien</a>
+        <a href="#horizon" data-cursor="hover">Galerie</a>
+        <a href="#editorial" data-cursor="hover">Archiv</a>
+      </div>
+      <div class="footer-col">
+        <h4>Leistungen</h4>
+        <a href="#services" data-cursor="hover">Porträt</a>
+        <a href="#services" data-cursor="hover">Hochzeit</a>
+        <a href="#services" data-cursor="hover">Editorial</a>
+        <a href="#prints" data-cursor="hover">Prints &amp; Editionen</a>
+      </div>
+      <div class="footer-col">
+        <h4>Atelier</h4>
+        <span>Morgensteig 7</span>
+        <span>10000 Hamburg</span>
+        <a href="mailto:atelier@aurelia-studio.demo" data-cursor="hover">atelier@aurelia-studio.demo</a>
+      </div>
+      <div class="footer-col">
+        <h4>Verfügbarkeit</h4>
+        <span>Aufträge ab Frühjahr 2026</span>
+        <span>Deutschlandweit &amp; international</span>
+        <a href="#contact" data-cursor="hover">Anfrage starten</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr"></span> Aurelia Vogt — Fotografie &amp; Visual Art · Hamburg</span>
+      <span class="pagecraft-credit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 42" width="22" height="21" role="img" aria-label="Pagecraft" style="vertical-align:middle;margin-right:8px"><rect x="6" y="0" width="28" height="30" rx="5" fill="#D9B68C" opacity="0.1"/><rect x="6" y="0" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><text x="20" y="21.5" text-anchor="middle" fill="#E6CBA4" font-family="'DM Serif Display','Georgia',serif" font-size="21">P</text><rect x="0" y="6" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><circle cx="34" cy="29" r="3.4" fill="#D6432A"/></svg>Demo-Referenz · gestaltet von <a href="https://page-craft.de" target="_blank" rel="noopener" data-cursor="hover">Pagecraft — page-craft.de</a> · <a href="../portfolio.html" data-cursor="hover">&larr; Alle Referenzen</a></span>
+    </div>
+    <p class="demo-disclaimer" style="margin-top:1.5rem; font-size:.72rem; line-height:1.65; letter-spacing:.02em; color:rgba(246,243,238,.42); max-width:90ch;">
+      Fiktives Demo-/Konzeptprojekt zu Referenzzwecken. Marke, Texte, Personen, Adressen und alle Angaben sind frei erfunden; ein Bezug zu real existierenden Unternehmen, Orten oder Personen ist nicht beabsichtigt.
+    </p>
+  </div>
+</footer>
+
+<!-- ========================= LIGHTBOX ========================= -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Schließen" data-cursor="hover">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 2l16 16M18 2L2 18" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Vorheriges Bild" data-cursor="hover">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 2L4 9l7 7" stroke="currentColor" stroke-width="1.4"/></svg>
+  </button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Nächstes Bild" data-cursor="hover">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 2l7 7-7 7" stroke="currentColor" stroke-width="1.4"/></svg>
+  </button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption>
+      <span class="lb-title" id="lbTitle"></span>
+      <span class="lb-count" id="lbCount"></span>
+      <span class="lb-cat" id="lbCat"></span>
+    </figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isTouch = window.matchMedia("(pointer:coarse)").matches;
+  var mqMobile = window.matchMedia("(max-width:760px)");
+
+  function clamp(v,min,max){ return v<min?min:(v>max?max:v); }
+
+  /* =============================================================
+     1) NAVBAR — scrolled-State + Scroll-Progress
+     ============================================================= */
+  var nav = document.getElementById("nav");
+  var progressBar = document.getElementById("progressBar");
+  function onScrollNav(){
+    if(window.scrollY > 40) nav.classList.add("scrolled");
+    else nav.classList.remove("scrolled");
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) : 0;
+    progressBar.style.width = (clamp(p,0,1)*100).toFixed(2) + "%";
+  }
+  onScrollNav();
+
+  /* =============================================================
+     2) MOBILE-MENÜ
+     ============================================================= */
+  var burger = document.getElementById("burger");
+  var mobileMenu = document.getElementById("mobileMenu");
+  function toggleMenu(force){
+    var open = force !== undefined ? force : !mobileMenu.classList.contains("open");
+    mobileMenu.classList.toggle("open", open);
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function(){ toggleMenu(); });
+  mobileMenu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ toggleMenu(false); });
+  });
+
+  /* =============================================================
+     3) CUSTOM CURSOR (Desktop) — mit Dunkel-Kontext
+     ============================================================= */
+  var ring = document.getElementById("cursorRing");
+  var dot  = document.getElementById("cursorDot");
+  var darkSections = [];
+  function collectDarkSections(){
+    darkSections = Array.prototype.slice.call(
+      document.querySelectorAll(".editorial, .bigquote, footer.site")
+    );
+  }
+  collectDarkSections();
+  if(!isTouch && !reduceMotion){
+    var mx=window.innerWidth/2, my=window.innerHeight/2;
+    var rx=mx, ry=my;
+    window.addEventListener("mousemove", function(e){
+      mx=e.clientX; my=e.clientY;
+      dot.style.transform = "translate("+mx+"px,"+my+"px) translate(-50%,-50%)";
+      // Dunkel-Kontext bestimmen
+      var dark=false;
+      for(var i=0;i<darkSections.length;i++){
+        var r=darkSections[i].getBoundingClientRect();
+        if(my>=r.top && my<=r.bottom){ dark=true; break; }
+      }
+      ring.classList.toggle("dark-ctx", dark);
+      dot.classList.toggle("dark-ctx", dark);
+    });
+    (function loopCursor(){
+      rx += (mx-rx)*0.18;
+      ry += (my-ry)*0.18;
+      ring.style.transform = "translate("+rx+"px,"+ry+"px) translate(-50%,-50%)";
+      requestAnimationFrame(loopCursor);
+    })();
+
+    function bindCursor(el){
+      var type = el.getAttribute("data-cursor");
+      el.addEventListener("mouseenter", function(){
+        if(type==="view"){ ring.classList.add("view"); dot.classList.add("hover"); }
+        else { ring.classList.add("hover"); dot.classList.add("hover"); }
+      });
+      el.addEventListener("mouseleave", function(){
+        ring.classList.remove("hover","view");
+        dot.classList.remove("hover");
+      });
+    }
+    document.querySelectorAll("[data-cursor]").forEach(bindCursor);
+
+    document.addEventListener("mouseleave", function(){
+      ring.style.opacity="0"; dot.style.opacity="0";
+    });
+    document.addEventListener("mouseenter", function(){
+      ring.style.opacity="1"; dot.style.opacity="1";
+    });
+  } else {
+    if(ring) ring.style.display="none";
+    if(dot)  dot.style.display="none";
+  }
+
+  /* =============================================================
+     4) HERO — Lit-State (zeilenweiser Reveal) + scrollgeb. Zoom
+     ============================================================= */
+  var hero = document.querySelector(".hero");
+  var heroBg = document.getElementById("heroBg");
+  var heroImg = heroBg ? heroBg.querySelector("img") : null;
+  if(heroImg && heroImg.complete && heroImg.naturalWidth) heroImg.classList.add("loaded");
+  requestAnimationFrame(function(){ if(hero) hero.classList.add("lit"); });
+
+  function updateHeroZoom(){
+    if(!heroBg || reduceMotion) return;
+    var r = hero.getBoundingClientRect();
+    var vh = window.innerHeight;
+    // Fortschritt 0 (oben) -> 1 (Hero gerade aus dem Bild)
+    var p = clamp(-r.top / vh, 0, 1);
+    var scale = 1.04 + p*0.12;          // sanftes Aufziehen
+    var ty = p * 8;                     // minimaler Parallax
+    heroBg.style.transform = "scale("+scale.toFixed(3)+") translateY("+ty.toFixed(1)+"px)";
+  }
+
+  /* =============================================================
+     5) PARALLAX (translate3d + rAF)
+     ============================================================= */
+  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  function updateParallax(){
+    if(reduceMotion) return;
+    var vh = window.innerHeight;
+    parallaxEls.forEach(function(el){
+      var speed = parseFloat(el.getAttribute("data-parallax")) || 0;
+      if(speed === 0) return;
+      var rect = el.getBoundingClientRect();
+      if(rect.bottom < -250 || rect.top > vh + 250) return;
+      var center = rect.top + rect.height/2;
+      var offset = (center - vh/2) * speed;
+      el.style.transform = "translate3d(0,"+ (-offset).toFixed(2) +"px,0)";
+    });
+  }
+
+  /* =============================================================
+     6+7) KONTINUIERLICHE LERP-PARALLAX (umgebaute Sektionen, KEIN Pin)
+          - Story-Szenen: Bild driftet sanft (translate3d, lerp)
+          - Horizontale Galerie: der Track driftet seitwärts, WÄHREND die
+            normal scrollende 100vh-Bühne durchzieht (kein position:sticky).
+          Der Reveal der Szenen läuft über den IntersectionObserver (unten),
+          der Bild-Crossfade ausschließlich über CSS-opacity-Transitions.
+          Eigener, dauerhafter rAF-Loop; native Scroll wird NIE abgefangen.
+     ============================================================= */
+  var SMOOTH = 0.08; // Glättung: cur += (tgt - cur) * SMOOTH
+
+  function passProgress(el, vh){
+    // 0 = Oberkante tritt unten in den Viewport, 1 = Unterkante verlässt oben
+    var r = el.getBoundingClientRect();
+    var total = r.height + vh;
+    if(total <= 0) return 0;
+    return clamp((vh - r.top) / total, 0, 1);
+  }
+  function smoothstep(t){ t = clamp(t,0,1); return t*t*(3-2*t); }
+
+  // Story-Szenen-Bilder (geglätteter vertikaler Drift)
+  var driftEls = Array.prototype.slice.call(document.querySelectorAll("[data-pdrift]"));
+  driftEls.forEach(function(el){ el._cur = 0; });
+
+  // Horizontale Galerie
+  var hgalSection = document.getElementById("horizon");
+  var hgalStage   = hgalSection ? hgalSection.querySelector(".hgal-stage") : null;
+  var hgalTrack   = document.getElementById("hgalTrack");
+  var hgalBar     = document.getElementById("hgalBar");
+  var hgalCur = 0, hgalTgt = 0;
+
+  function motionLoop(){
+    var active = !mqMobile.matches; // (reduceMotion startet den Loop gar nicht erst)
+    var vh = window.innerHeight;
+    if(active){
+      // --- Story-Szenen: kontinuierlicher, geglätteter Bild-Drift ---
+      for(var i=0;i<driftEls.length;i++){
+        var el = driftEls[i];
+        var fr = el.parentNode.getBoundingClientRect();
+        var tgt = 0;
+        if(fr.bottom > -200 && fr.top < vh + 200){
+          var depth = parseFloat(el.getAttribute("data-pdrift")) || 0.05;
+          var center = fr.top + fr.height/2;
+          tgt = (center - vh/2) * -depth;
+        }
+        el._cur += (tgt - el._cur) * SMOOTH;
+        el.style.transform = "translate3d(0," + el._cur.toFixed(2) + "px,0)";
+      }
+      // --- Horizontale Galerie: Seitwärts-Drift über den Bühnen-Durchlauf ---
+      if(hgalStage && hgalTrack){
+        var gr = hgalStage.getBoundingClientRect();
+        if(gr.bottom > -200 && gr.top < vh + 200){
+          var gp = passProgress(hgalStage, vh);
+          var maxShift = hgalTrack.scrollWidth - window.innerWidth +
+                         parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gut') || 32);
+          if(maxShift < 0) maxShift = 0;
+          hgalTgt = -smoothstep(gp) * maxShift;
+          if(hgalBar) hgalBar.style.width = (gp*100).toFixed(1) + "%";
+        }
+        hgalCur += (hgalTgt - hgalCur) * SMOOTH;
+        hgalTrack.style.transform = "translate3d(" + hgalCur.toFixed(1) + "px,0,0)";
+      }
+    } else {
+      // Mobil/Snap: Transforms räumen, CSS übernimmt (kein Drift)
+      for(var j=0;j<driftEls.length;j++){
+        if(driftEls[j].style.transform){ driftEls[j].style.transform=""; driftEls[j]._cur=0; }
+      }
+      if(hgalTrack && hgalTrack.style.transform){ hgalTrack.style.transform=""; hgalCur=0; hgalTgt=0; }
+    }
+    requestAnimationFrame(motionLoop);
+  }
+  if(!reduceMotion){ requestAnimationFrame(motionLoop); }
+
+  /* =============================================================
+     8) INTRO — Wort-für-Wort-Aufhellung beim Scrollen
+     ============================================================= */
+  var introBig = document.getElementById("introBig");
+  var introWords = introBig ? introBig.querySelectorAll(".w") : [];
+  function updateIntro(){
+    if(!introBig || reduceMotion) return;
+    var r = introBig.getBoundingClientRect();
+    var vh = window.innerHeight;
+    // Start, wenn Element ins untere Drittel kommt; Ende, wenn es Bildmitte verlässt
+    var start = vh * 0.85, end = vh * 0.35;
+    var p = clamp((start - r.top) / (start - end), 0, 1);
+    var lit = Math.round(p * introWords.length);
+    for(var i=0;i<introWords.length;i++){
+      introWords[i].classList.toggle("lit", i < lit);
+    }
+  }
+
+  /* =============================================================
+     MASTER-SCROLL-LOOP (ein rAF für alles)
+     ============================================================= */
+  var ticking = false;
+  function onScrollMaster(){
+    onScrollNav();
+    if(!ticking){
+      ticking = true;
+      requestAnimationFrame(function(){
+        updateHeroZoom();
+        updateParallax();
+        updateIntro();
+        ticking = false;
+      });
+    }
+  }
+  window.addEventListener("scroll", onScrollMaster, {passive:true});
+  window.addEventListener("resize", function(){
+    collectDarkSections();
+    onScrollMaster();
+  }, {passive:true});
+  // Initialer Durchlauf
+  updateHeroZoom(); updateParallax(); updateIntro();
+
+  /* =============================================================
+     9) REVEAL + IMG-REVEAL via IntersectionObserver
+     ============================================================= */
+  var revealEls = document.querySelectorAll(".reveal, .img-reveal");
+  if("IntersectionObserver" in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.16, rootMargin:"0px 0px -8% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* =============================================================
+     10) PORTFOLIO-FILTER
+     ============================================================= */
+  var filterTabs = document.getElementById("filterTabs");
+  var galleryItems = Array.prototype.slice.call(document.querySelectorAll("#gallery .gitem"));
+  var galleryEmpty = document.getElementById("galleryEmpty");
+  if(filterTabs){
+    filterTabs.addEventListener("click", function(e){
+      var btn = e.target.closest("button");
+      if(!btn) return;
+      filterTabs.querySelectorAll("button").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var f = btn.getAttribute("data-filter");
+      var visible = 0;
+      galleryItems.forEach(function(it){
+        var show = (f === "all") || it.getAttribute("data-cat-key") === f;
+        it.classList.toggle("hide", !show);
+        if(show) visible++;
+      });
+      if(galleryEmpty) galleryEmpty.style.display = visible === 0 ? "block" : "none";
+    });
+  }
+
+  /* =============================================================
+     11) LEISTUNGEN — "+"-aufklappbar (Akkordeon)
+     ============================================================= */
+  document.querySelectorAll("#svcList .svc-item").forEach(function(item){
+    var head = item.querySelector(".svc-head");
+    head.addEventListener("click", function(){
+      item.classList.toggle("open");
+    });
+  });
+
+  /* =============================================================
+     12) LIGHTBOX (mit Tastatur-Navigation)
+     ============================================================= */
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbTitle = document.getElementById("lbTitle");
+  var lbCat = document.getElementById("lbCat");
+  var lbCount = document.getElementById("lbCount");
+  var lbClose = document.getElementById("lbClose");
+  var lbPrev = document.getElementById("lbPrev");
+  var lbNext = document.getElementById("lbNext");
+
+  var lbItems = Array.prototype.slice.call(document.querySelectorAll("[data-img]"));
+  var lbIndex = 0;
+
+  function showLb(i){
+    if(i<0) i = lbItems.length-1;
+    if(i>=lbItems.length) i = 0;
+    lbIndex = i;
+    var el = lbItems[i];
+    lbImg.style.opacity = "0";
+    var src = el.getAttribute("data-img");
+    var pre = new Image();
+    pre.onload = function(){ lbImg.src = src; lbImg.style.opacity = "1"; };
+    pre.src = src;
+    lbImg.alt = el.getAttribute("data-title") || "";
+    lbTitle.textContent = el.getAttribute("data-title") || "";
+    lbCat.textContent = el.getAttribute("data-cat") || "";
+    if(lbCount) lbCount.textContent = (i+1) + " / " + lbItems.length;
+  }
+  function openLb(i){
+    showLb(i);
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLb(){
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+  }
+  lbItems.forEach(function(el, i){
+    el.addEventListener("click", function(){ openLb(i); });
+  });
+  lbClose.addEventListener("click", closeLb);
+  lbPrev.addEventListener("click", function(){ showLb(lbIndex-1); });
+  lbNext.addEventListener("click", function(){ showLb(lbIndex+1); });
+  lightbox.addEventListener("click", function(e){
+    if(e.target === lightbox) closeLb();
+  });
+  document.addEventListener("keydown", function(e){
+    if(!lightbox.classList.contains("open")) return;
+    if(e.key === "Escape") closeLb();
+    else if(e.key === "ArrowLeft") showLb(lbIndex-1);
+    else if(e.key === "ArrowRight") showLb(lbIndex+1);
+  });
+
+  /* =============================================================
+     13) FORMULAR (Demo-Handling)
+     ============================================================= */
+  var form = document.getElementById("contactForm");
+  var success = document.getElementById("formSuccess");
+  if(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var msg = form.nachricht.value.trim();
+      if(!name || !email || !msg){
+        var firstEmpty = !name ? form.name : (!email ? form.email : form.nachricht);
+        firstEmpty.focus();
+        firstEmpty.style.borderColor = "var(--terra)";
+        return;
+      }
+      success.classList.add("show");
+      form.querySelectorAll("input,textarea").forEach(function(f){ f.value=""; });
+      form.querySelectorAll(".field").forEach(function(f){
+        if(!f.querySelector("select")) f.classList.remove("filled");
+      });
+      setTimeout(function(){ success.scrollIntoView({behavior:"smooth", block:"center"}); }, 100);
+    });
+  }
+
+  /* =============================================================
+     14) Smooth-Scroll für Anker (mit Header-Offset)
+     ============================================================= */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if(id === "#" || id.length < 2) return;
+      var target = document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      var y = target.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top:y, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  });
+
+  /* =============================================================
+     15) Jahr im Footer
+     ============================================================= */
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
+

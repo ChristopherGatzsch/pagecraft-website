@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTERION GT-E — Elektro-Hypercar | Kino-Konzeptstudie</title>
+<meta name="description" content="ASTERION GT-E — fiktive Konzeptstudie eines Elektro-Hypercars. Eine filmische, monochrome Launch-Microsite, konzipiert und gestaltet von Pagecraft.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0c'/%3E%3Cpath d='M22 70 L50 24 L78 70 Z' fill='none' stroke='%23d9cfc0' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='62' r='6' fill='%23f3f3f1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ASTERION GT-E — Single-File Cinema Microsite
+   Konzipiert & gestaltet von Pagecraft — page-craft.de
+   Reines Monochrom: tiefes Schwarz/Anthrazit + crisp Off-White,
+   ein einziger zurückhaltender warmer Platin-Akzent. Keine
+   kühlen/neon Farben, keine farbigen Glows oder Ringe.
+   Filmischer CSS-3D-Raum mit weichem, neutralem Licht.
+   Kein externes JS, kein Scroll-Hijack, kein preventDefault.
+   ============================================================ */
+
+:root{
+  --bg:#050506;
+  --bg-2:#08080a;
+  --bg-sect:#0a0a0c;
+  --bg-elev:#111113;
+  --ink:#f3f3f1;
+  --ink-soft:#b6b3ad;
+  --ink-dim:#8b8881;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.17);
+  --accent:#d9cfc0;             /* der einzige warme Akzent: Platin */
+  --accent-ink:#0a0a0a;
+  --body-hue:#17161300;         /* neutraler Stage-Lift, dynamisch */
+  --stage-tint:#16151a;
+  --shadow:0 44px 130px -44px rgba(0,0,0,.94);
+  --max:1280px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  /* camera vars (driven by JS rAF, lerp-smoothed) */
+  --camz:0px;
+  --camry:0deg;
+  --camrx:0deg;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#030304;scroll-behavior:smooth}
+body{
+  background:transparent;
+  color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:400;
+  line-height:1.62;
+  overflow-x:hidden;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,.mono,.spec-num,.eyebrow,.k-line{font-family:'Space Grotesk','Inter',sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--accent);color:#070707}
+
+/* ============================================================
+   THE ROOM — fixed CSS-3D backdrop the camera flies through.
+   Neutral, soft, realistic light. No colored glows or rings.
+   ============================================================ */
+.room-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 50% 16%, rgba(255,255,255,.045), transparent 60%),
+    linear-gradient(180deg,#0b0b0d 0%, #070708 46%, #040405 100%);
+  perspective:1180px;perspective-origin:50% 47%}
+.room{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;
+  transform:translateZ(var(--camz)) rotateY(var(--camry)) rotateX(var(--camrx));
+  transform-origin:50% 50%}
+/* generic wall plane — 2600px square cube, camera inside at origin */
+.wall{position:absolute;left:50%;top:50%;width:2600px;height:2600px;
+  margin-left:-1300px;margin-top:-1300px;backface-visibility:hidden;overflow:hidden}
+/* perspective grid texture shared (neutral hairlines) */
+.gridtex{background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:130px 130px}
+
+.w-back{transform:translateZ(-1300px);
+  background:
+    radial-gradient(66% 56% at 50% 56%, rgba(255,255,255,.08), transparent 64%),
+    radial-gradient(120% 90% at 50% 100%, rgba(4,4,5,.92), transparent 60%),
+    linear-gradient(180deg,#101013,#070708)}
+.w-back .bw-grid{position:absolute;inset:0;opacity:.4}
+.w-back .bw-glow{position:absolute;left:50%;top:54%;width:820px;height:820px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.10),transparent 64%);filter:blur(10px)}
+.w-back .bw-mark{position:absolute;left:0;right:0;top:30%;text-align:center;
+  font-family:'Space Grotesk';font-weight:700;letter-spacing:.5em;font-size:80px;
+  color:rgba(255,255,255,.035);text-indent:.5em}
+
+.w-floor{transform:rotateX(90deg) translateZ(-620px);
+  background:
+    radial-gradient(80% 60% at 50% 30%, rgba(255,255,255,.05), transparent 60%),
+    linear-gradient(180deg,#0c0c0e,#050506 72%)}
+.w-floor .fl-grid{position:absolute;inset:0;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:160px 160px;
+  mask-image:radial-gradient(70% 80% at 50% 36%,#000,transparent 78%);
+  -webkit-mask-image:radial-gradient(70% 80% at 50% 36%,#000,transparent 78%)}
+.w-floor .fl-strip{position:absolute;left:50%;top:24%;width:560px;height:1100px;
+  transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 80%);
+  filter:blur(3px);opacity:.6}
+
+.w-ceil{transform:rotateX(-90deg) translateZ(-620px);
+  background:linear-gradient(180deg,#070708,#0b0b0e)}
+.w-ceil .spot{position:absolute;top:30%;width:240px;height:34px;border-radius:40px;
+  background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.12),transparent);
+  filter:blur(3px)}
+.w-ceil .spot.s1{left:24%}.w-ceil .spot.s2{left:50%;transform:translateX(-50%)}.w-ceil .spot.s3{left:70%}
+
+.w-left{transform:rotateY(90deg) translateZ(-1300px);
+  background:linear-gradient(90deg,#060608,#0d0d10 65%,#060608);}
+.w-right{transform:rotateY(-90deg) translateZ(-1300px);
+  background:linear-gradient(90deg,#060608,#0d0d10 35%,#060608);}
+.w-left .sw-grid,.w-right .sw-grid{position:absolute;inset:0;opacity:.28;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:100% 150px}
+.w-left .sw-beam,.w-right .sw-beam{position:absolute;top:0;bottom:0;width:70px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 70%);filter:blur(8px)}
+.w-left .sw-beam{left:42%}.w-right .sw-beam{right:42%}
+
+/* the car — billboard plane standing in the room */
+.car-plane{position:absolute;left:50%;top:50%;width:1560px;height:920px;
+  margin-left:-780px;margin-top:-460px;transform:translateZ(-650px)}
+.car-glow{position:absolute;left:50%;top:48%;width:1200px;height:700px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.14),transparent 64%);
+  opacity:.55;filter:blur(12px);mix-blend-mode:screen}
+.car-img{position:absolute;left:50%;top:6%;width:1180px;transform:translateX(-50%);
+  filter:drop-shadow(0 40px 64px rgba(0,0,0,.65)) contrast(108%) brightness(1.02) saturate(80%);
+  -webkit-mask-image:radial-gradient(80% 84% at 50% 48%,#000 54%,transparent 92%);
+  mask-image:radial-gradient(80% 84% at 50% 48%,#000 54%,transparent 92%)}
+.car-reflect{position:absolute;left:50%;top:6%;width:1180px;
+  transform:translateX(-50%) translateY(86%) scaleY(-1);
+  opacity:.16;filter:blur(1px) saturate(80%);
+  -webkit-mask-image:radial-gradient(78% 82% at 50% 48%,#000 40%,transparent 78%);
+  mask-image:radial-gradient(78% 82% at 50% 48%,#000 40%,transparent 78%)}
+.car-floorline{position:absolute;left:16%;right:16%;top:64%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:.4}
+.room-fallback{display:none}
+
+/* ---------- soft cinematic vignette (no grain, crisp 4K) ---------- */
+.film-fx{position:fixed;inset:0;z-index:120;pointer-events:none}
+.film-fx::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(132% 100% at 50% 44%,transparent 54%,rgba(0,0,0,.62) 100%)}
+
+/* ---------- Layout helpers ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.section{position:relative;padding:clamp(92px,15vh,184px) 0;overflow:hidden;
+  background:linear-gradient(180deg, rgba(6,6,8,.84), rgba(5,5,6,.95))}
+.section.alt{background:linear-gradient(180deg, rgba(8,8,10,.9), rgba(6,6,7,.96))}
+.section.glassy{background:linear-gradient(180deg, rgba(6,6,8,.26), rgba(5,5,6,.6))}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin-bottom:24px;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent);opacity:.7}
+.h-xl{font-size:clamp(2.4rem,7.2vw,5.8rem);line-height:.96;font-weight:600;letter-spacing:-.022em}
+.h-lg{font-size:clamp(2rem,4.8vw,3.7rem);line-height:1.02;font-weight:600;letter-spacing:-.016em}
+.h-md{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:600;letter-spacing:-.01em}
+.lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--ink-soft);font-weight:300;max-width:62ch}
+.muted{color:var(--ink-soft)}
+.dim{color:var(--ink-dim)}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ---------- Scroll progress ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0%;
+  background:var(--accent);opacity:.8;
+  z-index:200;transition:width .08s linear}
+
+/* ---------- Custom cursor ---------- */
+.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:300;
+  border-radius:50%;mix-blend-mode:difference;will-change:transform;opacity:0;transition:opacity .3s}
+.cursor.ready,.cursor-dot.ready{opacity:1}
+.cursor{width:34px;height:34px;border:1px solid rgba(255,255,255,.7);
+  transform:translate3d(-50%,-50%,0);transition:width .25s,height .25s,opacity .3s}
+.cursor-dot{width:5px;height:5px;background:#fff}
+.cursor.grow{width:64px;height:64px;border-color:rgba(255,255,255,.85)}
+body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
+
+/* ---------- Nav ---------- */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:160;
+  transition:background .4s var(--ease),border-color .4s,backdrop-filter .4s}
+header.nav.scrolled{background:rgba(5,5,7,.62);backdrop-filter:blur(20px) saturate(130%);
+  border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,64px);
+  height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-weight:700;
+  letter-spacing:.24em;font-size:.95rem}
+.brand .mark{width:28px;height:28px;flex:0 0 auto}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:.8rem;letter-spacing:.08em;color:var(--ink-soft);
+  position:relative;padding:6px 0;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--accent);transition:width .3s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{border:1px solid var(--line-strong);padding:11px 22px;border-radius:40px;
+  font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+  transition:border-color .3s,color .3s,background .3s}
+.nav-cta:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent)}
+.burger{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;
+  align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px}
+.burger span{display:block;width:20px;height:1.6px;background:var(--ink);transition:.3s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(7.6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.6px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:155;background:rgba(4,4,6,.97);
+  backdrop-filter:blur(16px);display:flex;flex-direction:column;justify-content:center;
+  gap:8px;padding:0 8vw;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{font-family:'Space Grotesk';font-size:clamp(1.6rem,7vw,2.6rem);font-weight:600;
+  padding:14px 0;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+.mobile-menu a span{color:var(--accent);font-size:.9rem;margin-right:16px;font-weight:500}
+
+/* ============================================================
+   HERO — a window into the room
+   ============================================================ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;
+  padding-bottom:clamp(54px,10vh,128px);overflow:hidden;isolation:isolate}
+.hero .veil{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg, rgba(5,5,7,.5) 0%, rgba(5,5,7,.04) 30%, rgba(5,5,7,.38) 66%, rgba(5,5,7,.92) 100%)}
+.hero-tag{font-family:'Space Grotesk';font-size:.8rem;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:26px;
+  opacity:var(--p,1);transform:translateY(calc((1 - var(--p,1)) * 14px))}
+.hero h1{font-size:clamp(3.4rem,14vw,12rem);line-height:.82;font-weight:700;
+  letter-spacing:calc(-.03em + (1 - var(--p,1)) * .14em);margin-bottom:6px;
+  transform:scale(calc(.94 + var(--p,1) * .06));transform-origin:left bottom;
+  text-shadow:0 8px 64px rgba(0,0,0,.5)}
+.hero h1 .gt{display:block;color:transparent;-webkit-text-stroke:1.4px var(--ink-soft);font-size:.92em;
+  letter-spacing:calc(-.01em + (1 - var(--p,1)) * .2em)}
+.hero-sub{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:30px;margin-top:36px;border-top:1px solid var(--line);padding-top:30px;
+  opacity:var(--p,1);transform:translateY(calc((1 - var(--p,1)) * 24px))}
+.hero-sub p{max-width:42ch}
+.hero-quick{display:flex;gap:clamp(24px,4vw,56px)}
+.hero-quick .q b{font-family:'Space Grotesk';display:block;font-size:clamp(1.4rem,2.6vw,2.1rem);
+  font-weight:600;line-height:1;color:var(--ink)}
+.hero-quick .q span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:9;
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-dim);
+  font-size:.66rem;letter-spacing:.3em;text-transform:uppercase}
+.scroll-hint .bar{width:1px;height:48px;background:linear-gradient(var(--accent),transparent);
+  animation:scrollpulse 2.6s var(--ease) infinite}
+@keyframes scrollpulse{0%{transform:scaleY(0);transform-origin:top}
+  40%{transform:scaleY(1);transform-origin:top}60%{transform:scaleY(1);transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============================================================
+   SCROLL-CINEMA INTRO — "Erster Blick" geführte Produkt-Tour
+   Fixiertes Stage. Frames sind GESTAPELT und blenden per
+   Cross-Dissolve ineinander (jeder Frame bleibt liegen, der
+   nächste deckt ihn ab -> NIE Schwarz dazwischen). Pro Beat
+   eine mittige Überschrift + ein Feature-Callout, die MIT dem
+   Bild erscheinen (Text synchron zum Bild). Durchgehender
+   Kamera-Zoom (--z). Kontinuierlich, lerp-geglättet, kein Hijack.
+   ============================================================ */
+.showcase{position:relative;min-height:300vh}
+.film-stage{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  opacity:1;will-change:opacity;--z:1.05;background:#050506}
+.film-stage .frame{position:absolute;inset:0;opacity:0;will-change:opacity}
+.film-stage .frame.f1{opacity:1}
+.film-stage .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(var(--z,1.05));transform-origin:50% 46%;
+  filter:saturate(70%) contrast(108%) brightness(.92);will-change:transform}
+.film-stage .film-scrim{position:absolute;inset:0;z-index:2;
+  background:
+    radial-gradient(130% 95% at 50% 40%, transparent 38%, rgba(4,4,6,.6) 100%),
+    linear-gradient(180deg, rgba(5,5,7,.5) 0%, rgba(5,5,7,.08) 26%, rgba(5,5,7,.08) 52%, rgba(5,5,7,.55) 76%, rgba(5,5,7,.95) 100%)}
+
+/* per-beat centered caption — the clear "what am I looking at" */
+.beat{position:absolute;left:0;right:0;top:33%;transform:translateY(-50%);z-index:4;
+  text-align:center;padding:0 8vw;opacity:var(--in,0);will-change:opacity}
+.beat .b-eyebrow{display:inline-block;font-family:'Space Grotesk';font-weight:600;
+  font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:16px;transform:translateY(calc((1 - var(--in,0)) * 10px))}
+.beat .b-head{font-family:'Space Grotesk';font-weight:600;line-height:1.0;letter-spacing:-.02em;
+  font-size:clamp(2rem,5.6vw,4.6rem);text-shadow:0 12px 54px rgba(0,0,0,.6);
+  transform:translateY(calc((1 - var(--in,0)) * 18px))}
+
+/* feature callouts (line + dot + label), synced to the beat */
+.callout{position:absolute;display:flex;align-items:center;gap:0;z-index:5;
+  opacity:var(--in,0);transform:translateY(calc((1 - var(--in,0)) * 8px));will-change:opacity,transform}
+.callout .co-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:0 0 auto;
+  box-shadow:0 0 0 5px rgba(217,207,192,.14), 0 0 16px 2px rgba(217,207,192,.55)}
+.callout .co-line{height:1px;width:var(--co-w,90px);flex:0 0 auto;
+  background:linear-gradient(90deg, rgba(217,207,192,.05), var(--accent));
+  transform:scaleX(var(--in,0));transform-origin:right}
+.callout .co-label{display:flex;flex-direction:column;gap:3px;white-space:nowrap;
+  background:rgba(6,6,8,.42);backdrop-filter:blur(12px);border:1px solid var(--line);
+  border-radius:12px;padding:9px 15px;box-shadow:0 18px 50px -28px rgba(0,0,0,.9)}
+.callout .co-label b{font-family:'Space Grotesk';font-weight:600;font-size:.96rem;letter-spacing:-.01em}
+.callout .co-label i{font-style:normal;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+.callout.right .co-line{background:linear-gradient(90deg, var(--accent), rgba(217,207,192,.05));transform-origin:left}
+
+@media (max-width:900px){
+  .showcase{min-height:100vh}
+  .film-stage{position:absolute;height:100vh}
+  .film-stage .callout,.film-stage .beat{display:none}
+  .film-stage .frame img{transform:scale(1.03)}
+}
+@media (prefers-reduced-motion: reduce){
+  .showcase{min-height:100vh}
+  .film-stage{position:absolute;height:100vh;opacity:1!important}
+  .film-stage .frame img{transform:scale(1.03)!important}
+  .film-stage .callout,.film-stage .beat{display:none}
+}
+
+/* ---------- Kinetic interstitial (window into the room) ---------- */
+.kine{position:relative;min-height:92vh;display:grid;place-items:center;overflow:hidden;text-align:center}
+.kine .veil{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(80% 70% at 50% 50%, rgba(5,5,7,.22), rgba(5,5,7,.88))}
+.kine-inner{position:relative;z-index:8;padding:0 6vw}
+.k-line{font-size:clamp(2rem,8.5vw,7.4rem);font-weight:700;line-height:.98;letter-spacing:-.02em;
+  transform:scale(calc(.86 + var(--p,1) * .18));
+  letter-spacing:calc(.04em - var(--p,1) * .055em);opacity:calc(.25 + var(--p,1) * .75);
+  text-shadow:0 10px 54px rgba(0,0,0,.55)}
+.k-line .accent{color:var(--accent)}
+.k-sub{margin-top:24px;color:var(--ink-soft);font-size:clamp(1rem,1.5vw,1.25rem);font-weight:300;
+  opacity:var(--p,1)}
+
+/* ---------- Cinematic full-bleed scene ---------- */
+.scene{position:relative;min-height:104vh;display:flex;align-items:flex-end;overflow:hidden}
+.scene .scene-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.scene .scene-bg img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;
+  filter:saturate(72%) contrast(106%);will-change:transform}
+.scene.light .scene-bg img{filter:saturate(60%) contrast(104%) brightness(1.02)}
+.scene .scrim{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scene.dark .scrim{background:linear-gradient(180deg,rgba(5,5,7,.55) 0%,rgba(5,5,7,.12) 32%,rgba(5,5,7,.86) 100%)}
+.scene.light .scrim{background:linear-gradient(180deg,rgba(5,5,7,.2) 0%,rgba(5,5,7,.04) 36%,rgba(5,5,7,.78) 100%)}
+.scene .scene-copy{position:relative;z-index:2;width:100%;padding-bottom:clamp(56px,11vh,150px)}
+.scene .scene-copy .lead{max-width:54ch}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.reveal-in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ---------- Specs counter band ---------- */
+.specs-band{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:rgba(17,17,19,.6);backdrop-filter:blur(6px)}
+.spec-cell{padding:clamp(28px,4vw,50px) clamp(20px,2.6vw,34px);position:relative;
+  border-right:1px solid var(--line)}
+.spec-cell:last-child{border-right:none}
+.spec-cell::before{content:"";position:absolute;top:0;left:0;width:0;height:2px;
+  background:var(--accent);transition:width 1.2s var(--ease)}
+.spec-cell.lit::before{width:100%}
+.spec-num{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:700;line-height:1;letter-spacing:-.02em}
+.spec-num .u{font-size:.34em;color:var(--accent);margin-left:6px;font-weight:500;letter-spacing:.04em}
+.spec-label{margin-top:14px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.spec-cell .sub{font-size:.82rem;color:var(--ink-soft);margin-top:6px}
+
+/* ---------- Two-col split ---------- */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(36px,6vw,92px);align-items:center}
+.split.rev{grid-template-columns:1fr 1.05fr}
+.media{position:relative;border-radius:18px;overflow:hidden;background:var(--bg-elev);box-shadow:var(--shadow)}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);filter:saturate(82%) contrast(104%)}
+.media:hover img{transform:scale(1.05)}
+.media .badge{position:absolute;top:16px;left:16px;z-index:2;background:rgba(6,6,8,.62);
+  backdrop-filter:blur(8px);border:1px solid var(--line);padding:8px 14px;border-radius:30px;
+  font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+
+/* ---------- Cards ---------- */
+.dt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dt-card{background:rgba(17,17,19,.62);border:1px solid var(--line);border-radius:16px;
+  padding:clamp(26px,3vw,40px);position:relative;overflow:hidden;transition:.45s var(--ease)}
+.dt-card::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.05),transparent 60%);
+  opacity:0;transition:opacity .45s}
+.dt-card:hover{transform:translateY(-6px);border-color:var(--line-strong)}
+.dt-card:hover::after{opacity:1}
+.dt-card .ic{width:46px;height:46px;border:1px solid var(--line-strong);border-radius:12px;
+  display:grid;place-items:center;margin-bottom:22px;color:var(--accent)}
+.dt-card h3{margin-bottom:10px}
+.dt-card p{font-size:.92rem;color:var(--ink-soft)}
+.dt-card .val{font-family:'Space Grotesk';font-size:1.6rem;font-weight:600;margin-top:18px;
+  color:var(--ink);display:flex;align-items:baseline;gap:8px}
+.dt-card .val small{font-size:.7rem;color:var(--ink-dim);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- Cockpit / material gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:14px}
+.gallery figure{position:relative;border-radius:14px;overflow:hidden;background:var(--bg-elev)}
+.gallery figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);filter:grayscale(1) contrast(107%) brightness(102%)}
+.gallery figure:hover img{transform:scale(1.07)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 14px;
+  background:linear-gradient(transparent,rgba(4,4,6,.9));font-size:.78rem;
+  letter-spacing:.04em;color:var(--ink-soft);opacity:0;transform:translateY(8px);transition:.4s var(--ease)}
+.gallery figure:hover figcaption{opacity:1;transform:none}
+.g-a{grid-column:span 7;grid-row:span 2}
+.g-b{grid-column:span 5}
+.g-c{grid-column:span 5}
+.g-d{grid-column:span 4}
+.g-e{grid-column:span 4}
+.g-f{grid-column:span 4}
+
+/* ---------- Configurator (window into a mini-room) ---------- */
+.config{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(36px,5vw,72px);align-items:center}
+.config-stage{position:relative;border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 130% at 50% 6%,#161618,#070708);
+  min-height:clamp(360px,56vh,560px);display:grid;place-items:center;
+  box-shadow:var(--shadow);perspective:900px}
+.config-stage .room-mini{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.config-stage .rm-floor{position:absolute;left:-20%;right:-20%;bottom:-10%;height:60%;
+  transform:rotateX(72deg);transform-origin:bottom;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:linear-gradient(180deg,transparent,#000 70%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 70%)}
+.config-stage .rm-glow{position:absolute;left:50%;top:40%;width:72%;height:62%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.12),transparent 64%);opacity:.7;mix-blend-mode:screen}
+.config-stage .car{position:relative;width:100%;height:100%;z-index:2}
+.config-stage .car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .8s var(--ease);filter:saturate(52%) contrast(106%) brightness(1.01)}
+.config-stage .car img.is-shown{opacity:1}
+.config-stage .tint{position:absolute;inset:0;z-index:3;mix-blend-mode:color;
+  background:var(--stage-tint);opacity:.5;transition:background .8s var(--ease),opacity .8s}
+.config-stage .floorline{position:absolute;left:8%;right:8%;bottom:13%;height:1px;z-index:4;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.45}
+.config-stage .swatch-name{position:absolute;left:24px;bottom:22px;z-index:5;
+  font-family:'Space Grotesk';font-weight:600;font-size:1.1rem;letter-spacing:-.01em}
+.config-stage .swatch-name small{display:block;font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-dim);font-weight:500;margin-bottom:4px}
+.config-panel h2{margin-bottom:8px}
+.swatches{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 6px}
+.swatch{width:48px;height:48px;border-radius:50%;position:relative;border:1px solid var(--line-strong);
+  color:var(--accent);transition:transform .25s var(--ease),box-shadow .25s}
+.swatch::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid transparent;
+  transition:border-color .25s}
+.swatch:hover{transform:scale(1.08)}
+.swatch.active::after{border-color:#fff}
+.swatch.active{box-shadow:0 0 18px -4px currentColor}
+.config-rows{margin-top:24px;border-top:1px solid var(--line)}
+.config-rows .row{display:flex;justify-content:space-between;padding:13px 0;
+  border-bottom:1px solid var(--line);font-size:.92rem}
+.config-rows .row span{color:var(--ink-dim)}
+.config-rows .row b{font-family:'Space Grotesk';font-weight:600}
+.config-price{margin-top:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.config-price .p{font-family:'Space Grotesk';font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700}
+.config-price small{color:var(--ink-dim);font-size:.78rem}
+
+/* ---------- Performance modes ---------- */
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mode{border:1px solid var(--line);border-radius:16px;padding:clamp(22px,2.6vw,30px);
+  background:rgba(17,17,19,.62);position:relative;overflow:hidden;cursor:pointer;transition:.45s var(--ease)}
+.mode .ring2{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;
+  border:1px solid var(--line-strong);opacity:.4;transition:.5s var(--ease)}
+.mode:hover,.mode.active{border-color:var(--line-strong);transform:translateY(-4px);
+  box-shadow:0 24px 50px -32px rgba(0,0,0,.9);background:rgba(20,20,22,.8)}
+.mode.active{border-color:var(--accent)}
+.mode:hover .ring2,.mode.active .ring2{border-color:rgba(255,255,255,.28);transform:scale(1.2)}
+.mode .tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.mode h3{margin:14px 0 8px;font-size:1.3rem}
+.mode p{font-size:.86rem;color:var(--ink-soft);min-height:3.2em}
+.mode .mrow{display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;
+  border-top:1px solid var(--line);font-size:.8rem}
+.mode .mrow b{font-family:'Space Grotesk'}
+
+/* ---------- Charge / range ---------- */
+.charge{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);align-items:center}
+.charge-vis{background:rgba(17,17,19,.62);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(28px,4vw,44px)}
+.charge-bar{height:14px;border-radius:20px;background:#0f0f11;overflow:hidden;position:relative;
+  border:1px solid var(--line)}
+.charge-fill{height:100%;width:10%;border-radius:20px;
+  background:linear-gradient(90deg,rgba(217,207,192,.35),var(--accent));transition:width 1.4s var(--ease)}
+.charge-row{display:flex;justify-content:space-between;margin:14px 0 30px;font-size:.8rem;color:var(--ink-dim)}
+.charge-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.charge-step{text-align:center;padding:16px 8px;border:1px solid var(--line);border-radius:12px}
+.charge-step b{font-family:'Space Grotesk';display:block;font-size:1.4rem;font-weight:600;color:var(--accent)}
+.charge-step span{font-size:.72rem;color:var(--ink-dim);letter-spacing:.06em}
+.range-list{list-style:none}
+.range-list li{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:16px 0;border-bottom:1px solid var(--line)}
+.range-list li .nm{display:flex;align-items:center;gap:14px;color:var(--ink-soft);font-size:.92rem}
+.range-list li .nm i{width:7px;height:7px;border-radius:50%;background:var(--accent);font-style:normal;opacity:.8}
+.range-track{flex:1;height:6px;border-radius:6px;background:#0f0f11;overflow:hidden;max-width:200px}
+.range-track i{display:block;height:100%;background:linear-gradient(90deg,rgba(217,207,192,.4),var(--accent));
+  width:0;transition:width 1.2s var(--ease);font-style:normal}
+.range-list li b{font-family:'Space Grotesk';min-width:78px;text-align:right}
+
+/* ---------- Tech table ---------- */
+.tech-table{width:100%;border-collapse:collapse;font-size:.94rem}
+.tech-table tbody tr{border-bottom:1px solid var(--line);transition:background .25s}
+.tech-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.tech-table th{text-align:left;padding:18px 20px;color:var(--ink-dim);font-weight:500;
+  font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;width:42%;vertical-align:top}
+.tech-table td{padding:18px 20px;font-family:'Space Grotesk';font-weight:500}
+.tech-cat{font-family:'Space Grotesk';font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);padding:30px 20px 10px}
+
+/* ---------- Reserve form ---------- */
+.reserve{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,5vw,80px)}
+.form-card{background:rgba(17,17,19,.7);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(28px,4vw,48px)}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-dim);margin-bottom:9px}
+.field input,.field select,.field textarea{width:100%;background:#0a0a0c;border:1px solid var(--line);
+  border-radius:11px;padding:14px 16px;color:var(--ink);font-family:inherit;font-size:.95rem;
+  transition:border-color .25s,box-shadow .25s}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-dim)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(217,207,192,.14)}
+.field textarea{resize:vertical;min-height:96px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 16px;border:1px solid var(--line);border-radius:30px;font-size:.82rem;
+  color:var(--ink-soft);cursor:pointer;transition:.25s var(--ease);user-select:none}
+.chip.active{border-color:var(--accent);color:var(--accent);background:rgba(217,207,192,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  padding:16px 24px;border-radius:12px;font-family:'Space Grotesk';font-weight:600;
+  letter-spacing:.04em;background:var(--accent);color:var(--accent-ink);
+  transition:transform .25s var(--ease),box-shadow .25s,filter .25s;font-size:.98rem}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 18px 44px -18px rgba(217,207,192,.5)}
+.btn.ghost{background:none;border:1px solid var(--line-strong);color:var(--ink);width:auto}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);box-shadow:none;filter:none}
+.form-note{font-size:.78rem;color:var(--ink-dim);margin-top:8px}
+.form-success{display:none;padding:18px;border:1px solid var(--line-strong);border-radius:12px;
+  background:rgba(217,207,192,.08);color:var(--ink);font-size:.9rem;margin-top:18px}
+.form-success.show{display:block}
+.reserve-info ul{list-style:none;margin-top:26px}
+.reserve-info li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.reserve-info li .n{font-family:'Space Grotesk';color:var(--accent);font-weight:600;min-width:34px}
+.reserve-info li h4{font-size:1rem;margin-bottom:4px}
+.reserve-info li p{font-size:.86rem;color:var(--ink-soft)}
+
+/* ---------- CTA strip ---------- */
+.cta-strip{position:relative;border-radius:22px;overflow:hidden;
+  padding:clamp(48px,7vw,96px) clamp(28px,5vw,72px);text-align:center;
+  background:radial-gradient(120% 140% at 50% 0%,#161618,#070708);border:1px solid var(--line)}
+.cta-strip::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);
+  background-size:200% 100%;animation:sweep 7s linear infinite}
+@keyframes sweep{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.cta-strip h2{position:relative;margin-bottom:18px}
+.cta-actions{position:relative;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.cta-actions .btn{width:auto;padding:16px 34px}
+
+/* ---------- Footer ---------- */
+footer{background:#040405;border-top:1px solid var(--line);padding:clamp(56px,8vh,96px) 0 40px;position:relative}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:50px}
+.foot-brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-weight:700;
+  letter-spacing:.1em;font-size:1.2rem;margin-bottom:18px}
+.foot-col h4{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:18px}
+.foot-col a{display:block;color:var(--ink-soft);font-size:.9rem;padding:6px 0;transition:color .25s}
+.foot-col a:hover{color:var(--accent)}
+.foot-pagecraft{display:flex;align-items:center;gap:12px;padding:22px 0;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);margin-bottom:24px}
+.foot-pagecraft .pc-txt b{font-family:'Space Grotesk';letter-spacing:.06em}
+.foot-pagecraft .pc-txt span{display:block;font-size:.82rem;color:var(--ink-soft)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;
+  font-size:.82rem;color:var(--ink-dim)}
+.foot-bottom a{color:var(--ink-soft)}
+.foot-bottom a:hover{color:var(--accent)}
+.disclaimer{margin-top:26px;font-size:.76rem;color:var(--ink-dim);line-height:1.7;
+  border-top:1px dashed var(--line);padding-top:22px;max-width:92ch}
+
+/* ---------- Section heading block ---------- */
+.sect-head{max-width:760px;margin-bottom:clamp(40px,6vh,72px)}
+.sect-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sect-head.center .eyebrow{justify-content:center}
+.sect-head.center .eyebrow::before{display:none}
+.sect-head p{margin-top:18px}
+.bgnum{position:absolute;font-family:'Space Grotesk';font-weight:700;font-size:clamp(10rem,34vw,30rem);
+  color:rgba(255,255,255,.016);right:-2%;top:-8%;z-index:0;pointer-events:none;letter-spacing:-.04em;line-height:.8}
+.station{display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk';
+  font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:18px}
+.station i{width:6px;height:6px;border-radius:50%;background:var(--accent);font-style:normal;opacity:.85}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .specs-band{grid-template-columns:repeat(2,1fr)}
+  .spec-cell:nth-child(2){border-right:none}
+  .spec-cell:nth-child(1),.spec-cell:nth-child(2){border-bottom:1px solid var(--line)}
+  .dt-grid{grid-template-columns:1fr}
+  .modes{grid-template-columns:repeat(2,1fr)}
+  .config{grid-template-columns:1fr}
+  .charge,.reserve{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  .split,.split.rev{grid-template-columns:1fr;gap:36px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .g-a,.g-b,.g-c,.g-d,.g-e,.g-f{grid-column:span 1;grid-row:auto}
+  .g-a{grid-column:span 2}
+  .foot-grid{grid-template-columns:1fr;gap:30px}
+  .scene{min-height:86vh}
+  /* Simplify the 3D room on small / touch screens */
+  .room-bg{perspective:none}
+  .room{transform:none!important}
+  .wall,.car-plane{display:none}
+  .room-fallback{display:block;position:absolute;inset:0;
+    background:
+      radial-gradient(80% 60% at 50% 26%, rgba(255,255,255,.05), transparent 60%),
+      linear-gradient(180deg,#0a0a0c,#050506)}
+}
+@media (max-width:560px){
+  .specs-band{grid-template-columns:1fr}
+  .spec-cell{border-right:none;border-bottom:1px solid var(--line)}
+  .modes{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .g-a{grid-column:span 1}
+  .field-row{grid-template-columns:1fr}
+  .hero-sub{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- Reduced motion: everything static & readable ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero-tag,.hero-sub,.k-line,.k-sub{--p:1}
+  .k-line{opacity:1!important;transform:none!important;letter-spacing:-.02em!important}
+  .hero h1{transform:none!important;letter-spacing:-.03em!important}
+  .cursor,.cursor-dot{display:none!important}
+  body.has-cursor{cursor:auto!important}
+  /* freeze the room at a neutral, readable depth */
+  .room{transform:translateZ(120px)!important}
+  .scene .scene-bg img{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ================= THE 3D ROOM (fixed backdrop) ================= -->
+<div class="room-bg" aria-hidden="true">
+  <div class="room-fallback"></div>
+  <div class="room" id="room">
+    <div class="wall w-floor"><div class="fl-grid"></div><div class="fl-strip"></div></div>
+    <div class="wall w-ceil"><div class="spot s1"></div><div class="spot s2"></div><div class="spot s3"></div></div>
+    <div class="wall w-left"><div class="sw-grid"></div><div class="sw-beam"></div></div>
+    <div class="wall w-right"><div class="sw-grid"></div><div class="sw-beam"></div></div>
+    <div class="wall w-back"><div class="bw-grid gridtex"></div><div class="bw-glow"></div><div class="bw-mark">ASTERION</div></div>
+    <div class="car-plane">
+      <div class="car-glow"></div>
+      <img class="car-img" id="roomCar" src="https://images.unsplash.com/photo-1653407497540-26207a2408d7?auto=format&fit=crop&w=2000&q=80" alt="" onerror="this.style.opacity=0" loading="eager" decoding="async">
+      <img class="car-reflect" id="roomCarReflect" src="https://images.unsplash.com/photo-1653407497540-26207a2408d7?auto=format&fit=crop&w=2000&q=80" alt="" onerror="this.style.opacity=0" loading="eager" decoding="async">
+      <div class="car-floorline"></div>
+    </div>
+  </div>
+</div>
+
+<div class="film-fx" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="ASTERION Startseite">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M22 70 L50 24 L78 70 Z" fill="none" stroke="#d9cfc0" stroke-width="7" stroke-linejoin="round"/>
+        <circle cx="50" cy="62" r="6" fill="#f3f3f1"/>
+      </svg>
+      ASTERION
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#specs">Daten</a>
+      <a href="#aero">Design</a>
+      <a href="#drive">Antrieb</a>
+      <a href="#configurator">Konfigurator</a>
+      <a href="#modes">Modi</a>
+      <a href="#tech">Technik</a>
+    </nav>
+    <a href="#reserve" class="nav-cta">Probefahrt</a>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#specs"><span>01</span>Daten</a>
+  <a href="#aero"><span>02</span>Design</a>
+  <a href="#drive"><span>03</span>Antrieb</a>
+  <a href="#configurator"><span>04</span>Konfigurator</a>
+  <a href="#modes"><span>05</span>Modi</a>
+  <a href="#tech"><span>06</span>Technik</a>
+  <a href="#reserve"><span>07</span>Probefahrt</a>
+</div>
+
+<!-- ================= SCROLL-CINEMA INTRO + HERO ================= -->
+<section class="showcase" id="top">
+
+  <!-- fixed product film: scroll crossfades the frames, pushes the
+       camera in (--z) and draws the feature callouts in sequence -->
+  <div class="film-stage" id="filmStage" aria-hidden="true">
+    <!-- frames are stacked: each fades IN over the previous and stays (cross-dissolve, no black gaps) -->
+    <div class="frame f1">
+      <img src="https://images.unsplash.com/photo-1653407497540-26207a2408d7?auto=format&fit=crop&w=2400&q=80" alt="ASTERION GT-E — Gesamtansicht" onerror="this.style.opacity=0" loading="eager" decoding="async">
+    </div>
+    <div class="frame f2" data-in="0.14,0.28">
+      <img src="https://images.unsplash.com/photo-1572792644425-e9524a8aa2ab?auto=format&fit=crop&w=2400&q=80" alt="ASTERION GT-E — Front &amp; Lichtsignatur" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+    </div>
+    <div class="frame f3" data-in="0.40,0.54">
+      <img src="https://images.unsplash.com/photo-1611633859589-7990d2fbb56b?auto=format&fit=crop&w=2200&q=80" alt="ASTERION GT-E — geschmiedete Felge" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+    </div>
+    <div class="frame f4" data-in="0.66,0.80">
+      <img src="https://images.unsplash.com/photo-1629280878139-038999084e23?auto=format&fit=crop&w=2200&q=80" alt="ASTERION GT-E — Karbon-Cockpit" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+    </div>
+    <div class="film-scrim"></div>
+
+    <!-- per-beat centered captions (appear WITH the frame) -->
+    <div class="beat" data-win="0.16,0.24,0.36,0.42">
+      <span class="b-eyebrow">01 — Design &amp; Aerodynamik</span>
+      <h2 class="b-head">Vom Luftstrom<br>geformt.</h2>
+    </div>
+    <div class="beat" data-win="0.42,0.50,0.60,0.66">
+      <span class="b-eyebrow">02 — Fahrwerk &amp; Räder</span>
+      <h2 class="b-head">Kraft, die<br>den Boden greift.</h2>
+    </div>
+    <div class="beat" data-win="0.68,0.76,0.90,0.97">
+      <span class="b-eyebrow">03 — Cockpit</span>
+      <h2 class="b-head">Fahrer und<br>Maschine, eins.</h2>
+    </div>
+
+    <!-- feature callouts (lower third, synced to each beat) -->
+    <div class="callout left"  data-win="0.18,0.26,0.36,0.42" style="top:66%;left:14%">
+      <span class="co-label"><b>Aktive Aerodynamik</b><i>540 kg Abtrieb &middot; cW 0,24</i></span>
+      <span class="co-line"></span>
+      <span class="co-dot"></span>
+    </div>
+    <div class="callout right" data-win="0.44,0.52,0.60,0.66" style="top:68%;right:14%">
+      <span class="co-dot"></span>
+      <span class="co-line"></span>
+      <span class="co-label"><b>21&Prime; Karbon-Felge</b><i>Karbon-Keramik-Bremse</i></span>
+    </div>
+    <div class="callout left"  data-win="0.70,0.78,0.90,0.97" style="top:66%;left:15%">
+      <span class="co-label"><b>Sichtkarbon &amp; Anilinleder</b><i>haptisches Dreh-Wahlrad</i></span>
+      <span class="co-line"></span>
+      <span class="co-dot"></span>
+    </div>
+  </div>
+
+  <!-- first-screen hero copy (minimal, scrolls away) -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="hero-tag" data-scrub>Vollelektrisch · Limitiert auf 99 Einheiten</p>
+      <h1 data-scrub>ASTERION<span class="gt">GT-E</span></h1>
+      <div class="hero-sub" data-scrub>
+        <p class="lead">Ein Hypercar, geboren aus Strom und Stille. Scroll dich in den GT-E hinein — Aerodynamik, Felge, Antrieb, Schritt für Schritt.</p>
+        <div class="hero-quick">
+          <div class="q"><b>1.380</b><span>PS Systemleistung</span></div>
+          <div class="q"><b>2,1 s</b><span>0–100 km/h</span></div>
+          <div class="q"><b>352</b><span>km/h Topspeed</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scrollen — Erster Blick</span>
+      <div class="bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KINETIC INTERSTITIAL 1 ================= -->
+<section class="kine">
+  <div class="veil"></div>
+  <div class="kine-inner">
+    <p class="k-line" data-scrub>Erst die <span class="accent">Stille.</span><br>Dann die Geschwindigkeit.</p>
+    <p class="k-sub" data-scrub>Kein Auspuff. Kein Schaltruck. Nur 1.840 Nm, die sofort da sind.</p>
+  </div>
+</section>
+
+<!-- ================= SPECS BAND ================= -->
+<section class="section" id="specs">
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="station"><i></i>Station 01 · Kennzahlen</span>
+      <h2 class="h-lg">Zahlen, die man im Rücken spürt.</h2>
+      <p class="lead muted">Vier Werte, die den Charakter des GT-E definieren. Jede Ziffer ist Resultat aus Leichtbau, Aerodynamik und einem Antrieb ohne Schaltpausen.</p>
+    </div>
+
+    <div class="specs-band reveal" id="specsBand">
+      <div class="spec-cell">
+        <div class="spec-num" data-count="2.1" data-dec="1">2,1<span class="u">s</span></div>
+        <div class="spec-label">0 – 100 km/h</div>
+        <div class="sub">Launch-Control, Allradtraktion</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-num" data-count="724" data-dec="0">724<span class="u">km</span></div>
+        <div class="spec-label">Reichweite WLTP*</div>
+        <div class="sub">118-kWh-Festkörperpaket</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-num" data-count="1015" data-dec="0">1.015<span class="u">kW</span></div>
+        <div class="spec-label">Systemleistung</div>
+        <div class="sub">entspricht 1.380 PS</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-num" data-count="352" data-dec="0">352<span class="u">km/h</span></div>
+        <div class="spec-label">Höchstgeschwindigkeit</div>
+        <div class="sub">elektronisch abgeregelt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CINEMATIC SCENE — DESIGN ================= -->
+<section class="scene light" id="aero">
+  <div class="scene-bg" data-depth="0.06">
+    <img src="https://images.unsplash.com/photo-1780901833117-86ade3ac08fc?auto=format&fit=crop&w=2400&q=80" alt="ASTERION GT-E als monochrome Studioaufnahme" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+  </div>
+  <div class="scrim"></div>
+  <div class="scene-copy">
+    <div class="wrap">
+      <div class="reveal" style="max-width:760px">
+        <span class="station"><i></i>Station 02 · Design &amp; Aerodynamik</span>
+        <h2 class="h-xl">Vom Luftstrom<br>geformt.</h2>
+        <p class="lead" style="margin-top:22px">Jede Fläche des GT-E erfüllt eine Aufgabe. Aktive Klappen, ein Unterboden-Venturi und der ausfahrbare Heckflügel erzeugen bis zu 540&nbsp;kg Abtrieb — ohne den cW-Wert zu opfern.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESIGN DETAIL CARDS ================= -->
+<section class="section alt">
+  <span class="bgnum" aria-hidden="true">01</span>
+  <div class="wrap">
+    <div class="split" style="margin-bottom:clamp(40px,7vh,80px)">
+      <div class="reveal">
+        <h2 class="h-lg">Eine Silhouette,<br>auf Stille getrimmt.</h2>
+        <p class="lead muted" style="margin-top:20px">Ohne Kühlergrill, ohne Auspuff: Der GT-E darf rein der Aerodynamik folgen. Geschlossene Front, gläserne Kanten und ein Heck, das die Luft sauber abreißen lässt.</p>
+      </div>
+      <div class="media reveal d2" style="aspect-ratio:4/3">
+        <span class="badge">Frontpartie</span>
+        <img src="https://images.unsplash.com/photo-1572792644425-e9524a8aa2ab?auto=format&fit=crop&w=1800&q=80" alt="Geschlossene Frontpartie des ASTERION GT-E mit präziser Lichtsignatur" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <div class="dt-grid reveal">
+      <div class="dt-card">
+        <div class="ic" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M3 7h18M3 17h18"/></svg>
+        </div>
+        <h3 class="h-md">Aktiver Unterboden</h3>
+        <p>Verstellbare Venturi-Kanäle saugen den Wagen bei hoher Last förmlich auf den Asphalt und schließen bei Reichweitenfahrt für minimalen Luftwiderstand.</p>
+        <div class="val">540<small>kg Abtrieb</small></div>
+      </div>
+      <div class="dt-card">
+        <div class="ic" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18 L20 6 M4 6 l6 0 M4 6 l0 6"/></svg>
+        </div>
+        <h3 class="h-md">Karbon-Monocoque</h3>
+        <p>Die Fahrgastzelle wiegt nur 89 kg und bildet das Rückgrat. Steifigkeit auf Rennwagenniveau, kombiniert mit einem Leergewicht von 1.690 kg.</p>
+        <div class="val">89<small>kg Zelle</small></div>
+      </div>
+      <div class="dt-card">
+        <div class="ic" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg>
+        </div>
+        <h3 class="h-md">Adaptive Klappen</h3>
+        <p>14 unabhängig gesteuerte Luftklappen regeln Kühlung und Strömung in Echtzeit — abgestimmt auf Tempo, Akkutemperatur und gewählten Fahrmodus.</p>
+        <div class="val">14<small>Klappen</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DRIVETRAIN ================= -->
+<section class="section" id="drive">
+  <span class="bgnum" aria-hidden="true">02</span>
+  <div class="wrap">
+    <div class="split rev">
+      <div class="media reveal" style="aspect-ratio:4/3">
+        <span class="badge">Fahrwerk &amp; Antrieb</span>
+        <img src="https://images.unsplash.com/photo-1611633859589-7990d2fbb56b?auto=format&fit=crop&w=1800&q=80" alt="Geschmiedetes Rad und Bremsanlage des ASTERION GT-E" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+      </div>
+      <div class="reveal d2">
+        <span class="station"><i></i>Station 03 · Antrieb &amp; Batterie</span>
+        <h2 class="h-lg">Vier Motoren.<br>Ein Gehirn.</h2>
+        <p class="lead muted" style="margin-top:20px">An jedem Rad sitzt eine eigene Antriebseinheit. Das Torque-Vectoring rechnet 1.000-mal pro Sekunde und verteilt Kraft, bevor sie verloren geht — für Kurvenstabilität, die sich anfühlt wie auf Schienen.</p>
+
+        <div class="config-rows" style="margin-top:30px">
+          <div class="row"><span>Antriebskonzept</span><b>Allrad · 4 Radnabenmotoren</b></div>
+          <div class="row"><span>Max. Drehmoment</span><b>1.840 Nm</b></div>
+          <div class="row"><span>Batterie</span><b>118 kWh Festkörper</b></div>
+          <div class="row"><span>Zellchemie</span><b>Solid-State (fiktiv)</b></div>
+          <div class="row"><span>Rekuperation</span><b>bis 320 kW</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dt-grid reveal" style="margin-top:48px">
+      <div class="dt-card">
+        <div class="ic" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 L4 14 h7 l-1 8 9-12 h-7z"/></svg>
+        </div>
+        <h3 class="h-md">800-Volt-Architektur</h3>
+        <p>Höhere Spannung bedeutet weniger Verlust, schnelleres Laden und dünnere Kabel — mehr Effizienz bei gleichem Gewicht.</p>
+        <div class="val">800<small>Volt</small></div>
+      </div>
+      <div class="dt-card">
+        <div class="ic" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M20 10v4"/></svg>
+        </div>
+        <h3 class="h-md">Festkörper-Akku</h3>
+        <p>Höhere Energiedichte, thermisch robuster und auf zehn Jahre Lebensdauer ausgelegt. Das Paket sitzt tief im Boden für einen niedrigen Schwerpunkt.</p>
+        <div class="val">118<small>kWh</small></div>
+      </div>
+      <div class="dt-card">
+        <div class="ic" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+        </div>
+        <h3 class="h-md">Thermomanagement</h3>
+        <p>Eine Wärmepumpe konditioniert Akku, Innenraum und Motoren gleichzeitig — für konstante Leistung von der ersten bis zur letzten Runde.</p>
+        <div class="val">−30…+55<small>°C Betrieb</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CINEMATIC SCENE — SPEED ================= -->
+<section class="scene dark">
+  <div class="scene-bg" data-depth="0.05">
+    <img src="https://images.unsplash.com/photo-1645400379459-f6fd3d963fd4?auto=format&fit=crop&w=2400&q=80" alt="ASTERION GT-E als Silhouette im Dunkeln" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+  </div>
+  <div class="scrim"></div>
+  <div class="scene-copy">
+    <div class="wrap">
+      <div class="reveal" style="max-width:820px">
+        <p class="k-line" data-scrub><span class="accent">2,1</span> Sekunden.<br>Dann ist die Welt weit weg.</p>
+        <p class="lead" data-scrub style="margin-top:20px">0 auf 100 km/h. Allradtraktion, Launch-Control, lautlos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COCKPIT / MATERIAL GALLERY ================= -->
+<section class="section alt" id="interior">
+  <span class="bgnum" aria-hidden="true">03</span>
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="station"><i></i>Station 04 · Cockpit &amp; Material</span>
+      <h2 class="h-lg">Ein Cockpit, das sich um den Fahrer legt.</h2>
+      <p class="lead muted">Anilinleder, gebürstetes Aluminium und ein gewebtes Karbon-Dekor. Jede berührte Fläche ist Handarbeit — jede Anzeige reduziert auf das, was im Moment zählt.</p>
+    </div>
+
+    <div class="gallery reveal">
+      <figure class="g-a">
+        <img src="https://images.unsplash.com/photo-1629280878139-038999084e23?auto=format&fit=crop&w=1600&q=80" alt="Karbon-Bedieneinheit mit haptischem Dreh-Wahlrad" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+        <figcaption>Karbon-Mittelkonsole · haptisches Dreh-Wahlrad</figcaption>
+      </figure>
+      <figure class="g-b">
+        <img src="https://images.unsplash.com/photo-1667893591090-19729ae8fee3?auto=format&fit=crop&w=1200&q=80" alt="Fahrerorientiertes Cockpit mit digitalem Kombiinstrument" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+        <figcaption>Fahrerorientiertes Kombiinstrument</figcaption>
+      </figure>
+      <figure class="g-c">
+        <img src="https://images.unsplash.com/photo-1658285226355-7490109e090f?auto=format&fit=crop&w=1200&q=80" alt="Analog anmutende Leistungsanzeige im Cockpit" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+        <figcaption>Leistungsanzeige · reduziert auf das Wesentliche</figcaption>
+      </figure>
+      <figure class="g-d">
+        <img src="https://images.unsplash.com/photo-1759580596225-abbdd30693da?auto=format&fit=crop&w=1000&q=80" alt="Anilinleder-Schalensitze im Innenraum" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+        <figcaption>Anilinleder · Karbon-Schalensitze</figcaption>
+      </figure>
+      <figure class="g-e">
+        <img src="https://images.unsplash.com/photo-1710083521061-c1b1701c5d95?auto=format&fit=crop&w=1000&q=80" alt="Detail der gefrästen Belüftungseinheit" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+        <figcaption>Gefräste Aluminium-Belüftung</figcaption>
+      </figure>
+      <figure class="g-f">
+        <img src="https://images.unsplash.com/photo-1572792644425-e9524a8aa2ab?auto=format&fit=crop&w=1000&q=80" alt="Sichtkarbon-Detail der Karosserie" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+        <figcaption>Sichtkarbon · matt versiegelt</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONFIGURATOR ================= -->
+<section class="section" id="configurator">
+  <span class="bgnum" aria-hidden="true">04</span>
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="station"><i></i>Station 05 · Lack-Konfigurator</span>
+      <h2 class="h-lg">Drei Signaturlacke.</h2>
+      <p class="lead muted">Edel, zurückhaltend, monochrom: Wähle das Finish des GT-E. Die Studioansicht wechselt in Echtzeit. Klicke auf einen Farbpunkt.</p>
+    </div>
+
+    <div class="config reveal">
+      <div class="config-stage" id="configStage">
+        <div class="room-mini" aria-hidden="true">
+          <div class="rm-glow"></div>
+          <div class="rm-floor"></div>
+        </div>
+        <div class="car" id="configCar">
+          <img class="is-shown" data-paint="0" src="https://images.unsplash.com/photo-1653407497540-26207a2408d7?auto=format&fit=crop&w=1600&q=80" alt="ASTERION GT-E in Obsidianschwarz" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+          <img data-paint="1" src="https://images.unsplash.com/photo-1574124282542-3de3564a63a0?auto=format&fit=crop&w=1600&q=80" alt="ASTERION GT-E in Titansilber" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+          <img data-paint="2" src="https://images.unsplash.com/photo-1781246804736-d9713ba6f803?auto=format&fit=crop&w=1600&q=80" alt="ASTERION GT-E in Polarweiß" onerror="this.style.opacity=0" loading="lazy" decoding="async">
+        </div>
+        <div class="tint" aria-hidden="true"></div>
+        <div class="floorline" aria-hidden="true"></div>
+        <div class="swatch-name" id="swatchName"><small>Lackierung</small>Obsidianschwarz</div>
+      </div>
+
+      <div class="config-panel">
+        <h2 class="h-md">Signatur-Lackierungen</h2>
+        <p class="muted" style="font-size:.94rem">Handpoliert in bis zu neun Schichten. Innenraum-Ambiente und Zierdetails passen sich automatisch an.</p>
+
+        <div class="swatches" id="swatches" role="group" aria-label="Lackfarbe wählen">
+          <button class="swatch active" style="background:#0d0d0f"
+            data-tint="#121214" data-name="Obsidianschwarz" data-paint="0" aria-label="Obsidianschwarz"></button>
+          <button class="swatch" style="background:#b7b7bb"
+            data-tint="#1d1c1a" data-name="Titansilber" data-paint="1" aria-label="Titansilber"></button>
+          <button class="swatch" style="background:#ededea"
+            data-tint="#23231f" data-name="Polarweiß" data-paint="2" aria-label="Polarweiß"></button>
+        </div>
+
+        <div class="config-rows">
+          <div class="row"><span>Felgen</span><b>21&quot; Karbon-Aero, geschmiedet</b></div>
+          <div class="row"><span>Bremsen</span><b>Karbon-Keramik, 6-Kolben</b></div>
+          <div class="row"><span>Dekor innen</span><b>Sichtkarbon matt</b></div>
+        </div>
+
+        <div class="config-price">
+          <span class="p" id="configPrice">389.000 €</span>
+          <small>unverbindliche Demo-Preisangabe · zzgl. Lokalsteuern</small>
+        </div>
+
+        <a href="#reserve" class="btn ghost" style="margin-top:24px">Diese Konfiguration reservieren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PERFORMANCE MODES ================= -->
+<section class="section alt" id="modes">
+  <span class="bgnum" aria-hidden="true">05</span>
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="station"><i></i>Station 06 · Fahrmodi</span>
+      <h2 class="h-lg">Vier Charaktere.<br>Ein Knopfdruck.</h2>
+      <p class="lead muted">Vom lautlosen Gleiten bis zur entfesselten Rundenjagd — jeder Modus stimmt Antrieb, Fahrwerk, Aerodynamik und Soundkulisse neu ab.</p>
+    </div>
+
+    <div class="modes reveal">
+      <div class="mode active" tabindex="0">
+        <div class="ring2" aria-hidden="true"></div>
+        <span class="tag">Modus 01</span>
+        <h3>Glide</h3>
+        <p>Maximale Reichweite, sanftes Ansprechen, abgesenkte Karosserie für niedrigen Verbrauch.</p>
+        <div class="mrow"><span class="dim">Reichweite</span><b>724 km</b></div>
+        <div class="mrow"><span class="dim">Leistung</span><b>620 PS</b></div>
+      </div>
+      <div class="mode" tabindex="0">
+        <div class="ring2" aria-hidden="true"></div>
+        <span class="tag">Modus 02</span>
+        <h3>Sport</h3>
+        <p>Direkteres Lenkgefühl, strafferes Fahrwerk und ein präzise abgestimmtes Drehmoment.</p>
+        <div class="mrow"><span class="dim">0–100</span><b>2,8 s</b></div>
+        <div class="mrow"><span class="dim">Leistung</span><b>980 PS</b></div>
+      </div>
+      <div class="mode" tabindex="0">
+        <div class="ring2" aria-hidden="true"></div>
+        <span class="tag">Modus 03</span>
+        <h3>Track</h3>
+        <p>Volle Systemleistung, aktiver Heckflügel, maximaler Abtrieb und schärfste Rekuperation.</p>
+        <div class="mrow"><span class="dim">0–100</span><b>2,1 s</b></div>
+        <div class="mrow"><span class="dim">Leistung</span><b>1.380 PS</b></div>
+      </div>
+      <div class="mode" tabindex="0">
+        <div class="ring2" aria-hidden="true"></div>
+        <span class="tag">Modus 04</span>
+        <h3>Drift</h3>
+        <p>Heckbetontes Torque-Vectoring für kontrollierte Querfahrten — nur auf abgesperrter Strecke.</p>
+        <div class="mrow"><span class="dim">Balance</span><b>Heck 70 %</b></div>
+        <div class="mrow"><span class="dim">Leistung</span><b>1.200 PS</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHARGE / RANGE ================= -->
+<section class="section" id="charge">
+  <span class="bgnum" aria-hidden="true">06</span>
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="station"><i></i>Station 07 · Laden &amp; Reichweite</span>
+      <h2 class="h-lg">Kaffee holen.<br>Wieder voll sein.</h2>
+      <p class="lead muted">Dank 800-Volt-Architektur lädt der GT-E in der Zeit, die ein Espresso braucht — und plant Ladestopps entlang deiner Route automatisch ein.</p>
+    </div>
+
+    <div class="charge">
+      <div class="charge-vis reveal" id="chargeVis">
+        <div style="display:flex;justify-content:space-between;margin-bottom:14px;align-items:baseline">
+          <span class="dim" style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase">Schnellladung</span>
+          <b class="mono" style="font-family:'Space Grotesk';font-size:1.1rem">10 % → 80 %</b>
+        </div>
+        <div class="charge-bar"><div class="charge-fill" id="chargeFill"></div></div>
+        <div class="charge-row"><span>10 %</span><span>in nur 18 Minuten</span><span>80 %</span></div>
+
+        <div class="charge-steps">
+          <div class="charge-step"><b>350 kW</b><span>Spitzenleistung</span></div>
+          <div class="charge-step"><b>18 min</b><span>10–80 %</span></div>
+          <div class="charge-step"><b>+310 km</b><span>in 10 min</span></div>
+        </div>
+      </div>
+
+      <div class="reveal d2">
+        <h3 class="h-md" style="margin-bottom:8px">Reichweite je Fahrprofil*</h3>
+        <p class="muted" style="font-size:.92rem">Realistische Annäherung über typische Streckenprofile.</p>
+        <ul class="range-list" id="rangeList">
+          <li><span class="nm"><i></i>Stadt &amp; Pendeln</span><div class="range-track"><i data-fill="100"></i></div><b>724 km</b></li>
+          <li><span class="nm"><i></i>Landstraße</span><div class="range-track"><i data-fill="86"></i></div><b>628 km</b></li>
+          <li><span class="nm"><i></i>Autobahn 130</span><div class="range-track"><i data-fill="64"></i></div><b>462 km</b></li>
+          <li><span class="nm"><i></i>Sportliche Fahrt</span><div class="range-track"><i data-fill="41"></i></div><b>298 km</b></li>
+          <li><span class="nm"><i></i>Rennstrecke</span><div class="range-track"><i data-fill="18"></i></div><b>~30 min</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECH TABLE ================= -->
+<section class="section alt" id="tech">
+  <span class="bgnum" aria-hidden="true">07</span>
+  <div class="wrap">
+    <div class="sect-head reveal">
+      <span class="station"><i></i>Station 08 · Technische Daten</span>
+      <h2 class="h-lg">Alles im Detail.</h2>
+      <p class="lead muted">Die vollständige Datenblatt-Übersicht des ASTERION GT-E. Sämtliche Werte sind Bestandteil dieser fiktiven Konzeptstudie.</p>
+    </div>
+
+    <div class="reveal" style="border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(17,17,19,.62)">
+      <table class="tech-table">
+        <caption class="tech-cat" style="display:block;text-align:left">Antrieb</caption>
+        <tbody>
+          <tr><th scope="row">Systemleistung</th><td>1.015 kW (1.380 PS)</td></tr>
+          <tr><th scope="row">Max. Drehmoment</th><td>1.840 Nm</td></tr>
+          <tr><th scope="row">Antriebsart</th><td>Allrad, 4 Radnabenmotoren</td></tr>
+          <tr><th scope="row">Bordnetz</th><td>800-Volt-Architektur</td></tr>
+        </tbody>
+      </table>
+      <table class="tech-table">
+        <caption class="tech-cat" style="display:block;text-align:left">Fahrleistungen</caption>
+        <tbody>
+          <tr><th scope="row">0 – 100 km/h</th><td>2,1 s</td></tr>
+          <tr><th scope="row">0 – 200 km/h</th><td>6,4 s</td></tr>
+          <tr><th scope="row">Höchstgeschwindigkeit</th><td>352 km/h (abgeregelt)</td></tr>
+          <tr><th scope="row">Bremsweg 100 – 0</th><td>29,4 m</td></tr>
+        </tbody>
+      </table>
+      <table class="tech-table">
+        <caption class="tech-cat" style="display:block;text-align:left">Batterie &amp; Laden</caption>
+        <tbody>
+          <tr><th scope="row">Kapazität (nutzbar)</th><td>118 kWh Festkörper</td></tr>
+          <tr><th scope="row">Reichweite WLTP*</th><td>724 km</td></tr>
+          <tr><th scope="row">Ladeleistung DC</th><td>bis 350 kW</td></tr>
+          <tr><th scope="row">Ladezeit 10–80 %</th><td>18 Minuten</td></tr>
+        </tbody>
+      </table>
+      <table class="tech-table">
+        <caption class="tech-cat" style="display:block;text-align:left">Abmessungen &amp; Gewicht</caption>
+        <tbody>
+          <tr><th scope="row">Länge / Breite / Höhe</th><td>4.620 / 2.040 / 1.140 mm</td></tr>
+          <tr><th scope="row">Radstand</th><td>2.720 mm</td></tr>
+          <tr><th scope="row">Leergewicht</th><td>1.690 kg</td></tr>
+          <tr><th scope="row">cW-Wert</th><td>0,24</td></tr>
+          <tr><th scope="row">Produktion</th><td>limitiert auf 99 Einheiten</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVE ================= -->
+<section class="section" id="reserve">
+  <span class="bgnum" aria-hidden="true">08</span>
+  <div class="wrap">
+    <div class="reserve">
+      <div class="reserve-info reveal">
+        <span class="station"><i></i>Station 09 · Probefahrt &amp; Reservierung</span>
+        <h2 class="h-lg">Erlebe den<br>GT-E selbst.</h2>
+        <p class="lead muted" style="margin-top:18px">Sichere dir eine unverbindliche Probefahrt oder reserviere eine der 99 Einheiten. Unser Concierge-Team meldet sich persönlich.</p>
+
+        <ul>
+          <li><span class="n">01</span><div><h4>Anfrage senden</h4><p>Formular ausfüllen — wir prüfen Verfügbarkeit in deiner Region.</p></div></li>
+          <li><span class="n">02</span><div><h4>Termin abstimmen</h4><p>Wir finden gemeinsam einen Slot in einem unserer Demo-Studios.</p></div></li>
+          <li><span class="n">03</span><div><h4>Probefahrt erleben</h4><p>Begleitete Ausfahrt inklusive Konfigurations-Beratung.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="form-card reveal d2">
+        <form id="reserveForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="fn">Vorname</label>
+              <input id="fn" name="fn" type="text" autocomplete="given-name" required placeholder="Vorname">
+            </div>
+            <div class="field">
+              <label for="ln">Nachname</label>
+              <input id="ln" name="ln" type="text" autocomplete="family-name" required placeholder="Nachname">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="em">E-Mail</label>
+              <input id="em" name="em" type="email" autocomplete="email" required placeholder="name@beispiel.de">
+            </div>
+            <div class="field">
+              <label for="ph">Telefon</label>
+              <input id="ph" name="ph" type="tel" autocomplete="tel" placeholder="000 0000000">
+            </div>
+          </div>
+          <div class="field">
+            <label>Interesse</label>
+            <div class="chips" id="chips" role="group" aria-label="Interesse wählen">
+              <span class="chip active" data-chip="Probefahrt">Probefahrt</span>
+              <span class="chip" data-chip="Reservierung">Reservierung</span>
+              <span class="chip" data-chip="Beratung">Beratung</span>
+              <span class="chip" data-chip="Flotten-Anfrage">Flotten-Anfrage</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="city">Wunsch-Studio</label>
+            <select id="city" name="city">
+              <option>Musterstadt — Hauptstudio</option>
+              <option>Beispielheim — Showroom Süd</option>
+              <option>Demohausen — Atelier Nord</option>
+              <option>Anderswo — auf Anfrage</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Nachricht (optional)</label>
+            <textarea id="msg" name="msg" placeholder="Wunschtermin, Konfiguration, Fragen …"></textarea>
+          </div>
+          <button type="submit" class="btn">Anfrage absenden</button>
+          <p class="form-note">Mit dem Absenden stimmst du der Verarbeitung deiner Angaben für die Kontaktaufnahme zu. (Demo-Formular — es werden keine Daten übertragen.)</p>
+          <div class="form-success" id="formSuccess">Danke! Deine Demo-Anfrage wurde im Browser registriert. In einer echten Umgebung meldet sich nun unser Concierge-Team.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA STRIP ================= -->
+<section class="section glassy">
+  <div class="wrap">
+    <div class="cta-strip reveal">
+      <span class="eyebrow" style="justify-content:center">Limitiert auf 99 Einheiten</span>
+      <h2 class="h-xl">Der Strom wartet<br>nicht ewig.</h2>
+      <p class="lead muted" style="margin:0 auto">Werde Teil einer Serie, die in lautloser Geschwindigkeit Geschichte schreibt.</p>
+      <div class="cta-actions">
+        <a href="#reserve" class="btn">Jetzt reservieren</a>
+        <a href="#configurator" class="btn ghost">Konfigurator öffnen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg class="mark" width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M22 70 L50 24 L78 70 Z" fill="none" stroke="#d9cfc0" stroke-width="7" stroke-linejoin="round"/>
+            <circle cx="50" cy="62" r="6" fill="#f3f3f1"/>
+          </svg>
+          ASTERION
+        </div>
+        <p class="muted" style="font-size:.92rem;max-width:38ch">Elektrische Hypercars als Konzeptstudie. Gebaut für den Moment, in dem Stille zur Geschwindigkeit wird.</p>
+        <p class="dim" style="font-size:.84rem;margin-top:18px">
+          Beispielstraße 1 · 10000 Musterstadt<br>
+          <a href="mailto:hallo@asterion.demo">hallo@asterion.demo</a>
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>Modell</h4>
+        <a href="#specs">Kennzahlen</a>
+        <a href="#aero">Design &amp; Aero</a>
+        <a href="#drive">Antrieb</a>
+        <a href="#configurator">Konfigurator</a>
+        <a href="#tech">Technische Daten</a>
+      </div>
+      <div class="foot-col">
+        <h4>Kontakt</h4>
+        <a href="#reserve">Probefahrt</a>
+        <a href="#reserve">Reservierung</a>
+        <a href="#charge">Laden &amp; Reichweite</a>
+        <a href="mailto:hallo@asterion.demo">hallo@asterion.demo</a>
+      </div>
+    </div>
+
+    <div class="foot-pagecraft">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 42" width="30" height="29" role="img" aria-label="Pagecraft"><rect x="6" y="0" width="28" height="30" rx="5" fill="#D9B68C" opacity="0.1"/><rect x="6" y="0" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><text x="20" y="21.5" text-anchor="middle" fill="#E6CBA4" font-family="'DM Serif Display','Georgia',serif" font-size="21">P</text><rect x="0" y="6" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><circle cx="34" cy="29" r="3.4" fill="#D6432A"/></svg>
+      <div class="pc-txt">
+        <b>Pagecraft</b>
+        <span>Konzipiert &amp; gestaltet von Pagecraft — <a href="https://page-craft.de" style="color:var(--accent)">page-craft.de</a></span>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Pagecraft. Alle Rechte vorbehalten.</span>
+      <a href="../portfolio.html">← Alle Referenzen</a>
+    </div>
+
+    <p class="disclaimer">
+      Hinweis: ASTERION ist ein fiktives Demo-/Konzeptprojekt von Pagecraft zu Referenzzwecken. Alle Namen, technischen Angaben, Preise und Bilder sind frei erfunden bzw. Platzhalter. *Reichweiten- und Verbrauchswerte sind fiktive Annäherungen und folgen keinem realen Messverfahren. Es bestehen keinerlei Verbindungen zu realen Automobilherstellern.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Capability switches ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var richMotion = !reduce && window.matchMedia('(hover:hover)').matches && window.innerWidth > 880;
+
+  /* ---------- Year ---------- */
+  var yr = document.getElementById('yr');
+  if(yr) yr.textContent = new Date().getFullYear();
+
+  /* ---------- Nav scroll state + progress ---------- */
+  var nav = document.getElementById('nav');
+  var progress = document.getElementById('progress');
+  function onScrollUI(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if(nav){ nav.classList.toggle('scrolled', y > 40); }
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if(progress){ progress.style.width = (h>0 ? (y/h*100) : 0) + '%'; }
+  }
+  window.addEventListener('scroll', onScrollUI, {passive:true});
+  onScrollUI();
+
+  /* ---------- Burger / mobile menu ---------- */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  function closeMenu(){
+    if(!menu) return;
+    menu.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+  }
+  if(burger){
+    burger.addEventListener('click', function(){
+      var open = menu.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open ? 'true':'false');
+    });
+    menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  }
+
+  /* ---------- IntersectionObserver reveals (content stays shown) ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('reveal-in'); ro.unobserve(e.target); }
+      });
+    },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ ro.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('reveal-in'); });
+  }
+
+  /* ---------- Specs counter ---------- */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec')||'0',10);
+    var unit = el.querySelector('.u');
+    var unitHTML = unit ? unit.outerHTML : '';
+    function fmt(v){
+      var s = dec>0 ? v.toFixed(dec).replace('.',',') : Math.round(v).toLocaleString('de-DE');
+      return s + unitHTML;
+    }
+    if(reduce){ el.innerHTML = fmt(target); return; }
+    var dur = 1500, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur,1);
+      var eased = 1 - Math.pow(1-p,3);
+      el.innerHTML = fmt(target*eased);
+      if(p<1) requestAnimationFrame(step);
+      else el.innerHTML = fmt(target);
+    }
+    requestAnimationFrame(step);
+  }
+  var band = document.getElementById('specsBand');
+  if(band){
+    var cells = band.querySelectorAll('.spec-cell');
+    var nums = band.querySelectorAll('.spec-num');
+    if('IntersectionObserver' in window && !reduce){
+      var bo = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            cells.forEach(function(c,i){ setTimeout(function(){ c.classList.add('lit'); }, i*120); });
+            nums.forEach(function(n,i){ setTimeout(function(){ animateCount(n); }, i*120); });
+            bo.disconnect();
+          }
+        });
+      },{threshold:.4});
+      bo.observe(band);
+    } else {
+      cells.forEach(function(c){ c.classList.add('lit'); });
+    }
+  }
+
+  /* ---------- Charge + range fill (IO triggered) ---------- */
+  var chargeVis = document.getElementById('chargeVis');
+  if(chargeVis && 'IntersectionObserver' in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var fill = document.getElementById('chargeFill');
+          if(fill) fill.style.width = '80%';
+          co.disconnect();
+        }
+      });
+    },{threshold:.5});
+    co.observe(chargeVis);
+  } else {
+    var f0 = document.getElementById('chargeFill'); if(f0) f0.style.width='80%';
+  }
+  var rangeList = document.getElementById('rangeList');
+  if(rangeList && 'IntersectionObserver' in window){
+    var rlo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          rangeList.querySelectorAll('[data-fill]').forEach(function(bar,i){
+            setTimeout(function(){ bar.style.width = bar.getAttribute('data-fill')+'%'; }, i*120);
+          });
+          rlo.disconnect();
+        }
+      });
+    },{threshold:.3});
+    rlo.observe(rangeList);
+  } else {
+    rangeList && rangeList.querySelectorAll('[data-fill]').forEach(function(bar){ bar.style.width = bar.getAttribute('data-fill')+'%'; });
+  }
+
+  /* ---------- Configurator (neutral finishes; image crossfade via CSS) ---------- */
+  var swatches = document.querySelectorAll('#swatches .swatch');
+  var paintImgs = document.querySelectorAll('#configCar img');
+  var tint = document.querySelector('#configStage .tint');
+  var swatchName = document.getElementById('swatchName');
+  var root = document.documentElement;
+  function applyPaint(btn){
+    var tn = btn.getAttribute('data-tint');
+    var name = btn.getAttribute('data-name');
+    var paint = parseInt(btn.getAttribute('data-paint'),10);
+    if(tn){ root.style.setProperty('--stage-tint', tn); if(tint) tint.style.background = tn; }
+    if(swatchName){ swatchName.innerHTML = '<small>Lackierung</small>'+name; }
+    paintImgs.forEach(function(im,k){ im.classList.toggle('is-shown', k===paint); });
+    swatches.forEach(function(s){ s.classList.remove('active'); });
+    btn.classList.add('active');
+  }
+  swatches.forEach(function(s){ s.addEventListener('click', function(){ applyPaint(s); }); });
+
+  /* ---------- Performance modes select ---------- */
+  var modeEls = document.querySelectorAll('.mode');
+  modeEls.forEach(function(m){
+    function act(){ modeEls.forEach(function(x){ x.classList.remove('active'); }); m.classList.add('active'); }
+    m.addEventListener('click', act);
+    m.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); act(); } });
+  });
+
+  /* ---------- Reserve form ---------- */
+  var chips = document.querySelectorAll('#chips .chip');
+  chips.forEach(function(c){ c.addEventListener('click', function(){ c.classList.toggle('active'); }); });
+  var form = document.getElementById('reserveForm');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var ok = true;
+      ['fn','ln','em'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(!el.value.trim()){ el.style.borderColor = '#c2645a'; ok=false; }
+        else { el.style.borderColor = ''; }
+      });
+      var em = document.getElementById('em');
+      if(em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){ em.style.borderColor='#c2645a'; ok=false; }
+      if(ok){
+        document.getElementById('formSuccess').classList.add('show');
+        form.querySelector('button[type=submit]').textContent = 'Gesendet ✓';
+      }
+    });
+  }
+
+  /* ---------- Custom cursor (rich motion only; appears on first move) ---------- */
+  if(richMotion){
+    var cur = document.querySelector('.cursor');
+    var dot = document.querySelector('.cursor-dot');
+    if(cur && dot){
+      document.body.classList.add('has-cursor');
+      var cx=window.innerWidth/2, cy=window.innerHeight/2, tx=cx, ty=cy, curReady=false;
+      window.addEventListener('mousemove', function(e){
+        tx=e.clientX; ty=e.clientY;
+        if(!curReady){ curReady=true; cur.classList.add('ready'); dot.classList.add('ready'); }
+        dot.style.transform='translate3d('+tx+'px,'+ty+'px,0) translate(-50%,-50%)';
+      }, {passive:true});
+      (function loop(){
+        cx += (tx-cx)*0.18; cy += (ty-cy)*0.18;
+        cur.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';
+        requestAnimationFrame(loop);
+      })();
+      document.querySelectorAll('a,button,.chip,.swatch,.mode,.dt-card,.gallery figure').forEach(function(el){
+        el.addEventListener('mouseenter', function(){ cur.classList.add('grow'); });
+        el.addEventListener('mouseleave', function(){ cur.classList.remove('grow'); });
+      });
+    }
+  }
+
+  /* ============================================================
+     CINEMATIC ENGINE — single rAF loop, lerp-smoothed.
+     1) ROOM CAMERA — scroll progress -> translateZ dolly through
+        the 3D room (+ subtle mouse-look rotateY/rotateX).
+     2) Parallax  [data-depth]  -> translate3d on Y (scenes drift)
+     3) Scrub     [data-scrub]  -> CSS var --p (0..1) for reveals
+     No preventDefault, no scroll hijack. Native scroll stays.
+     ============================================================ */
+  if(richMotion){
+    var room = document.getElementById('room');
+    var DOLLY = 1500;        // how far the camera flies into the room
+    var camZ = {cur:0, tgt:0};
+    var camRY = {cur:0, tgt:0};
+    var camRX = {cur:0, tgt:0};
+
+    var depthEls = Array.prototype.slice.call(document.querySelectorAll('[data-depth]'));
+    var depthStates = depthEls.map(function(el){
+      return { el:el, depth:parseFloat(el.getAttribute('data-depth')), cur:0, tgt:0 };
+    });
+    var scrubEls = Array.prototype.slice.call(document.querySelectorAll('[data-scrub]'));
+    var scrubStates = scrubEls.map(function(el){ return { el:el, cur:0, tgt:0 }; });
+
+    /* --- Scroll-cinema intro: guided product tour, cross-dissolve --- */
+    function clamp01(v){ return v<0?0:(v>1?1:v); }
+    // trapezoid window: ramp a->b, hold b->c, ramp down c->d
+    function trap(p,a,b,c,d){
+      if(p<=a || p>=d) return 0;
+      if(p<b) return (p-a)/(b-a);
+      if(p<=c) return 1;
+      return 1-(p-c)/(d-c);
+    }
+    function parseNums(s){ return (s||'').split(',').map(function(n){return parseFloat(n);}); }
+    var filmStage = document.getElementById('filmStage');
+    var showcase = document.getElementById('top');
+    var heroCopy = document.querySelector('.showcase .hero');
+    var frameItems = [], beatItems = [], coItems = [];
+    var introZ = {cur:1.05, tgt:1.05};
+    var introOp = {cur:1, tgt:1};
+    var heroFade = {cur:1, tgt:1};
+    if(filmStage){
+      filmStage.querySelectorAll('.frame').forEach(function(el){
+        var di = el.getAttribute('data-in');   // fade-in window "a,b" (none = base, always 1)
+        frameItems.push({ el:el, win: di ? parseNums(di) : null, cur:(di?0:1), tgt:(di?0:1) });
+      });
+      filmStage.querySelectorAll('.beat').forEach(function(el){
+        beatItems.push({ el:el, w:parseNums(el.getAttribute('data-win')), cur:0, tgt:0 });
+      });
+      filmStage.querySelectorAll('.callout').forEach(function(el){
+        coItems.push({ el:el, w:parseNums(el.getAttribute('data-win')), cur:0, tgt:0 });
+      });
+    }
+
+    var vh = window.innerHeight;
+    function computeTargets(){
+      vh = window.innerHeight;
+      var doc = document.documentElement;
+      var y = window.pageYOffset || doc.scrollTop;
+      var maxH = doc.scrollHeight - vh;
+      var prog = maxH > 0 ? (y / maxH) : 0;
+      // dolly forward into the room; slight ease so the reveal feels filmic
+      camZ.tgt = prog * DOLLY;
+      var i, s, r;
+      for(i=0;i<depthStates.length;i++){
+        s = depthStates[i];
+        r = s.el.getBoundingClientRect();
+        var center = r.top + r.height/2 - vh/2;
+        s.tgt = center * -s.depth;
+      }
+      for(i=0;i<scrubStates.length;i++){
+        s = scrubStates[i];
+        r = s.el.getBoundingClientRect();
+        var startY = vh * 0.92;
+        var endY = vh * 0.40;
+        var raw = (startY - r.top) / (startY - endY);
+        s.tgt = raw < 0 ? 0 : (raw > 1 ? 1 : raw);
+      }
+      // intro film progress (0..1) along the showcase scroll track
+      if(filmStage && showcase){
+        var track = showcase.offsetHeight - vh;
+        var top = showcase.getBoundingClientRect().top;
+        var ip = track > 0 ? clamp01((-top) / track) : (top <= 0 ? 1 : 0);
+        for(i=0;i<frameItems.length;i++){
+          var f = frameItems[i];
+          f.tgt = f.win ? clamp01((ip - f.win[0]) / (f.win[1] - f.win[0])) : 1; // fade-in & hold
+        }
+        for(i=0;i<beatItems.length;i++){
+          var b = beatItems[i];
+          b.tgt = trap(ip, b.w[0], b.w[1], b.w[2], b.w[3]);
+        }
+        for(i=0;i<coItems.length;i++){
+          var c = coItems[i];
+          c.tgt = trap(ip, c.w[0], c.w[1], c.w[2], c.w[3]);
+        }
+        introZ.tgt = 1.05 + ip * 0.17;
+        introOp.tgt = ip < 0.90 ? 1 : clamp01(1 - (ip - 0.90) / 0.10);
+        heroFade.tgt = 1 - clamp01((ip - 0.03) / 0.09);   // hero copy clears before beat 1
+      }
+    }
+    var ticking = false;
+    function requestCompute(){
+      if(!ticking){ ticking = true; requestAnimationFrame(function(){ computeTargets(); ticking=false; }); }
+    }
+    window.addEventListener('scroll', requestCompute, {passive:true});
+    window.addEventListener('resize', function(){ computeTargets(); }, {passive:true});
+
+    // subtle mouse-look — "umschauen" im Raum
+    window.addEventListener('mousemove', function(e){
+      var nx = (e.clientX / window.innerWidth) - 0.5;   // -0.5..0.5
+      var ny = (e.clientY / window.innerHeight) - 0.5;
+      camRY.tgt = nx * 5;      // deg
+      camRX.tgt = -ny * 3;     // deg
+    }, {passive:true});
+
+    computeTargets();
+
+    (function raf(){
+      var i, s;
+      // camera
+      camZ.cur  += (camZ.tgt  - camZ.cur)  * 0.08;
+      camRY.cur += (camRY.tgt - camRY.cur) * 0.06;
+      camRX.cur += (camRX.tgt - camRX.cur) * 0.06;
+      if(room){
+        room.style.setProperty('--camz',  camZ.cur.toFixed(2)+'px');
+        room.style.setProperty('--camry', camRY.cur.toFixed(3)+'deg');
+        room.style.setProperty('--camrx', camRX.cur.toFixed(3)+'deg');
+      }
+      // parallax layers
+      for(i=0;i<depthStates.length;i++){
+        s = depthStates[i];
+        s.cur += (s.tgt - s.cur) * 0.08;
+        if(Math.abs(s.tgt - s.cur) < 0.05) s.cur = s.tgt;
+        s.el.style.transform = 'translate3d(0,'+ s.cur.toFixed(2) +'px,0)';
+      }
+      // scrub vars
+      for(i=0;i<scrubStates.length;i++){
+        s = scrubStates[i];
+        s.cur += (s.tgt - s.cur) * 0.10;
+        if(Math.abs(s.tgt - s.cur) < 0.002) s.cur = s.tgt;
+        s.el.style.setProperty('--p', s.cur.toFixed(3));
+      }
+      // intro film: zoom, stage fade, hero fade, cross-dissolve, beat + callout sync
+      if(filmStage){
+        introZ.cur  += (introZ.tgt  - introZ.cur)  * 0.09;
+        introOp.cur += (introOp.tgt - introOp.cur) * 0.12;
+        heroFade.cur += (heroFade.tgt - heroFade.cur) * 0.14;
+        filmStage.style.setProperty('--z', introZ.cur.toFixed(4));
+        filmStage.style.opacity = introOp.cur.toFixed(3);
+        if(heroCopy) heroCopy.style.opacity = heroFade.cur.toFixed(3);
+        for(i=0;i<frameItems.length;i++){
+          var fr = frameItems[i];
+          fr.cur += (fr.tgt - fr.cur) * 0.12;
+          if(Math.abs(fr.tgt - fr.cur) < 0.002) fr.cur = fr.tgt;
+          fr.el.style.opacity = fr.cur.toFixed(3);
+        }
+        for(i=0;i<beatItems.length;i++){
+          var bt = beatItems[i];
+          bt.cur += (bt.tgt - bt.cur) * 0.16;
+          if(Math.abs(bt.tgt - bt.cur) < 0.002) bt.cur = bt.tgt;
+          bt.el.style.setProperty('--in', bt.cur.toFixed(3));
+        }
+        for(i=0;i<coItems.length;i++){
+          var co = coItems[i];
+          co.cur += (co.tgt - co.cur) * 0.16;
+          if(Math.abs(co.tgt - co.cur) < 0.002) co.cur = co.tgt;
+          co.el.style.setProperty('--in', co.cur.toFixed(3));
+        }
+      }
+      requestAnimationFrame(raf);
+    })();
+  } else {
+    // No rich motion: snap scrub elements to final readable state
+    document.querySelectorAll('[data-scrub]').forEach(function(el){ el.style.setProperty('--p','1'); });
+    // intro film -> static first frame as a normal hero image
+    var fsStatic = document.getElementById('filmStage');
+    if(fsStatic){
+      fsStatic.style.setProperty('--z','1.04');
+      fsStatic.querySelectorAll('.frame').forEach(function(el,i){ el.style.opacity = i===0 ? '1':'0'; });
+    }
+  }
+
+  /* ---------- Smooth in-page anchor (respect reduce) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length<2) return;
+      var t = document.querySelector(id);
+      if(t){
+        e.preventDefault();
+        t.scrollIntoView({behavior: reduce ? 'auto':'smooth', block:'start'});
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

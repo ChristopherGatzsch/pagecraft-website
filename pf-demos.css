@@ -1,0 +1,86 @@
+/* ===================================================================
+   Pagecraft Portfolio — Screenshot-Vorschau + interaktive Lightbox
+   Ergänzt styles.css (gleiche Tokens/Klassen). Separat per <link> geladen,
+   damit styles.css unangetastet bleibt.
+   =================================================================== */
+
+/* Karte = anklickbar (öffnet die komplette Demo live in der Lightbox) */
+.pf-card[data-demo]{cursor:pointer}
+.pf-card[data-demo]:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+/* Vorschau-Screenshot */
+.pf-thumb{position:relative}
+.pf-shot{
+  width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+  transition:transform .55s var(--ease);
+}
+.pf-card[data-demo]:hover .pf-shot,
+.pf-card[data-demo]:focus-visible .pf-shot{transform:scale(1.045)}
+
+/* Hover-Overlay mit klarem Call-to-Action */
+.pf-thumb-overlay{
+  position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:18px;
+  background:linear-gradient(to top,rgba(11,15,26,.74),rgba(11,15,26,.10) 46%,transparent);
+  opacity:0;transition:opacity .3s var(--ease);
+}
+.pf-card[data-demo]:hover .pf-thumb-overlay,
+.pf-card[data-demo]:focus-visible .pf-thumb-overlay{opacity:1}
+.pf-thumb-cta{
+  display:inline-flex;align-items:center;gap:8px;color:#fff;
+  font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:rgba(11,15,26,.55);padding:9px 15px;border-radius:100px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transform:translateY(8px);transition:transform .3s var(--ease);
+}
+.pf-card[data-demo]:hover .pf-thumb-cta,
+.pf-card[data-demo]:focus-visible .pf-thumb-cta{transform:translateY(0)}
+.pf-thumb-cta svg{width:15px;height:15px;flex:none}
+
+/* „Interaktiv"-Plakette oben links (immer sichtbar → signalisiert Klickbarkeit) */
+.pf-live{
+  position:absolute;top:12px;left:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:rgba(11,15,26,.62);padding:5px 10px;border-radius:100px;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.pf-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#E8B043;box-shadow:0 0 0 0 rgba(232,176,67,.7);animation:pf-pulse 2.4s var(--ease) infinite}
+@keyframes pf-pulse{0%{box-shadow:0 0 0 0 rgba(232,176,67,.6)}70%{box-shadow:0 0 0 7px rgba(232,176,67,0)}100%{box-shadow:0 0 0 0 rgba(232,176,67,0)}}
+@media(prefers-reduced-motion:reduce){.pf-live::before{animation:none}}
+
+/* „Live ansehen"-Hinweis im Karten-Body (immer sichtbar) */
+.pf-open{
+  margin-top:8px;display:inline-flex;align-items:center;gap:6px;
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:500;
+}
+.pf-open svg{width:13px;height:13px;transition:transform .2s var(--ease)}
+.pf-card[data-demo]:hover .pf-open svg,
+.pf-card[data-demo]:focus-visible .pf-open svg{transform:translateX(3px)}
+
+/* ---- Interaktive Lightbox (größer als das alte Video-Overlay) ---- */
+.pf-lb-inner.is-demo{max-width:1240px;width:100%}
+.pf-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.pf-lb-title{color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;min-width:0}
+.pf-lb-title span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-lb-tag{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#E8B043;flex:none}
+.pf-lb-actions{display:flex;align-items:center;gap:8px;flex:none}
+.pf-lb-open{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+  color:#0B0F1A;background:#E8B043;border:0;border-radius:100px;padding:9px 16px;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  transition:transform .2s var(--ease),background .2s var(--ease);
+}
+.pf-lb-open:hover{background:#F1C667;transform:translateY(-1px)}
+.pf-lb-frame{
+  width:100%;height:84vh;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#fff;display:block;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.7);
+}
+.pf-lb-hint{margin-top:10px;text-align:center;font-size:12px;color:rgba(255,255,255,.7)}
+@media(max-width:600px){
+  .pf-lightbox.is-demo{padding:14px}
+  .pf-lb-frame{height:80vh}
+  .pf-lb-bar{flex-wrap:wrap}
+  .pf-lb-title{font-size:12.5px}
+  .pf-lb-close{position:static!important;width:34px;height:34px}
+}

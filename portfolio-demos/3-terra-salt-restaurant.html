@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#1e1c17" />
+<title>TERRA &amp; SALT — Fine Dining Restaurant | Reservierung &amp; Speisekarte</title>
+<meta name="description" content="TERRA & SALT — modern-rustikale Spitzenküche im Herzen von Berlin-Lindental. Saisonale Produkte vom Feld auf den Teller, charakterstarke Weine und herzliche Gastlichkeit. Jetzt einen Tisch reservieren." />
+<meta name="author" content="Pagecraft" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="TERRA & SALT — Fine Dining Restaurant" />
+<meta property="og:description" content="Modern-rustikale Spitzenküche aus der Region. Saisonal, ehrlich, kompromisslos in der Qualität. Vom Feld auf den Teller." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e1c17'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23c8a04c' stroke-width='1.5'/%3E%3Cpath d='M18 24h28' stroke='%23c8a04c' stroke-width='2' stroke-linecap='round'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='30' fill='%23c8a04c' text-anchor='middle'%3ET%3C/text%3E%3Ccircle cx='32' cy='52' r='2' fill='%23c8a04c'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --espresso: #1e1c17;
+    --espresso-soft: #26241d;
+    --espresso-deep: #15130f;
+    --creme: #f4efe6;
+    --creme-deep: #faf6ee;
+    --creme-dim: #e7dfd1;
+    --gold: #c8a04c;
+    --gold-bright: #e0bd6e;
+    --olive: #3a3a2c;
+    --text-muted: #b6ab97;
+    --ink-muted: #6f6753;
+    --line: rgba(200, 160, 76, 0.28);
+    --line-dark: rgba(30, 28, 23, 0.16);
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Jost", "Segoe UI", system-ui, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+    --maxw: 1240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--espresso);
+    color: var(--creme);
+    line-height: 1.7;
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.08; }
+
+  ::selection { background: var(--gold); color: var(--espresso); }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+  .wrap-wide { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+  .overline {
+    font-family: var(--sans);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.42em;
+    font-size: clamp(0.66rem, 1.4vw, 0.78rem);
+    color: var(--gold);
+    display: inline-block;
+  }
+
+  .gold-rule {
+    width: 64px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+    position: relative;
+  }
+  .gold-rule::before {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .gold-rule.left { margin-left: 0; }
+  .gold-rule.wide { width: 110px; }
+
+  /* animated draw-in gold divider */
+  .divider-draw {
+    height: 1px; width: 100%; max-width: 720px; margin: 0 auto;
+    background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    transform: scaleX(0); transform-origin: center;
+    transition: transform 1.6s var(--ease-apple);
+  }
+  .divider-draw.in { transform: scaleX(1); }
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+    transform: scaleX(0); transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+    z-index: 1200; will-change: transform;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: var(--sans); font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 0.78rem;
+    padding: 0.95rem 2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.5s var(--ease), border-color 0.5s var(--ease), transform 0.4s var(--ease);
+    z-index: 0;
+  }
+  .btn::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease);
+    z-index: -1;
+  }
+  .btn:hover { color: var(--espresso); }
+  .btn:hover::before { transform: translateY(0); }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-solid {
+    background: var(--gold); color: var(--espresso);
+    border-color: var(--gold);
+  }
+  .btn-solid::before { background: var(--gold-bright); }
+  .btn-solid:hover { color: var(--espresso); }
+
+  .btn-ghost-dark { border-color: var(--espresso); color: var(--espresso); }
+  .btn-ghost-dark::before { background: var(--espresso); }
+  .btn-ghost-dark:hover { color: var(--creme); }
+
+  .btn-sm { padding: 0.7rem 1.5rem; font-size: 0.72rem; }
+
+  /* ---------- NAVBAR ---------- */
+  header.nav {
+    position: fixed; top: 0; left: 0; width: 100%;
+    z-index: 1000;
+    padding: 1.4rem 0;
+    transition: background 0.5s var(--ease-soft), padding 0.5s var(--ease-soft), box-shadow 0.5s var(--ease-soft), border-color 0.5s;
+    border-bottom: 1px solid transparent;
+  }
+  header.nav.scrolled {
+    background: rgba(21, 19, 15, 0.82);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 0.7rem; }
+  .logo svg { width: 36px; height: 36px; flex: none; }
+  .logo-text { font-family: var(--serif); font-weight: 600; font-size: 1.42rem; letter-spacing: 0.28em; color: var(--creme); }
+  .logo-text b { color: var(--gold); font-weight: 600; }
+
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a.link {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--creme-dim); position: relative; padding: 0.2rem 0; font-weight: 400;
+    transition: color 0.4s var(--ease);
+  }
+  .nav-links a.link::after {
+    content: ""; position: absolute; left: 0; bottom: -3px;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.4s var(--ease);
+  }
+  .nav-links a.link:hover { color: var(--creme); }
+  .nav-links a.link:hover::after { width: 100%; }
+
+  .burger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 6px; z-index: 1100;
+  }
+  .burger span {
+    width: 26px; height: 2px; background: var(--creme);
+    transition: transform 0.45s var(--ease), opacity 0.3s var(--ease);
+  }
+  body.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.menu-open .burger span:nth-child(2) { opacity: 0; }
+  body.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ---------- MOBILE MENU ---------- */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 1050;
+    background: var(--espresso-deep);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.6rem;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
+  }
+  body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
+  .mobile-menu a {
+    font-family: var(--serif); font-size: 1.9rem; color: var(--creme);
+    letter-spacing: 0.04em; opacity: 0; transform: translateY(18px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), color 0.3s;
+  }
+  body.menu-open .mobile-menu a { opacity: 1; transform: translateY(0); }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu a:nth-child(1) { transition-delay: 0.10s; }
+  .mobile-menu a:nth-child(2) { transition-delay: 0.15s; }
+  .mobile-menu a:nth-child(3) { transition-delay: 0.20s; }
+  .mobile-menu a:nth-child(4) { transition-delay: 0.25s; }
+  .mobile-menu a:nth-child(5) { transition-delay: 0.30s; }
+  .mobile-menu a:nth-child(6) { transition-delay: 0.35s; }
+  .mobile-menu a:nth-child(7) { transition-delay: 0.40s; }
+  .mobile-menu .btn { margin-top: 0.8rem; transition-delay: 0.46s; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; min-height: 100svh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+    background: var(--espresso-deep);
+  }
+  .hero-stage {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: -8% -4%;
+    background-image:
+      linear-gradient(180deg, rgba(21,19,15,0.50), rgba(21,19,15,0.30) 40%, rgba(21,19,15,0.92)),
+      url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=80");
+    background-size: cover; background-position: center;
+    will-change: transform; transform: scale(1.08);
+  }
+  .hero-fallback {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(circle at 50% 30%, #2b2820, #15130f 70%);
+  }
+  .hero-vignette {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(120% 100% at 50% 40%, transparent 50%, rgba(15,13,9,0.55) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 920px; padding: 6rem 1.5rem 2rem; }
+  .hero h1 {
+    font-size: clamp(3.2rem, 10vw, 8rem);
+    letter-spacing: 0.02em; margin: 1.2rem 0 0.5rem;
+    text-shadow: 0 18px 60px rgba(0,0,0,0.65);
+  }
+  .hero h1 .amp { color: var(--gold); font-style: italic; font-weight: 500; }
+  .hero .claim {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1.25rem, 3.4vw, 2rem);
+    color: var(--creme-dim); font-weight: 400; max-width: 640px; margin: 0 auto 2.4rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  /* word reveal */
+  .reveal-word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+  .reveal-word > span { display: inline-block; transform: translateY(110%); transition: transform 1.1s var(--ease-apple); }
+  .hero.lit .reveal-word > span { transform: translateY(0); }
+  .hero.lit .reveal-word:nth-child(2) > span { transition-delay: 0.1s; }
+  .hero.lit .reveal-word:nth-child(3) > span { transition-delay: 0.2s; }
+  .fade-up { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease-apple), transform 1s var(--ease-apple); }
+  .hero.lit .fade-up { opacity: 1; transform: translateY(0); }
+  .hero.lit .fade-up.dl1 { transition-delay: 0.35s; }
+  .hero.lit .fade-up.dl2 { transition-delay: 0.5s; }
+  .hero.lit .fade-up.dl3 { transition-delay: 0.65s; }
+
+  .scroll-cue {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--text-muted); font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase;
+  }
+  .scroll-cue .dot {
+    width: 1px; height: 46px; background: linear-gradient(var(--gold), transparent);
+    position: relative; overflow: hidden;
+  }
+  .scroll-cue .dot::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 40%;
+    background: var(--gold); animation: cueRun 2.2s var(--ease-soft) infinite;
+  }
+  @keyframes cueRun { 0% { transform: translateY(-100%);} 60%,100% { transform: translateY(260%);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section { position: relative; }
+  .section-pad { padding: clamp(5rem, 12vw, 9.5rem) 0; }
+  .section-head { text-align: center; max-width: 740px; margin: 0 auto clamp(3rem, 6vw, 4.5rem); }
+  .section-head h2 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); margin-top: 0.4rem; }
+  .section-head p { color: var(--text-muted); margin-top: 1.2rem; font-size: 1.06rem; }
+
+  /* LIGHT theme blocks (creme) */
+  .light { background: var(--creme); color: var(--espresso); }
+  .light .overline { color: #a87f2e; }
+  .light .section-head p { color: var(--ink-muted); }
+  .light h1, .light h2, .light h3, .light h4 { color: var(--espresso); }
+
+  /* soft theme transition wedges */
+  .wedge-top, .wedge-bottom { position: absolute; left: 0; width: 100%; height: 90px; z-index: 2; pointer-events: none; }
+  .wedge-top { top: -1px; }
+  .wedge-bottom { bottom: -1px; }
+
+  /* ---------- PHILOSOPHIE ---------- */
+  .about { background: var(--creme); color: var(--espresso); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.05fr 1fr;
+    gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center;
+  }
+  .about-figure { position: relative; }
+  .about-figure .img-frame {
+    position: relative; aspect-ratio: 4/5; overflow: hidden;
+    background: linear-gradient(135deg, #d8cdb8, #b7a98c);
+    box-shadow: 0 40px 90px rgba(30,28,23,0.22);
+  }
+  .about-figure .img-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1.4s var(--ease); will-change: transform;
+  }
+  .about-figure:hover .img-frame img { transform: scale(1.06); }
+  .about-figure .badge {
+    position: absolute; bottom: -28px; right: -22px;
+    width: 156px; height: 156px; border-radius: 50%;
+    background: var(--espresso); color: var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; box-shadow: 0 22px 50px rgba(0,0,0,0.35);
+    border: 1px solid var(--gold);
+  }
+  .about-figure .badge .num { font-family: var(--serif); font-size: 2.7rem; line-height: 1; }
+  .about-figure .badge .lbl { font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.3rem; color: var(--creme-dim); }
+
+  .about-text h2 { font-size: clamp(2.1rem, 5vw, 3.5rem); margin: 0.5rem 0 1.4rem; }
+  .about-text p { color: var(--ink-muted); margin-bottom: 1.3rem; max-width: 52ch; }
+  .about-text p em { color: var(--espresso); font-style: italic; font-family: var(--serif); font-size: 1.12em; }
+  .signature {
+    font-family: var(--serif); font-style: italic; font-size: 1.9rem;
+    color: #a87f2e; margin-top: 1.6rem;
+  }
+  .signature small { display: block; font-family: var(--sans); font-style: normal; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-muted); margin-top: 0.3rem; }
+
+  .about-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
+  .pill { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #a87f2e; border: 1px solid rgba(168,127,46,0.4); padding: 0.4rem 0.9rem; border-radius: 100px; }
+
+  /* ---------- STORY: VOM FELD AUF DEN TELLER (kontinuierlich, KEIN Pinning) ---------- */
+  .story { background: var(--espresso-deep); position: relative; }
+  .story-head { text-align: center; max-width: 720px; margin: 0 auto clamp(3rem, 7vw, 5rem); }
+  .story-head .divider-draw { margin: 1.4rem auto 0; }
+
+  .story-steps { display: flex; flex-direction: column; gap: clamp(4rem, 9vw, 7.5rem); }
+  .story-step {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem); align-items: center;
+  }
+  /* alternierende Anordnung: bei geraden Schritten Bild nach rechts */
+  .story-step:nth-child(even) .story-figure { order: 2; }
+
+  .story-figure {
+    position: relative; aspect-ratio: 4/3; overflow: hidden;
+    border: 1px solid var(--line); background: #15130f;
+  }
+  /* Bild ist oben/unten 14% höher als der Rahmen -> Spielraum fürs Parallax-Drift */
+  .story-img {
+    position: absolute; left: 0; right: 0; top: -14%; bottom: -14%;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1s var(--ease-apple);
+    will-change: transform, opacity;
+  }
+  .story-img.active { opacity: 1; }
+  .story-figure::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(160deg, transparent 50%, rgba(15,13,9,0.5));
+  }
+  .story-i1 { background-image: linear-gradient(135deg, rgba(26,24,18,.15), rgba(15,13,9,.45)), url("https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=1300&q=80"); background-color: #2c3322; }
+  .story-i2 { background-image: linear-gradient(135deg, rgba(26,24,18,.15), rgba(15,13,9,.45)), url("https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1300&q=80"); background-color: #2e2a20; }
+  .story-i3 { background-image: linear-gradient(135deg, rgba(26,24,18,.15), rgba(15,13,9,.45)), url("https://images.unsplash.com/photo-1514516345957-556ca7d90a29?auto=format&fit=crop&w=1300&q=80"); background-color: #2b261d; }
+  .story-i4 { background-image: linear-gradient(135deg, rgba(26,24,18,.15), rgba(15,13,9,.45)), url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1300&q=80"); background-color: #2c281f; }
+
+  .story-copy .step-num {
+    font-family: var(--serif); font-size: 1rem; letter-spacing: 0.3em; color: var(--gold);
+    display: block; margin-bottom: 1rem;
+  }
+  .story-copy h3 { font-size: clamp(2rem, 4.6vw, 3.4rem); color: var(--creme); margin-bottom: 1.2rem; }
+  .story-copy p { color: var(--text-muted); max-width: 44ch; font-size: 1.05rem; }
+
+  /* ---------- SPEISEKARTE ---------- */
+  .menu { background: var(--espresso-soft); }
+  .menu-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+  .menu-tab {
+    font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-muted); background: transparent; border: 1px solid var(--line);
+    padding: 0.6rem 1.3rem; cursor: pointer; border-radius: 100px;
+    transition: color 0.4s var(--ease), background 0.4s var(--ease), border-color 0.4s;
+  }
+  .menu-tab:hover { color: var(--creme); }
+  .menu-tab.active { color: var(--espresso); background: var(--gold); border-color: var(--gold); }
+
+  .menu-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem); }
+  .menu-cat { transition: opacity 0.5s var(--ease); }
+  .menu-cat.hidden { display: none; }
+  .menu-cat h3 {
+    font-size: 1.95rem; color: var(--creme);
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.6rem;
+  }
+  .menu-cat h3 .cat-mark { color: var(--gold); font-style: italic; font-size: 1rem; font-family: var(--sans); font-weight: 500; letter-spacing: 0.18em; }
+  .menu-cat h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .dish {
+    padding: 1rem 0; border-bottom: 1px dashed rgba(200,160,76,0.16);
+    transition: padding-left 0.4s var(--ease);
+  }
+  .dish:last-child { border-bottom: none; }
+  .dish:hover { padding-left: 0.6rem; }
+  .dish-top { display: flex; align-items: baseline; gap: 0.75rem; }
+  .dish-name {
+    font-family: var(--serif); font-size: 1.48rem; font-weight: 600; color: var(--creme);
+    white-space: nowrap; transition: color 0.4s var(--ease);
+  }
+  .dish:hover .dish-name { color: var(--gold-bright); }
+  .dish-lead { flex: 1; border-bottom: 1px dotted rgba(200,160,76,0.4); transform: translateY(-4px); min-width: 14px; }
+  .dish-price { font-family: var(--serif); font-size: 1.32rem; color: var(--gold); white-space: nowrap; }
+  .dish-desc { color: var(--text-muted); font-size: 0.96rem; margin-top: 0.35rem; max-width: 46ch; }
+  .dish-tags { margin-top: 0.5rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--line); padding: 0.18rem 0.55rem; border-radius: 2px;
+  }
+  .menu-note { text-align: center; margin-top: clamp(3rem, 6vw, 4rem); color: var(--text-muted); font-size: 0.95rem; }
+  .menu-note strong { color: var(--gold); font-weight: 500; }
+
+  /* ---------- SIGNATURE: HORIZONTAL GALLERY ---------- */
+  .signature-sec { background: var(--espresso); overflow: hidden; }
+  .hscroll {
+    display: flex; gap: clamp(1.2rem, 2.5vw, 2rem);
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
+    scrollbar-width: thin; scrollbar-color: var(--gold) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hscroll::-webkit-scrollbar { height: 6px; }
+  .hscroll::-webkit-scrollbar-track { background: rgba(200,160,76,0.08); }
+  .hscroll::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 100px; }
+  .sig-card {
+    position: relative; flex: 0 0 clamp(280px, 70vw, 420px);
+    aspect-ratio: 3/4; scroll-snap-align: center; overflow: hidden;
+    background: linear-gradient(135deg, #2c281f, #15130f);
+    border: 1px solid var(--line);
+  }
+  .sig-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .sig-card:hover img { transform: scale(1.07); }
+  .sig-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(15,13,9,0.9)); }
+  .sig-meta {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.6rem 1.6rem 1.7rem;
+  }
+  .sig-meta .num { font-size: 0.66rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; }
+  .sig-meta h3 { font-size: 1.7rem; color: var(--creme); margin: 0.4rem 0 0.3rem; }
+  .sig-meta .price { font-family: var(--serif); color: var(--gold); font-size: 1.2rem; }
+  .sig-meta p { color: var(--creme-dim); font-size: 0.88rem; margin-top: 0.5rem; max-width: 34ch; opacity: 0.85; }
+  .hscroll-hint { display: flex; align-items: center; gap: 0.7rem; justify-content: center; color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.5rem; }
+  .hscroll-hint svg { width: 26px; height: 12px; color: var(--gold); }
+
+  /* ---------- WINE & PAIRING ---------- */
+  .wine { background: var(--espresso-deep); position: relative; overflow: hidden; }
+  .wine-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .wine-figure { position: relative; aspect-ratio: 4/5; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(135deg, #3a1f1f, #160f0f); }
+  .wine-figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .wine-figure:hover img { transform: scale(1.05); }
+  .wine-list { margin-top: 1.4rem; }
+  .wine-row { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem 1rem; padding: 0.95rem 0; border-bottom: 1px dashed rgba(200,160,76,0.16); align-items: baseline; }
+  .wine-row:last-child { border-bottom: none; }
+  .wine-name { font-family: var(--serif); font-size: 1.3rem; color: var(--creme); }
+  .wine-region { display: block; font-size: 0.76rem; letter-spacing: 0.06em; color: var(--text-muted); margin-top: 0.15rem; }
+  .wine-price { font-family: var(--serif); color: var(--gold); font-size: 1.18rem; white-space: nowrap; }
+  .wine-price small { display: block; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; color: var(--text-muted); text-transform: uppercase; }
+
+  /* ---------- PARALLAX BAND ---------- */
+  .band {
+    position: relative; min-height: 78vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden; background: var(--espresso-deep);
+  }
+  .band-bg {
+    position: absolute; inset: -15% 0 -15% 0;
+    background-image:
+      linear-gradient(rgba(21,19,15,0.74), rgba(21,19,15,0.74)),
+      url("https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1700&q=80");
+    background-size: cover; background-position: center; will-change: transform;
+  }
+  .band-fallback { position: absolute; inset: 0; background: linear-gradient(135deg, #2a2620, #14110d); z-index: -1; }
+  .band-content { position: relative; z-index: 2; max-width: 880px; padding: 3rem 1.5rem; }
+  .band-content blockquote {
+    font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 4.6vw, 3.2rem);
+    line-height: 1.3; color: var(--creme); font-weight: 500;
+  }
+  .band-content .qmark { display: block; font-size: 4rem; color: var(--gold); line-height: 0.3; margin-bottom: 1.2rem; opacity: 0.8; }
+  .band-content cite {
+    display: block; margin-top: 1.8rem; font-style: normal; font-size: 0.78rem;
+    letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ---------- CHEF / TEAM ---------- */
+  .chef { background: var(--creme); color: var(--espresso); }
+  .chef-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
+  .chef-figure { position: relative; aspect-ratio: 5/6; overflow: hidden; box-shadow: 0 40px 90px rgba(30,28,23,0.2); }
+  .chef-figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .chef-figure:hover img { transform: scale(1.05); }
+  .chef-figure .quote-chip {
+    position: absolute; left: -14px; bottom: 28px; background: var(--espresso); color: var(--creme);
+    padding: 0.9rem 1.3rem; max-width: 220px; font-family: var(--serif); font-style: italic; font-size: 1.05rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3); border-left: 3px solid var(--gold);
+  }
+  .chef-text h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin: 0.5rem 0 1.2rem; }
+  .chef-text p { color: var(--ink-muted); margin-bottom: 1.2rem; max-width: 52ch; }
+  .team-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .team-member .t-img { aspect-ratio: 1/1; overflow: hidden; border-radius: 50%; background: linear-gradient(135deg,#d8cdb8,#b7a98c); margin-bottom: 0.8rem; }
+  .team-member .t-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .team-member:hover .t-img img { transform: scale(1.08); }
+  .team-member .t-name { font-family: var(--serif); font-size: 1.2rem; color: var(--espresso); }
+  .team-member .t-role { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: #a87f2e; margin-top: 0.1rem; }
+
+  /* ---------- EVENTS / PRIVATE DINING ---------- */
+  .events { background: var(--espresso); }
+  .events-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.2rem); }
+  .event-card {
+    position: relative; overflow: hidden; min-height: 420px; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem; border: 1px solid var(--line); background: var(--espresso-deep);
+  }
+  .event-card .ev-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 1.4s var(--ease); }
+  .event-card:hover .ev-bg { transform: scale(1.08); }
+  .event-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,13,9,0.2) 30%, rgba(15,13,9,0.92)); }
+  .event-card .ev-content { position: relative; z-index: 2; }
+  .event-card .ev-icon { width: 40px; height: 40px; color: var(--gold); margin-bottom: 1rem; }
+  .event-card h3 { font-size: 1.7rem; color: var(--creme); margin-bottom: 0.6rem; }
+  .event-card p { color: var(--creme-dim); font-size: 0.94rem; opacity: 0.9; }
+  .event-card .ev-meta { margin-top: 1.2rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .ev1 { background-image: url("https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80"); }
+  .ev2 { background-image: url("https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80"); }
+  .ev3 { background-image: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80"); }
+
+  /* ---------- AWARDS / COUNTERS ---------- */
+  .awards { background: var(--espresso-deep); position: relative; }
+  .awards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.5rem, 4vw, 3rem); text-align: center; }
+  .award-item .award-num { font-family: var(--serif); font-size: clamp(3rem, 7vw, 5rem); color: var(--gold); line-height: 1; }
+  .award-item .award-suffix { color: var(--gold); }
+  .award-item .award-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.8rem; }
+  .award-stars { display: flex; justify-content: center; gap: 0.4rem; margin-top: clamp(3rem, 6vw, 4rem); }
+  .award-stars svg { width: 26px; height: 26px; color: var(--gold); opacity: 0; transform: scale(0.4) rotate(-20deg); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+  .award-stars.in svg { opacity: 1; transform: scale(1) rotate(0); }
+  .award-stars.in svg:nth-child(2) { transition-delay: 0.12s; }
+  .award-stars.in svg:nth-child(3) { transition-delay: 0.24s; }
+  .award-press { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.5rem,4vw,3rem); margin-top: clamp(2.5rem,5vw,3.5rem); }
+  .award-press span { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--creme-dim); opacity: 0.6; }
+
+  /* ---------- RESERVIERUNG ---------- */
+  .reserve { background: var(--espresso-soft); position: relative; }
+  .reserve-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .reserve-aside h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin: 0.5rem 0 1.2rem; }
+  .reserve-aside p { color: var(--text-muted); margin-bottom: 1.4rem; max-width: 44ch; }
+  .reserve-aside .contact-line { display: flex; align-items: center; gap: 0.8rem; color: var(--creme-dim); margin-top: 0.9rem; font-size: 0.98rem; }
+  .reserve-aside .contact-line svg { width: 18px; height: 18px; flex: none; color: var(--gold); }
+
+  form.res-form {
+    background: rgba(21,19,15,0.5); border: 1px solid var(--line);
+    padding: clamp(1.8rem, 4vw, 2.8rem);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .field { position: relative; margin-bottom: 1.3rem; }
+  .field label {
+    display: block; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 0.5rem;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(200,160,76,0.3);
+    color: var(--creme); font-family: var(--sans); font-size: 1rem; padding: 0.6rem 0;
+    transition: border-color 0.4s var(--ease); appearance: none; resize: vertical;
+  }
+  .field select { color: var(--creme); }
+  .field select option { background: var(--espresso); color: var(--creme); }
+  .field input::placeholder, .field textarea::placeholder { color: rgba(182,171,151,0.5); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--gold); }
+  .field::after {
+    content: ""; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+    background: var(--gold); transition: width 0.45s var(--ease);
+  }
+  .field:focus-within::after { width: 100%; }
+  .form-msg { font-size: 0.85rem; color: var(--gold); min-height: 1.2em; margin-top: 0.4rem; }
+  form.res-form .btn { width: 100%; justify-content: center; margin-top: 0.6rem; }
+
+  /* ---------- INFO / HOURS / MAP ---------- */
+  .info { background: var(--espresso); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: stretch; }
+  .hours-card { border: 1px solid var(--line); padding: clamp(1.8rem, 4vw, 2.6rem); background: rgba(21,19,15,0.4); }
+  .hours-card h3 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+  .hours-card .sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.6rem; }
+  .hours-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px dashed rgba(200,160,76,0.14); }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { color: var(--creme-dim); }
+  .hours-row .time { font-family: var(--serif); color: var(--gold); font-size: 1.1rem; }
+  .hours-row.closed .time { color: var(--text-muted); font-style: italic; }
+  .hours-row.today { padding-left: 0.7rem; border-left: 2px solid var(--gold); margin-left: -0.7rem; }
+  .hours-row.today .day::after { content: " · Heute"; color: var(--gold); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .address-block { margin-top: 1.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .address-block .label { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .address-block address { font-style: normal; font-family: var(--serif); font-size: 1.25rem; color: var(--creme); line-height: 1.5; }
+
+  .map-card { position: relative; overflow: hidden; min-height: 420px; border: 1px solid var(--line); background: var(--espresso-deep); }
+  .map-card .map-img {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(21,19,15,0.45), rgba(21,19,15,0.55)),
+      url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80");
+    background-size: cover; background-position: center; filter: grayscale(0.4) sepia(0.2);
+  }
+  .map-pin {
+    position: absolute; left: 50%; top: 46%; transform: translate(-50%, -100%);
+    z-index: 3; display: flex; flex-direction: column; align-items: center; color: var(--gold);
+  }
+  .map-pin svg { width: 42px; height: 42px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5)); }
+  .map-pin .ring { width: 12px; height: 4px; border-radius: 50%; background: rgba(0,0,0,0.4); margin-top: 2px; animation: pinPulse 2.4s ease-in-out infinite; }
+  @keyframes pinPulse { 0%,100% { transform: scale(1); opacity: 0.5;} 50% { transform: scale(1.6); opacity: 0.2;} }
+  .map-label {
+    position: absolute; left: 1.4rem; bottom: 1.4rem; z-index: 3;
+    background: rgba(21,19,15,0.85); border: 1px solid var(--line); padding: 0.7rem 1.1rem;
+    font-size: 0.8rem; letter-spacing: 0.06em; color: var(--creme-dim);
+  }
+  .map-label strong { color: var(--gold); font-weight: 500; }
+  .info-extra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: clamp(2.5rem,5vw,3.5rem); }
+  .info-tile { border: 1px solid var(--line); padding: 1.6rem; background: rgba(21,19,15,0.4); }
+  .info-tile svg { width: 26px; height: 26px; color: var(--gold); margin-bottom: 0.8rem; }
+  .info-tile h4 { font-family: var(--sans); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .info-tile p { color: var(--text-muted); font-size: 0.92rem; }
+
+  /* ---------- GUTSCHEINE ---------- */
+  .voucher { background: var(--creme); color: var(--espresso); position: relative; overflow: hidden; }
+  .voucher-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2.5rem,6vw,5rem); align-items: center; }
+  .voucher-text h2 { font-size: clamp(2.1rem,5vw,3.4rem); margin: 0.5rem 0 1.2rem; }
+  .voucher-text p { color: var(--ink-muted); margin-bottom: 1.4rem; max-width: 46ch; }
+  .voucher-amounts { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+  .voucher-chip { font-family: var(--serif); font-size: 1.4rem; color: var(--espresso); border: 1px solid rgba(168,127,46,0.5); padding: 0.5rem 1.4rem; border-radius: 100px; transition: background 0.4s var(--ease), color 0.4s; cursor: default; }
+  .voucher-chip:hover { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
+  .voucher-card {
+    position: relative; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(135deg, #26241d, #15130f);
+    box-shadow: 0 40px 90px rgba(30,28,23,0.3); border: 1px solid var(--gold);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 1.8rem;
+    color: var(--creme);
+  }
+  .voucher-card .vc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .voucher-card .vc-logo { font-family: var(--serif); letter-spacing: 0.2em; font-size: 1.1rem; }
+  .voucher-card .vc-logo b { color: var(--gold); }
+  .voucher-card .vc-value { font-family: var(--serif); font-size: clamp(2.4rem,6vw,3.6rem); color: var(--gold); line-height: 1; }
+  .voucher-card .vc-foot { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+  .voucher-card .vc-shine { position: absolute; top: -50%; left: -30%; width: 50%; height: 200%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent); transform: rotate(18deg); }
+
+  /* ---------- FOOTER ---------- */
+  footer.site {
+    background: var(--espresso-deep); border-top: 1px solid var(--line);
+    padding: clamp(3.5rem, 7vw, 5rem) 0 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 2.5rem; margin-bottom: 3rem; }
+  .footer-brand .logo { margin-bottom: 1.2rem; }
+  .footer-brand p { color: var(--text-muted); max-width: 36ch; font-size: 0.95rem; }
+  .footer-col h4 { font-family: var(--sans); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .footer-col a, .footer-col p { display: block; color: var(--creme-dim); font-size: 0.95rem; margin-bottom: 0.7rem; transition: color 0.3s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-news { display: flex; border: 1px solid var(--line); margin-top: 0.4rem; }
+  .footer-news input { flex: 1; background: transparent; border: none; color: var(--creme); padding: 0.7rem 0.9rem; font-family: var(--sans); font-size: 0.88rem; }
+  .footer-news input:focus { outline: none; }
+  .footer-news button { background: var(--gold); border: none; color: var(--espresso); padding: 0 1rem; cursor: pointer; font-size: 1.1rem; transition: background 0.3s; }
+  .footer-news button:hover { background: var(--gold-bright); }
+  .socials { display: flex; gap: 0.8rem; margin-top: 1rem; }
+  .socials a {
+    width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--creme-dim);
+    transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s;
+  }
+  .socials a:hover { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
+  .socials svg { width: 18px; height: 18px; }
+  .footer-bottom {
+    text-align: center; padding-top: 2rem; border-top: 1px solid rgba(200,160,76,0.12);
+    color: var(--text-muted); font-size: 0.84rem; letter-spacing: 0.04em;
+  }
+  .footer-bottom a { color: var(--gold); }
+  .footer-bottom a:hover { text-decoration: underline; }
+
+  /* ---------- REVEAL ANIMATIONS ---------- */
+  .reveal { opacity: 0; transform: translateY(38px); transition: opacity 0.9s var(--ease-apple), transform 0.9s var(--ease-apple); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.1s; }
+  .reveal.d2 { transition-delay: 0.2s; }
+  .reveal.d3 { transition-delay: 0.3s; }
+  .reveal.d4 { transition-delay: 0.4s; }
+  .reveal-x { opacity: 0; transform: translateX(-44px); transition: opacity 1s var(--ease-apple), transform 1s var(--ease-apple); }
+  .reveal-x.in { opacity: 1; transform: translateX(0); }
+  .reveal-r { opacity: 0; transform: translateX(44px); transition: opacity 1s var(--ease-apple), transform 1s var(--ease-apple); }
+  .reveal-r.in { opacity: 1; transform: translateX(0); }
+  .reveal-scale { opacity: 0; transform: scale(0.92); transition: opacity 1s var(--ease-apple), transform 1s var(--ease-apple); }
+  .reveal-scale.in { opacity: 1; transform: scale(1); }
+
+  /* ---------- BACK TO TOP ---------- */
+  .to-top {
+    position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 900;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--gold); color: var(--espresso); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease), transform 0.4s var(--ease), background 0.3s;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  }
+  .to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .to-top:hover { background: var(--gold-bright); }
+  .to-top svg { width: 20px; height: 20px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1080px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    .about-grid, .reserve-grid, .info-grid, .wine-grid, .chef-grid, .voucher-grid { grid-template-columns: 1fr; }
+    .about-figure, .chef-figure, .wine-figure { max-width: 480px; margin: 0 auto; }
+    .about-figure { margin-bottom: 3rem; }
+    .about-figure .badge { width: 124px; height: 124px; right: 0; }
+    .menu-cats { grid-template-columns: 1fr; }
+    .reserve-aside { text-align: center; }
+    .reserve-aside .gold-rule.left { margin-left: auto; }
+    .reserve-aside .contact-line { justify-content: center; }
+    .events-grid { grid-template-columns: 1fr; }
+    .awards-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem; }
+    .info-extra { grid-template-columns: 1fr; }
+    .team-row { grid-template-columns: repeat(3, 1fr); }
+    .voucher-card { max-width: 460px; margin: 0 auto; }
+    /* STORY -> einspaltig, vereinfacht, kein Parallax */
+    .story-step { grid-template-columns: 1fr; gap: 1.6rem; }
+    .story-step:nth-child(even) .story-figure { order: 0; }
+    .story-figure { aspect-ratio: 16/10; max-width: 560px; }
+    .story-img { top: 0; bottom: 0; transform: none !important; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+    .footer-brand .logo { justify-content: center; }
+    .socials, .footer-news { justify-content: center; max-width: 320px; margin-left: auto; margin-right: auto; }
+  }
+  @media (max-width: 560px) {
+    .form-row { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .hero-actions .btn { width: 100%; max-width: 280px; justify-content: center; }
+    .awards-grid { grid-template-columns: 1fr 1fr; }
+    .team-row { grid-template-columns: 1fr; max-width: 220px; margin-left: auto; margin-right: auto; }
+    .menu-tabs { gap: 0.4rem; }
+    .menu-tab { padding: 0.5rem 1rem; font-size: 0.66rem; }
+  }
+
+  /* ---------- REDUCED MOTION ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    .reveal, .reveal-x, .reveal-r, .reveal-scale { opacity: 1 !important; transform: none !important; }
+    .hero-bg, .band-bg { transform: none !important; }
+    .reveal-word > span, .fade-up { transform: none !important; opacity: 1 !important; }
+    .divider-draw { transform: scaleX(1) !important; }
+    /* story: alles sichtbar, kein Parallax-Drift */
+    .story-img { opacity: 1 !important; transform: none !important; }
+    .award-stars svg { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- ===================== SCROLL PROGRESS ===================== -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="TERRA und SALT Startseite">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="10" stroke="#c8a04c" stroke-width="1.5"/>
+        <path d="M16 22h32" stroke="#c8a04c" stroke-width="2" stroke-linecap="round"/>
+        <text x="32" y="44" font-family="Georgia, serif" font-size="30" fill="#c8a04c" text-anchor="middle">T</text>
+        <circle cx="32" cy="51" r="2" fill="#c8a04c"/>
+      </svg>
+      <span class="logo-text">TERRA <b>&amp;</b> SALT</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#philosophie" class="link">Philosophie</a>
+      <a href="#herkunft" class="link">Herkunft</a>
+      <a href="#speisekarte" class="link">Speisekarte</a>
+      <a href="#weine" class="link">Weine</a>
+      <a href="#kontakt" class="link">Kontakt</a>
+      <a href="#reservierung" class="btn btn-sm">Reservieren</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobiles Menü">
+  <a href="#philosophie" data-close>Philosophie</a>
+  <a href="#herkunft" data-close>Herkunft</a>
+  <a href="#speisekarte" data-close>Speisekarte</a>
+  <a href="#weine" data-close>Weine</a>
+  <a href="#galerie" data-close>Galerie</a>
+  <a href="#kontakt" data-close>Kontakt</a>
+  <a href="#reservierung" class="btn btn-solid" data-close>Tisch reservieren</a>
+</div>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero" aria-label="Willkommen bei TERRA und SALT">
+  <div class="hero-fallback" aria-hidden="true"></div>
+  <div class="hero-stage" aria-hidden="true">
+    <div class="hero-bg" id="heroBg" role="img" aria-label="Kunstvoll angerichtetes Fine-Dining-Gericht auf dunklem Tisch"></div>
+  </div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-content">
+    <span class="overline fade-up">Spitzenküche · Saisonal · Regional</span>
+    <h1 aria-label="TERRA & SALT">
+      <span class="reveal-word"><span>TERRA</span></span>
+      <span class="reveal-word"><span class="amp">&amp;</span></span>
+      <span class="reveal-word"><span>SALT</span></span>
+    </h1>
+    <p class="claim fade-up dl1">Wo die Erde ihren Geschmack findet. Eine Küche aus ehrlichen Produkten,
+      gereiftem Handwerk und der Stille zwischen zwei Gängen.</p>
+    <div class="hero-actions fade-up dl2">
+      <a href="#reservierung" class="btn btn-solid">Tisch reservieren</a>
+      <a href="#speisekarte" class="btn">Zur Speisekarte</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">
+    <span>Entdecken</span>
+    <span class="dot"></span>
+  </div>
+</section>
+
+<!-- ===================== PHILOSOPHIE ===================== -->
+<section class="about section-pad" id="philosophie">
+  <div class="wrap about-grid">
+    <figure class="about-figure reveal-x">
+      <div class="img-frame">
+        <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1000&q=80"
+             alt="Küchenchef richtet ein Gericht mit Pinzette und größter Sorgfalt an" loading="lazy" />
+      </div>
+      <div class="badge" aria-hidden="true">
+        <span class="num">14</span>
+        <span class="lbl">Jahre · 1 Tellerkrone</span>
+      </div>
+    </figure>
+
+    <div class="about-text reveal-r">
+      <span class="overline">Unsere Philosophie</span>
+      <h2>Ehrliches Handwerk, kompromisslos gut.</h2>
+      <span class="gold-rule left" aria-hidden="true"></span>
+      <p>Wir kochen nicht laut. Wir kochen <em>genau</em>. Jeden Morgen beginnt der Tag mit dem,
+        was die Region uns gibt — Wurzelgemüse vom Hof am Waldrand, Fisch aus klarem Quellwasser,
+        Kräuter aus dem eigenen Garten hinter dem Haus.</p>
+      <p>Terra steht für die Erde, aus der alles wächst. Salt für jenen einen Moment, in dem ein
+        Gericht seinen Charakter bekommt. Zwischen beidem liegt unser Handwerk: reduziert,
+        präzise, mit tiefem Respekt vor dem Produkt.</p>
+      <p>Bei uns gibt es kein Menü, das nicht von Hand gedacht wurde. Keine Abkürzung. Nur die
+        ruhige Überzeugung, dass das Beste entsteht, wenn man sich Zeit nimmt.</p>
+      <div class="about-pills" aria-hidden="true">
+        <span class="pill">Eigener Kräutergarten</span>
+        <span class="pill">Regionale Erzeuger</span>
+        <span class="pill">Saisonal · Wöchentlich neu</span>
+        <span class="pill">Nose-to-Tail</span>
+      </div>
+      <p class="signature">Jonas &amp; Marlene Brandt
+        <small>Küchenchef &amp; Gastgeberin</small>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STORY: VOM FELD AUF DEN TELLER (kontinuierlich) ===================== -->
+<section class="story section-pad" id="herkunft" aria-label="Vom Feld auf den Teller">
+  <div class="wrap">
+    <div class="story-head reveal">
+      <span class="overline">Vom Feld auf den Teller</span>
+      <div class="divider-draw"></div>
+    </div>
+
+    <div class="story-steps">
+      <article class="story-step reveal">
+        <div class="story-figure">
+          <div class="story-img story-i1" data-story-img role="img" aria-label="Frisch geerntetes Gemüse auf dem Feld"></div>
+        </div>
+        <div class="story-copy">
+          <span class="step-num">01 — Der Ursprung</span>
+          <h3>Es beginnt im Boden.</h3>
+          <p>Noch bevor die Sonne über dem Lindental steht, sind wir bei unseren Erzeugern.
+            Wurzeln, die langsam reifen durften. Erde unter den Fingernägeln. Nichts, was
+            tausend Kilometer gereist ist — alles, was hierher gehört.</p>
+        </div>
+      </article>
+
+      <article class="story-step reveal">
+        <div class="story-figure">
+          <div class="story-img story-i2" data-story-img role="img" aria-label="Frische Kräuter und Marktgemüse"></div>
+        </div>
+        <div class="story-copy">
+          <span class="step-num">02 — Die Ernte</span>
+          <h3>Geerntet, wenn es reif ist.</h3>
+          <p>Wir warten auf den richtigen Tag, nicht auf den Lieferplan. Kräuter aus dem
+            eigenen Garten, Gemüse vom Hof nebenan, Fisch aus dem Quellbach. Frische ist
+            keine Behauptung — sie ist eine Frage von Stunden.</p>
+        </div>
+      </article>
+
+      <article class="story-step reveal">
+        <div class="story-figure">
+          <div class="story-img story-i3" data-story-img role="img" aria-label="Gericht wird in der Küche zubereitet"></div>
+        </div>
+        <div class="story-copy">
+          <span class="step-num">03 — Die Küche</span>
+          <h3>Feuer, Salz, Geduld.</h3>
+          <p>In unserer Küche wird nichts beschleunigt. 48 Stunden Schmoren, langsames Rösten
+            über Buchenholz, das ruhige Würzen von Hand. Hier bekommt das Produkt seinen
+            Charakter — und behält dabei seine Würde.</p>
+        </div>
+      </article>
+
+      <article class="story-step reveal">
+        <div class="story-figure">
+          <div class="story-img story-i4" data-story-img role="img" aria-label="Fein angerichteter Teller"></div>
+        </div>
+        <div class="story-copy">
+          <span class="step-num">04 — Der Teller</span>
+          <h3>Und dann: der Moment.</h3>
+          <p>Was vor Tagen noch in der Erde lag, steht nun vor Ihnen. Reduziert, präzise,
+            ehrlich. Ein Teller, der seine Herkunft nicht versteckt, sondern feiert.
+            Das ist TERRA &amp; SALT.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPEISEKARTE ===================== -->
+<section class="menu section-pad" id="speisekarte">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="overline">Unser Menü</span>
+      <h2>Die Speisekarte</h2>
+      <p>Ein saisonales Spiel aus Erde, Feuer und Salz. Unsere Karte wechselt mit den Wochen —
+        was Sie hier lesen, ist die Handschrift dieses Herbstes.</p>
+    </div>
+
+    <div class="menu-tabs reveal" role="tablist" aria-label="Speisekarte filtern">
+      <button class="menu-tab active" role="tab" aria-selected="true" data-filter="all">Alles</button>
+      <button class="menu-tab" role="tab" aria-selected="false" data-filter="aperitif">Aperitif</button>
+      <button class="menu-tab" role="tab" aria-selected="false" data-filter="vorspeisen">Vorspeisen</button>
+      <button class="menu-tab" role="tab" aria-selected="false" data-filter="hauptgaenge">Hauptgänge</button>
+      <button class="menu-tab" role="tab" aria-selected="false" data-filter="desserts">Desserts</button>
+      <button class="menu-tab" role="tab" aria-selected="false" data-filter="menues">Menüs</button>
+    </div>
+
+    <div class="menu-cats">
+      <!-- APERITIF & KLEINIGKEITEN -->
+      <div class="menu-cat reveal" data-cat="aperitif">
+        <h3>Aperitif &amp; Gruß <span class="cat-mark">— Zum Ankommen</span></h3>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Champagner Brut, Glas</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">16&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Cuvée aus der Champagne, fein perlend, mit Noten von Brioche und Zitrus — der klassische Auftakt.</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Hauscocktail „Lindental"</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">13&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Gin aus heimischen Wacholderbeeren, Holunderblüte, Quitte und ein Hauch Thymian aus dem Garten.</p>
+          <div class="dish-tags"><span class="tag">Hausspezialität</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Gruß aus der Küche</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">9&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Drei kleine Vorboten des Abends — täglich wechselnd, ganz nach Markt und Laune des Küchenchefs.</p>
+          <div class="dish-tags"><span class="tag">Wechselnd</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Hausgebackenes Sauerteigbrot</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">6&nbsp;€</span>
+          </div>
+          <p class="dish-desc">36 Stunden geführter Sauerteig, dazu gesalzene Buttermilchbutter und Rauchsalz.</p>
+          <div class="dish-tags"><span class="tag">Vegetarisch</span></div>
+        </article>
+      </div>
+
+      <!-- VORSPEISEN -->
+      <div class="menu-cat reveal d1" data-cat="vorspeisen">
+        <h3>Vorspeisen <span class="cat-mark">— Auftakt</span></h3>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Rote Bete &amp; Ziegenkäse</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">14&nbsp;€</span>
+          </div>
+          <p class="dish-desc">In Salzkruste gegarte Bete, cremiger Ziegenfrischkäse, geröstete Walnuss und Holunderessig.</p>
+          <div class="dish-tags"><span class="tag">Vegetarisch</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Forelle aus dem Quellbach</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">17&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Hausgebeizte Forelle, Apfel-Gurken-Sud, Dill-Öl und Buchweizen-Cracker.</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Kürbis &amp; Salbei</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">15&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Samtige Hokkaido-Velouté, gebräunte Salbeibutter, geröstete Kerne und Bergkäse-Espuma.</p>
+          <div class="dish-tags"><span class="tag">Vegetarisch</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Carpaccio vom Weiderind</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">19&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Hauchdünnes Rinderfilet, eingelegte Pfifferlinge, Parmesan und Trüffelvinaigrette.</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Jakobsmuschel &amp; Sellerie</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">22&nbsp;€</span>
+          </div>
+          <p class="dish-desc">In Nussbutter gebratene Jakobsmuschel, Selleriecreme, Apfel und knuspriger Speck.</p>
+          <div class="dish-tags"><span class="tag">Empfehlung</span></div>
+        </article>
+      </div>
+
+      <!-- HAUPTGÄNGE -->
+      <div class="menu-cat reveal d2" data-cat="hauptgaenge">
+        <h3>Hauptgänge <span class="cat-mark">— Herzstück</span></h3>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Geschmorte Ochsenbacke</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">32&nbsp;€</span>
+          </div>
+          <p class="dish-desc">48 Stunden im eigenen Saft, Selleriepüree, Rotwein-Jus und glasierte Schalotten.</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Saibling auf der Haut</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">29&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Knusprig gebratener Saibling, Beurre blanc mit Verjus, Mangold und Kartoffel-Schaum.</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Reh aus heimischem Wald</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">36&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Rosa gebratener Rehrücken, Wacholder-Jus, Rotkohl-Variation und Maronen.</p>
+          <div class="dish-tags"><span class="tag">Empfehlung</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Wurzelgemüse vom Feuer</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">26&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Über Buchenholz geröstetes Marktgemüse, Misobutter, fermentierte Zwiebel und Haselnuss.</p>
+          <div class="dish-tags"><span class="tag">Vegan</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Dry-Aged Entrecôte</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">42&nbsp;€</span>
+          </div>
+          <p class="dish-desc">28 Tage gereift vom Weiderind, Knochenmark-Jus, geschmorte Schalotte und Kartoffelterrine.</p>
+          <div class="dish-tags"><span class="tag">Signature</span></div>
+        </article>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-cat reveal d3" data-cat="desserts">
+        <h3>Desserts <span class="cat-mark">— Ausklang</span></h3>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Birne &amp; Karamell</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">12&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Pochierte Williams-Birne, Salzkaramell, Tonka-Eis und Mürbeteig-Bröseln.</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Dunkle Schokolade 70 %</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">13&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Warmer Schokoladenkern, Sauerkirsche, gerösteter Buchweizen und Crème fraîche.</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Quark &amp; Honig</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">11&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Luftige Quarkmousse, Imkerhonig aus dem Lindental, Lavendel und Mandel-Krokant.</p>
+          <div class="dish-tags"><span class="tag">Vegetarisch</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Käse aus der Region</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">16&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Drei gereifte Käse von Höfen der Umgebung, Feigensenf, Walnussbrot und Birnen-Chutney.</p>
+          <div class="dish-tags"><span class="tag">Vegetarisch</span></div>
+        </article>
+      </div>
+
+      <!-- MENÜS -->
+      <div class="menu-cat reveal d3" data-cat="menues">
+        <h3>Menüs <span class="cat-mark">— Das ganze Erlebnis</span></h3>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Menü „Terra" · 4 Gänge</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">68&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Eine Reise durch die Saison — vom Garten bis zum Feuer. Vegetarisch wählbar.</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Menü „Salt" · 6 Gänge</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">94&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Unser großes Degustationsmenü mit allen Höhepunkten der Karte.</p>
+          <div class="dish-tags"><span class="tag">Signature</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Menü „Terroir" · 8 Gänge</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">128&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Die volle Handschrift des Hauses — ein Abend, der die ganze Region auf den Teller bringt.</p>
+          <div class="dish-tags"><span class="tag">Chef's Table</span></div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-top">
+            <span class="dish-name">Weinbegleitung</span>
+            <span class="dish-lead" aria-hidden="true"></span>
+            <span class="dish-price">ab 42&nbsp;€</span>
+          </div>
+          <p class="dish-desc">Korrespondierende Weine zu jedem Gang, von unserem Sommelier handverlesen.</p>
+        </article>
+      </div>
+    </div>
+
+    <p class="menu-note reveal">
+      Alle Gerichte werden frisch zubereitet — bei Allergien oder Unverträglichkeiten beraten wir Sie gerne.
+      <strong>Allergeninformationen</strong> erhalten Sie auf Anfrage bei unserem Service.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== SIGNATURE: HORIZONTAL GALLERY ===================== -->
+<section class="signature-sec section-pad" id="signature" aria-label="Signature-Gerichte">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="overline">Die Höhepunkte</span>
+      <h2>Unsere Signature-Gerichte</h2>
+      <p>Gerichte, für die unsere Gäste wiederkommen. Wischen Sie sich seitlich durch die Handschrift
+        des Hauses — jedes ein kleiner Moment für sich.</p>
+    </div>
+  </div>
+
+  <div class="hscroll" id="hscroll" role="list" aria-label="Signature-Gerichte zum seitlichen Durchblättern">
+    <article class="sig-card reveal-scale" role="listitem">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80"
+           alt="Dry-Aged Entrecôte fein angerichtet auf dunklem Teller" loading="lazy" />
+      <div class="sig-meta">
+        <span class="num">№ 01 · Hauptgang</span>
+        <h3>Dry-Aged Entrecôte</h3>
+        <span class="price">42&nbsp;€</span>
+        <p>28 Tage gereift, Knochenmark-Jus, geschmorte Schalotte und Kartoffelterrine.</p>
+      </div>
+    </article>
+
+    <article class="sig-card reveal-scale" role="listitem">
+      <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=900&q=80"
+           alt="Rosa gebratener Rehrücken mit Rotkohl und Maronen" loading="lazy" />
+      <div class="sig-meta">
+        <span class="num">№ 02 · Wild</span>
+        <h3>Reh aus dem Wald</h3>
+        <span class="price">36&nbsp;€</span>
+        <p>Rosa gebraten, Wacholder-Jus, Rotkohl-Variation und Maronen.</p>
+      </div>
+    </article>
+
+    <article class="sig-card reveal-scale" role="listitem">
+      <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=80"
+           alt="Knusprig gebratener Saibling auf der Haut" loading="lazy" />
+      <div class="sig-meta">
+        <span class="num">№ 03 · Fisch</span>
+        <h3>Saibling auf der Haut</h3>
+        <span class="price">29&nbsp;€</span>
+        <p>Beurre blanc mit Verjus, Mangold und Kartoffel-Schaum.</p>
+      </div>
+    </article>
+
+    <article class="sig-card reveal-scale" role="listitem">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80"
+           alt="Dessert mit dunkler Schokolade und Sauerkirsche" loading="lazy" />
+      <div class="sig-meta">
+        <span class="num">№ 04 · Dessert</span>
+        <h3>Schokolade 70 %</h3>
+        <span class="price">13&nbsp;€</span>
+        <p>Warmer Kern, Sauerkirsche, gerösteter Buchweizen und Crème fraîche.</p>
+      </div>
+    </article>
+
+    <article class="sig-card reveal-scale" role="listitem">
+      <img src="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=900&q=80"
+           alt="Über Feuer geröstetes Wurzelgemüse" loading="lazy" />
+      <div class="sig-meta">
+        <span class="num">№ 05 · Vegan</span>
+        <h3>Gemüse vom Feuer</h3>
+        <span class="price">26&nbsp;€</span>
+        <p>Über Buchenholz geröstet, Misobutter, fermentierte Zwiebel und Haselnuss.</p>
+      </div>
+    </article>
+
+    <article class="sig-card reveal-scale" role="listitem">
+      <img src="https://images.unsplash.com/photo-1495461199391-8c39ab674295?auto=format&fit=crop&w=900&q=80"
+           alt="Jakobsmuschel mit Sellerie und Apfel" loading="lazy" />
+      <div class="sig-meta">
+        <span class="num">№ 06 · Vorspeise</span>
+        <h3>Jakobsmuschel</h3>
+        <span class="price">22&nbsp;€</span>
+        <p>In Nussbutter gebraten, Selleriecreme, Apfel und knuspriger Speck.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="hscroll-hint" aria-hidden="true">
+    <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h34M30 3l6 5-6 5"/></svg>
+    <span>Seitlich blättern</span>
+  </div>
+</section>
+
+<!-- ===================== WEIN & PAIRING ===================== -->
+<section class="wine section-pad" id="weine" aria-label="Weine und Pairing">
+  <div class="wrap wine-grid">
+    <figure class="wine-figure reveal-x">
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80"
+           alt="Eingeschenkter Rotwein im Glas vor dunklem Hintergrund" loading="lazy" />
+    </figure>
+
+    <div class="wine-text reveal-r">
+      <span class="overline">Keller &amp; Pairing</span>
+      <h2>Weine mit Herkunft.</h2>
+      <span class="gold-rule left" aria-hidden="true"></span>
+      <p style="color:var(--text-muted);max-width:48ch;">Über 180 Positionen lagern in unserem Gewölbekeller —
+        von kleinen Winzern aus der Pfalz und Nahe bis zu charakterstarken Naturweinen. Unser Sommelier
+        Henrik begleitet jeden Gang mit dem Glas, das ihn vollendet.</p>
+
+      <div class="wine-list">
+        <div class="wine-row">
+          <div>
+            <span class="wine-name">Riesling „Vom Schiefer" 2022</span>
+            <span class="wine-region">Mosel · trocken · Weingut Schieferquell</span>
+          </div>
+          <span class="wine-price">9&nbsp;€<small>0,1 l</small></span>
+        </div>
+        <div class="wine-row">
+          <div>
+            <span class="wine-name">Weißburgunder Réserve 2021</span>
+            <span class="wine-region">Pfalz · trocken · Weingut Sonnenlay</span>
+          </div>
+          <span class="wine-price">11&nbsp;€<small>0,1 l</small></span>
+        </div>
+        <div class="wine-row">
+          <div>
+            <span class="wine-name">Spätburgunder „Tradition" 2020</span>
+            <span class="wine-region">Baden · rot · Weingut Talblick</span>
+          </div>
+          <span class="wine-price">13&nbsp;€<small>0,1 l</small></span>
+        </div>
+        <div class="wine-row">
+          <div>
+            <span class="wine-name">Lemberger Alte Reben 2019</span>
+            <span class="wine-region">Württemberg · rot · Weingut Rebhang</span>
+          </div>
+          <span class="wine-price">14&nbsp;€<small>0,1 l</small></span>
+        </div>
+        <div class="wine-row">
+          <div>
+            <span class="wine-name">Naturwein „Orange" 2022</span>
+            <span class="wine-region">Rheinhessen · maischevergoren · Weingut Morgentau</span>
+          </div>
+          <span class="wine-price">12&nbsp;€<small>0,1 l</small></span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.8rem;">
+        <a href="#reservierung" class="btn">Mit Weinbegleitung reservieren</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARALLAX ZITAT-BAND ===================== -->
+<section class="band" aria-label="Zitat">
+  <div class="band-fallback" aria-hidden="true"></div>
+  <div class="band-bg" id="bandBg" data-parallax="0.16" role="img" aria-label="Atmosphärisches Restaurant-Interieur bei Kerzenlicht"></div>
+  <div class="band-content reveal">
+    <span class="qmark" aria-hidden="true">&ldquo;</span>
+    <blockquote>Ein guter Teller braucht keine Worte —<br/>er braucht nur den Mut zur Einfachheit.</blockquote>
+    <cite>— Jonas Brandt, Küchenchef</cite>
+  </div>
+</section>
+
+<!-- ===================== KÜCHENCHEF / TEAM ===================== -->
+<section class="chef section-pad" id="team" aria-label="Der Küchenchef und das Team">
+  <div class="wrap chef-grid">
+    <figure class="chef-figure reveal-x">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=80"
+           alt="Porträt des Küchenchefs Jonas Brandt in der Küche" loading="lazy" />
+      <div class="quote-chip" aria-hidden="true">„Das Produkt hat immer das letzte Wort."</div>
+    </figure>
+
+    <div class="chef-text reveal-r">
+      <span class="overline">Der Küchenchef</span>
+      <h2>Jonas Brandt</h2>
+      <span class="gold-rule left" aria-hidden="true"></span>
+      <p>Aufgewachsen auf einem Hof im Lindental, gelernt in den großen Häusern Frankreichs und
+        Skandinaviens — und doch wieder heimgekehrt. Jonas kocht keine Trends, er kocht Erinnerungen:
+        an den Geschmack von Erde, Feuer und langen Sommerabenden.</p>
+      <p>Seit 2011 führt er TERRA &amp; SALT gemeinsam mit seiner Frau Marlene. 2018 wurde das Haus
+        erstmals mit einer Tellerkrone des Genussführers ausgezeichnet — eine Anerkennung, die für ihn vor allem eines bedeutet:
+        weiterzumachen, ruhig und kompromisslos.</p>
+
+      <div class="team-row" aria-label="Unser Team">
+        <div class="team-member">
+          <div class="t-img"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Porträt von Marlene Brandt, Gastgeberin" loading="lazy" /></div>
+          <p class="t-name">Marlene Brandt</p>
+          <p class="t-role">Gastgeberin</p>
+        </div>
+        <div class="team-member">
+          <div class="t-img"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80" alt="Porträt von Henrik Voss, Sommelier" loading="lazy" /></div>
+          <p class="t-name">Henrik Voss</p>
+          <p class="t-role">Sommelier</p>
+        </div>
+        <div class="team-member">
+          <div class="t-img"><img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=400&q=80" alt="Porträt von Lena Marsch, Sous-Chef" loading="lazy" /></div>
+          <p class="t-name">Lena Marsch</p>
+          <p class="t-role">Sous-Chef</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTS / PRIVATE DINING ===================== -->
+<section class="events section-pad" id="events" aria-label="Events und Private Dining">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="overline">Anlässe &amp; Feiern</span>
+      <h2>Events &amp; Private Dining</h2>
+      <p>Ob intime Feier, geschäftlicher Anlass oder ein Abend nur für Sie und Ihre Gäste —
+        wir gestalten ihn ganz nach Ihren Wünschen.</p>
+    </div>
+
+    <div class="events-grid">
+      <article class="event-card reveal d1">
+        <div class="ev-bg ev1" aria-hidden="true"></div>
+        <div class="ev-content">
+          <svg class="ev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16.9 5.7 20.3 8 13.3 2 8.9h7.6z"/></svg>
+          <h3>Private Dining</h3>
+          <p>Unser Séparée für bis zu 12 Personen — mit eigenem Service, individuellem Menü und der vollen Ruhe eines geschlossenen Raums.</p>
+          <p class="ev-meta">2 – 12 Personen · auf Anfrage</p>
+        </div>
+      </article>
+
+      <article class="event-card reveal d2">
+        <div class="ev-bg ev2" aria-hidden="true"></div>
+        <div class="ev-content">
+          <svg class="ev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="0.6" fill="currentColor"/></svg>
+          <h3>Chef's Table</h3>
+          <p>Ein Platz mitten im Geschehen — direkt an der Küche. Acht Gänge, erklärt vom Küchenchef selbst, während Sie ihm bei der Arbeit zusehen.</p>
+          <p class="ev-meta">2 – 6 Personen · ab 128 € p. P.</p>
+        </div>
+      </article>
+
+      <article class="event-card reveal d3">
+        <div class="ev-bg ev3" aria-hidden="true"></div>
+        <div class="ev-content">
+          <svg class="ev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>
+          <h3>Feiern &amp; Firmenevents</h3>
+          <p>Geburtstage, Jubiläen, Hochzeiten im kleinen Kreis oder Geschäftsessen — exklusive Anmietung des gesamten Hauses möglich.</p>
+          <p class="ev-meta">bis 45 Personen · individuelles Angebot</p>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center;margin-top:clamp(2.5rem,5vw,3.5rem);" class="reveal">
+      <a href="#reservierung" class="btn btn-solid">Anlass anfragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AWARDS / COUNTERS ===================== -->
+<section class="awards section-pad" id="auszeichnungen" aria-label="Auszeichnungen">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="overline">Anerkennung</span>
+      <h2>Auszeichnungen</h2>
+      <p>Wir kochen nicht für Auszeichnungen — aber wir freuen uns, dass man unsere Handschrift bemerkt.</p>
+    </div>
+
+    <div class="award-stars reveal" id="awardStars" aria-label="Eine Tellerkrone-Auszeichnung">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16.9 5.7 20.3 8 13.3 2 8.9h7.6z"/></svg>
+    </div>
+
+    <div class="awards-grid" id="awardsGrid">
+      <div class="award-item reveal">
+        <div class="award-num"><span class="count" data-target="1">0</span></div>
+        <div class="award-label">Tellerkrone</div>
+      </div>
+      <div class="award-item reveal d1">
+        <div class="award-num"><span class="count" data-target="17">0</span><span class="award-suffix">,5</span></div>
+        <div class="award-label">Gourmet-Kompass Punkte</div>
+      </div>
+      <div class="award-item reveal d2">
+        <div class="award-num"><span class="count" data-target="14">0</span></div>
+        <div class="award-label">Jahre Leidenschaft</div>
+      </div>
+      <div class="award-item reveal d3">
+        <div class="award-num"><span class="count" data-target="180">0</span><span class="award-suffix">+</span></div>
+        <div class="award-label">Weine im Keller</div>
+      </div>
+    </div>
+
+    <div class="award-press reveal" aria-label="Presse">
+      <span>Genussführer</span>
+      <span>Gourmet-Kompass</span>
+      <span>Tafelrunde</span>
+      <span>Regio Genuss</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESERVIERUNG ===================== -->
+<section class="reserve section-pad" id="reservierung">
+  <div class="wrap reserve-grid">
+    <div class="reserve-aside reveal-x">
+      <span class="overline">Ihr Tisch wartet</span>
+      <h2>Reservierung</h2>
+      <span class="gold-rule left" aria-hidden="true"></span>
+      <p>Sichern Sie sich Ihren Platz an einem unserer Abende. Für Gruppen ab sechs Personen
+        und besondere Anlässe gestalten wir gerne ein individuelles Menü.</p>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+49&nbsp;30&nbsp;000&nbsp;000&nbsp;00</span>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span>reservierung@terra-salt.demo</span>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Reservierungen Mi – So, telefonisch ab 14:00 Uhr</span>
+      </div>
+    </div>
+
+    <form class="res-form reveal-r" id="resForm" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="r-date">Datum</label>
+          <input type="date" id="r-date" name="date" required />
+        </div>
+        <div class="field">
+          <label for="r-time">Uhrzeit</label>
+          <select id="r-time" name="time" required>
+            <option value="">Bitte wählen</option>
+            <option>18:00 Uhr</option>
+            <option>18:30 Uhr</option>
+            <option>19:00 Uhr</option>
+            <option>19:30 Uhr</option>
+            <option>20:00 Uhr</option>
+            <option>20:30 Uhr</option>
+            <option>21:00 Uhr</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="r-guests">Personen</label>
+          <select id="r-guests" name="guests" required>
+            <option value="">Anzahl</option>
+            <option>1 Person</option>
+            <option>2 Personen</option>
+            <option>3 Personen</option>
+            <option>4 Personen</option>
+            <option>5 Personen</option>
+            <option>6 Personen</option>
+            <option>7+ Personen (auf Anfrage)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-occasion">Anlass (optional)</label>
+          <select id="r-occasion" name="occasion">
+            <option value="">Bitte wählen</option>
+            <option>Abendessen</option>
+            <option>Geburtstag</option>
+            <option>Jahrestag</option>
+            <option>Geschäftsessen</option>
+            <option>Chef's Table</option>
+            <option>Private Dining</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="r-name">Name</label>
+        <input type="text" id="r-name" name="name" placeholder="Ihr Name" required autocomplete="name" />
+      </div>
+
+      <div class="field">
+        <label for="r-mail">E-Mail</label>
+        <input type="email" id="r-mail" name="email" placeholder="ihre@email.de" required autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label for="r-note">Anmerkung (optional)</label>
+        <textarea id="r-note" name="note" rows="2" placeholder="Allergien, Sitzwünsche, besondere Anlässe …"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-solid">Reservierung anfragen</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== INFO / HOURS / MAP ===================== -->
+<section class="info section-pad" id="kontakt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="overline">Besuchen Sie uns</span>
+      <h2>Öffnungszeiten &amp; Anfahrt</h2>
+    </div>
+
+    <div class="info-grid">
+      <div class="hours-card reveal-x">
+        <h3>Öffnungszeiten</h3>
+        <p class="sub">Küche bis 22:00 Uhr · Bar bis 24:00 Uhr</p>
+
+        <div class="hours-row closed" data-day="1"><span class="day">Montag</span><span class="time">Ruhetag</span></div>
+        <div class="hours-row closed" data-day="2"><span class="day">Dienstag</span><span class="time">Ruhetag</span></div>
+        <div class="hours-row" data-day="3"><span class="day">Mittwoch</span><span class="time">18:00 – 23:00</span></div>
+        <div class="hours-row" data-day="4"><span class="day">Donnerstag</span><span class="time">18:00 – 23:00</span></div>
+        <div class="hours-row" data-day="5"><span class="day">Freitag</span><span class="time">17:30 – 24:00</span></div>
+        <div class="hours-row" data-day="6"><span class="day">Samstag</span><span class="time">17:30 – 24:00</span></div>
+        <div class="hours-row" data-day="0"><span class="day">Sonntag</span><span class="time">12:00 – 21:00</span></div>
+
+        <div class="address-block">
+          <p class="label">Adresse</p>
+          <address>
+            TERRA &amp; SALT<br/>
+            Lindentaler Promenade 7<br/>
+            10000 Berlin
+          </address>
+        </div>
+      </div>
+
+      <div class="map-card reveal-r" aria-label="Kartenausschnitt mit Standort des Restaurants">
+        <div class="map-img" aria-hidden="true"></div>
+        <div class="map-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span class="ring"></span>
+        </div>
+        <div class="map-label"><strong>TERRA &amp; SALT</strong> · Lindentaler Promenade 7, Berlin</div>
+      </div>
+    </div>
+
+    <div class="info-extra">
+      <div class="info-tile reveal d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <h4>Parken</h4>
+        <p>Tiefgarage „Promenade" 80 m entfernt. Abends kostenfreies Anwohnerparken.</p>
+      </div>
+      <div class="info-tile reveal d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l5 2"/></svg>
+        <h4>Anreise</h4>
+        <p>U-Bahn Lindental (U3), 4 Gehminuten. Buslinie 204 hält direkt vor dem Haus.</p>
+      </div>
+      <div class="info-tile reveal d3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <h4>Gut zu wissen</h4>
+        <p>Barrierefreier Zugang. Hunde an der Bar willkommen. Smart-Casual erwünscht.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GUTSCHEINE ===================== -->
+<section class="voucher section-pad" id="gutscheine" aria-label="Gutscheine">
+  <div class="wrap voucher-grid">
+    <div class="voucher-text reveal-x">
+      <span class="overline">Verschenken Sie einen Abend</span>
+      <h2>Gutscheine</h2>
+      <span class="gold-rule left" aria-hidden="true"></span>
+      <p>Manche Geschenke schmeckt man noch lange. Schenken Sie einen Abend bei TERRA &amp; SALT —
+        als Wertgutschein oder als komplettes Menü-Erlebnis für zwei.</p>
+      <div class="voucher-amounts" aria-hidden="true">
+        <span class="voucher-chip">50&nbsp;€</span>
+        <span class="voucher-chip">100&nbsp;€</span>
+        <span class="voucher-chip">200&nbsp;€</span>
+        <span class="voucher-chip">Wunschwert</span>
+      </div>
+      <p style="font-size:0.92rem;color:var(--ink-muted);max-width:46ch;">Gutscheine sind 3 Jahre gültig,
+        im Restaurant oder per Post erhältlich und natürlich auch kurzfristig vor Ort.</p>
+      <div style="margin-top:1.6rem;">
+        <a href="#reservierung" class="btn btn-ghost-dark">Gutschein anfragen</a>
+      </div>
+    </div>
+
+    <div class="voucher-card reveal-scale" aria-hidden="true">
+      <span class="vc-shine"></span>
+      <div class="vc-top">
+        <span class="vc-logo">TERRA <b>&amp;</b> SALT</span>
+        <span style="font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);">Geschenk-Gutschein</span>
+      </div>
+      <div>
+        <span style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:0.3rem;">Wert</span>
+        <span class="vc-value">100&nbsp;€</span>
+      </div>
+      <div class="vc-foot">Ein Abend in Erde, Feuer und Salz · Lindental</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo" aria-label="TERRA und SALT">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="62" height="62" rx="10" stroke="#c8a04c" stroke-width="1.5"/>
+            <path d="M16 22h32" stroke="#c8a04c" stroke-width="2" stroke-linecap="round"/>
+            <text x="32" y="44" font-family="Georgia, serif" font-size="30" fill="#c8a04c" text-anchor="middle">T</text>
+            <circle cx="32" cy="51" r="2" fill="#c8a04c"/>
+          </svg>
+          <span class="logo-text">TERRA <b>&amp;</b> SALT</span>
+        </a>
+        <p>Modern-rustikale Spitzenküche aus dem Herzen von Berlin-Lindental. Saisonal, ehrlich
+          und mit Liebe zum Produkt — seit 2011.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#philosophie">Philosophie</a>
+        <a href="#herkunft">Herkunft</a>
+        <a href="#speisekarte">Speisekarte</a>
+        <a href="#weine">Weine</a>
+        <a href="#reservierung">Reservierung</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <p>Lindentaler Promenade 7<br/>10000 Berlin</p>
+        <span>+49 30 000 000 00 (Beispiel)</span>
+        <a href="mailto:reservierung@terra-salt.demo">reservierung@terra-salt.demo</a>
+        <div class="socials">
+          <span role="img" aria-label="Instagram" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span role="img" aria-label="Facebook" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </span>
+          <span role="img" aria-label="Bei uns essen" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 2v7c0 1.1.9 2 2 2h0V2"/><path d="M7 2v20M7 11V2"/><path d="M21 15V2a4 4 0 0 0-4 4v6a3 3 0 0 0 3 3h1v7"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="margin-bottom:1rem;">Saisonale Karten, besondere Abende und unsere Weinraritäten — ein paar Mal im Jahr in Ihr Postfach.</p>
+        <form class="footer-news" id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Ihre E-Mail-Adresse" aria-label="E-Mail für Newsletter" />
+          <button type="submit" aria-label="Newsletter abonnieren">&rarr;</button>
+        </form>
+        <p class="form-msg" id="newsMsg" role="status" aria-live="polite" style="text-align:left;"></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p style="margin-bottom:0.6rem;">Fiktives Demo-/Konzeptprojekt zu Referenzzwecken. Marke, Texte, Personen, Adressen und alle Angaben sind frei erfunden; ein Bezug zu real existierenden Unternehmen, Orten oder Personen ist nicht beabsichtigt.</p>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 42" width="22" height="21" role="img" aria-label="Pagecraft" style="vertical-align:middle;margin-right:8px"><rect x="6" y="0" width="28" height="30" rx="5" fill="#D9B68C" opacity="0.1"/><rect x="6" y="0" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><text x="20" y="21.5" text-anchor="middle" fill="#E6CBA4" font-family="'DM Serif Display','Georgia',serif" font-size="21">P</text><rect x="0" y="6" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><circle cx="34" cy="29" r="3.4" fill="#D6432A"/></svg><a href="../portfolio.html">&larr; Alle Referenzen</a> &nbsp;·&nbsp; Demo-Referenz · gestaltet von Pagecraft — <a href="https://page-craft.de" target="_blank" rel="noopener">page-craft.de</a> &nbsp;·&nbsp; &copy; <span id="yr"></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BACK TO TOP ===================== -->
+<button class="to-top" id="toTop" aria-label="Nach oben scrollen">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var body = document.body;
+
+  /* ---------- HERO REVEAL ON LOAD ---------- */
+  var hero = document.getElementById("hero");
+  if (hero) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { hero.classList.add("lit"); });
+    });
+  }
+
+  /* ---------- NAV SCROLL STATE ---------- */
+  var nav = document.getElementById("nav");
+  function onScrollNav() {
+    if (window.scrollY > 40) nav.classList.add("scrolled");
+    else nav.classList.remove("scrolled");
+  }
+  onScrollNav();
+
+  /* ---------- BACK TO TOP ---------- */
+  var toTop = document.getElementById("toTop");
+  function onScrollTop() {
+    if (window.scrollY > window.innerHeight * 0.9) toTop.classList.add("show");
+    else toTop.classList.remove("show");
+  }
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- MOBILE MENU ---------- */
+  var burger = document.getElementById("burger");
+  function toggleMenu(open) {
+    var isOpen = typeof open === "boolean" ? open : !body.classList.contains("menu-open");
+    body.classList.toggle("menu-open", isOpen);
+    burger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    burger.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+  }
+  burger.addEventListener("click", function () { toggleMenu(); });
+  document.querySelectorAll("[data-close]").forEach(function (a) {
+    a.addEventListener("click", function () { toggleMenu(false); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") toggleMenu(false);
+  });
+
+  /* ---------- INTERSECTION REVEALS ---------- */
+  var revealEls = document.querySelectorAll(".reveal, .reveal-x, .reveal-r, .reveal-scale, .divider-draw");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) { if (!el.classList.contains("in")) io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- AWARD STARS POP ---------- */
+  var awardStars = document.getElementById("awardStars");
+  if (awardStars && "IntersectionObserver" in window) {
+    var sObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { awardStars.classList.add("in"); sObs.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    sObs.observe(awardStars);
+  }
+
+  /* ---------- COUNTERS ---------- */
+  var counters = document.querySelectorAll(".count");
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-target")) || 0;
+    if (reduceMotion) { el.textContent = target; return; }
+    var dur = 1500, start = null;
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = target;
+    }
+    requestAnimationFrame(tick);
+  }
+  if (counters.length && "IntersectionObserver" in window) {
+    var cObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { animateCount(e.target); cObs.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { cObs.observe(c); });
+  } else {
+    counters.forEach(function (c) { c.textContent = c.getAttribute("data-target"); });
+  }
+
+  /* ---------- MENU TABS ---------- */
+  var tabs = document.querySelectorAll(".menu-tab");
+  var cats = document.querySelectorAll(".menu-cat");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var f = tab.getAttribute("data-filter");
+      tabs.forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+      tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+      cats.forEach(function (cat) {
+        var show = (f === "all" || cat.getAttribute("data-cat") === f);
+        cat.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  /* ---------- SCROLL-DRIVEN ENGINE (rAF) ---------- */
+  var heroBg = document.getElementById("heroBg");
+  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  var progressBar = document.getElementById("scrollProgress");
+  var storyImgs = Array.prototype.slice.call(document.querySelectorAll("[data-story-img]"));
+  var ticking = false;
+
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  function update() {
+    var vh = window.innerHeight;
+    var docH = document.documentElement.scrollHeight - vh;
+    var sy = window.scrollY;
+
+    /* scroll progress bar */
+    if (progressBar) {
+      var p = docH > 0 ? sy / docH : 0;
+      progressBar.style.transform = "scaleX(" + clamp01(p).toFixed(4) + ")";
+    }
+
+    /* HERO scroll-bound zoom (0 -> 1 over first viewport) */
+    if (heroBg && !reduceMotion) {
+      var hp = clamp01(sy / vh);
+      var scale = 1.08 + hp * 0.18;        // gentle zoom in
+      var shift = hp * 60;                  // slight downward drift
+      heroBg.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")";
+    }
+
+    /* PARALLAX bands */
+    if (!reduceMotion) {
+      parallaxEls.forEach(function (el) {
+        var speed = parseFloat(el.getAttribute("data-parallax")) || 0.2;
+        var rect = el.parentElement.getBoundingClientRect();
+        var offset = (rect.top + rect.height / 2) - vh / 2;
+        el.style.transform = "translate3d(0," + (-offset * speed).toFixed(2) + "px,0)";
+      });
+    }
+
+    onScrollNav();
+    onScrollTop();
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
+
+  /* ---------- STORY: Crossfade-Reveal (.active per IO) + kontinuierliches Parallax ---------- */
+  (function initStory() {
+    if (!storyImgs.length) return;
+
+    /* Bild-Crossfade: diskrete .active-Klasse, das Faden macht CSS (transition: opacity) */
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      var sObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("active"); sObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.22, rootMargin: "0px 0px -10% 0px" });
+      storyImgs.forEach(function (im) { sObs.observe(im); });
+    } else {
+      storyImgs.forEach(function (im) { im.classList.add("active"); });
+    }
+
+    if (reduceMotion) return;
+
+    /* Kontinuierliches translate3d-Parallax: cur += (tgt - cur) * 0.08, nur Desktop.
+       Permanenter rAF-Loop, damit die Bewegung weich nachschwebt. */
+    var desktop = window.matchMedia("(min-width: 981px)");
+    storyImgs.forEach(function (im) { im._cur = 0; });
+
+    function tickStory() {
+      if (desktop.matches) {
+        var vh = window.innerHeight;
+        for (var i = 0; i < storyImgs.length; i++) {
+          var im = storyImgs[i];
+          var rect = im.parentElement.getBoundingClientRect();
+          /* -1 (Rahmen unter dem Viewport) .. +1 (Rahmen über dem Viewport) */
+          var norm = (rect.top + rect.height / 2 - vh / 2) / (vh / 2 + rect.height / 2);
+          if (norm < -1) norm = -1; else if (norm > 1) norm = 1;
+          var tgt = norm * 7;                    // % Drift innerhalb des 28% höheren Bildes
+          im._cur += (tgt - im._cur) * 0.08;     // lerp-Glättung
+          im.style.transform = "translate3d(0," + im._cur.toFixed(3) + "%,0)";
+        }
+      } else {
+        for (var j = 0; j < storyImgs.length; j++) {
+          if (storyImgs[j].style.transform) storyImgs[j].style.transform = "";
+        }
+      }
+      window.requestAnimationFrame(tickStory);
+    }
+    window.requestAnimationFrame(tickStory);
+  })();
+
+  /* ---------- COPYRIGHT YEAR ---------- */
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- DATE MIN = TODAY ---------- */
+  var iso = "";
+  var dateInput = document.getElementById("r-date");
+  if (dateInput) {
+    var t = new Date();
+    iso = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+    dateInput.min = iso;
+  }
+
+  /* ---------- HIGHLIGHT TODAY IN HOURS ---------- */
+  var todayDow = new Date().getDay(); // 0=Sun .. 6=Sat
+  var todayRow = document.querySelector('.hours-row[data-day="' + todayDow + '"]');
+  if (todayRow && !todayRow.classList.contains("closed")) todayRow.classList.add("today");
+
+  /* ---------- RESERVATION FORM (Demo) ---------- */
+  var form = document.getElementById("resForm");
+  var msg = document.getElementById("formMsg");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("r-name").value.trim();
+      var date = document.getElementById("r-date").value;
+      var time = document.getElementById("r-time").value;
+      var guests = document.getElementById("r-guests").value;
+      var mail = document.getElementById("r-mail").value.trim();
+      var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
+
+      if (!name || !date || !time || !guests || !mailOk) {
+        msg.style.color = "#e08a8a";
+        msg.textContent = "Bitte füllen Sie alle Pflichtfelder korrekt aus.";
+        return;
+      }
+      msg.style.color = "var(--gold)";
+      msg.textContent = "Vielen Dank, " + name + "! Ihre Anfrage für den " +
+        date.split("-").reverse().join(".") + " um " + time +
+        " ist eingegangen — wir bestätigen sie in Kürze per E-Mail. (Demo)";
+      form.reset();
+      if (dateInput) dateInput.min = iso;
+    });
+  }
+
+  /* ---------- NEWSLETTER (Demo) ---------- */
+  var news = document.getElementById("newsForm");
+  var newsMsg = document.getElementById("newsMsg");
+  if (news) {
+    news.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = document.getElementById("newsEmail").value.trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      newsMsg.style.color = ok ? "var(--gold)" : "#e08a8a";
+      newsMsg.textContent = ok ? "Danke — Sie sind dabei! (Demo)" : "Bitte gültige E-Mail eingeben.";
+      if (ok) news.reset();
+    });
+  }
+
+  /* ---------- SMOOTH ANCHOR (respect reduced motion + close menu) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var id = this.getAttribute("href");
+      if (id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (body.classList.contains("menu-open")) toggleMenu(false);
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Lokale Alt-Stände / Rollback-Ordner — gehören nicht ins öffentliche Repo
+_backup-*/
+_vor-*/
+
+# Betriebssystem-Müll
+.DS_Store
+._*
+Thumbs.db

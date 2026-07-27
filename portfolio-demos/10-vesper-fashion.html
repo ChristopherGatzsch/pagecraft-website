@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VESPER — Modehaus · Kollektion N°IV Herbst/Winter</title>
+<meta name="description" content="VESPER — fiktives Luxus-Modehaus. Editorial-Lookbook, Kollektion N°IV Herbst/Winter. Handwerk, Atelier und Kampagne in cinematischer Inszenierung. Demo von Pagecraft.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230c0c0d'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='62' fill='%23f2ede4' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0d;
+  --ink-soft:#161617;
+  --cream:#f2ede4;
+  --cream-soft:#e7dfd1;
+  --oxblood:#7d2230;
+  --oxblood-bright:#9c2c3d;
+  --line-dark:rgba(242,237,228,0.14);
+  --line-light:rgba(12,12,13,0.14);
+  --fg:var(--cream);
+  --bg:var(--ink);
+  --muted:rgba(242,237,228,0.62);
+  --serif:"Fraunces",Georgia,serif;
+  --grotesk:"Archivo","Inter",sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,.84,.36,1);
+  --maxw:1480px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);
+  background:var(--ink);
+  color:var(--cream);
+  line-height:1.65;
+  overflow-x:hidden;
+  font-weight:400;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--oxblood);color:var(--cream)}
+
+/* ============ DRAMATISCHER BÜHNEN-HINTERGRUND ============ */
+#stage-bg{
+  position:fixed;inset:0;z-index:-2;
+  background:var(--ink);
+  will-change:background-color;
+  transition:background-color .12s linear;
+}
+#stage-grain{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ PROGRESSBAR ============ */
+#progress{
+  position:fixed;top:0;left:0;height:2px;width:0%;
+  background:linear-gradient(90deg,var(--oxblood),var(--oxblood-bright));
+  z-index:1000;will-change:width;
+}
+
+/* ============ CURSOR ============ */
+#cursor,#cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%;mix-blend-mode:difference;display:none}
+#cursor{width:34px;height:34px;border:1px solid var(--cream);transition:width .3s var(--ease),height .3s var(--ease),background-color .3s,opacity .3s;transform:translate(-50%,-50%)}
+#cursor-dot{width:5px;height:5px;background:var(--cream);transform:translate(-50%,-50%)}
+#cursor.grow{width:64px;height:64px;background:rgba(242,237,228,.1)}
+
+/* ============ NAV ============ */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:900;
+  padding:22px clamp(20px,4vw,56px);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:padding .4s var(--ease),background-color .4s var(--ease),backdrop-filter .4s;
+  mix-blend-mode:difference;
+}
+header.scrolled{padding:14px clamp(20px,4vw,56px);mix-blend-mode:normal;background:rgba(12,12,13,.72);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line-dark)}
+header.scrolled.on-cream{background:rgba(242,237,228,.78);border-bottom:1px solid var(--line-light)}
+.brand{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.2vw,26px);letter-spacing:.42em;color:var(--cream);padding-left:.42em}
+header.scrolled.on-cream .brand,header.scrolled.on-cream nav a,header.scrolled.on-cream .nav-cta{color:var(--ink)}
+nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,38px)}
+nav a{font-family:var(--grotesk);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);position:relative;padding:4px 0;opacity:.85;transition:opacity .3s}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .4s var(--ease)}
+nav a:hover{opacity:1}
+nav a:hover::after{width:100%}
+.nav-cta{border:1px solid var(--cream);padding:9px 20px;border-radius:30px;font-family:var(--grotesk);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background-color .35s,color .35s}
+.nav-cta:hover{background:var(--cream);color:var(--ink)}
+header.scrolled.on-cream .nav-cta{border-color:var(--ink)}
+header.scrolled.on-cream .nav-cta:hover{background:var(--ink);color:var(--cream)}
+.burger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none;padding:6px;z-index:950}
+.burger span{display:block;width:28px;height:2px;background:var(--cream);transition:transform .4s var(--ease),opacity .3s}
+header.scrolled.on-cream .burger span{background:var(--ink)}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+#mobile-menu{
+  position:fixed;inset:0;z-index:920;background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transform:translateY(-100%);transition:transform .6s var(--ease);
+}
+#mobile-menu.open{transform:translateY(0)}
+#mobile-menu a{font-family:var(--serif);font-size:clamp(28px,8vw,52px);color:var(--cream);font-weight:400;letter-spacing:.02em;padding:6px 0;opacity:.9}
+#mobile-menu a:hover{color:var(--oxblood-bright)}
+
+/* ============ HELPERS ============ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.depth{will-change:transform;backface-visibility:hidden}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal-in{opacity:1;transform:none}
+.r-d1{transition-delay:.1s}.r-d2{transition-delay:.2s}.r-d3{transition-delay:.3s}.r-d4{transition-delay:.4s}
+.eyebrow{font-family:var(--grotesk);font-size:12px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--oxblood-bright);display:inline-flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--oxblood-bright)}
+.on-cream-sec .eyebrow{color:var(--oxblood)}
+.h-display{font-family:var(--serif);font-weight:400;line-height:.96;letter-spacing:-.01em}
+section{position:relative;z-index:1}
+
+/* ============ HERO ============ */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:140px clamp(20px,4vw,56px) 80px}
+.hero-imgwrap{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-img{position:absolute;inset:-8% -4%;width:108%;height:116%;object-fit:cover;opacity:0;transition:opacity 1.6s var(--ease);filter:grayscale(18%) contrast(1.05) brightness(.62);transform:scale(1.0);will-change:transform,opacity}
+.hero-img.is-shown{opacity:1}
+.hero-img.kb{animation:kenburns 14s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.0)}to{transform:scale(1.06)}}
+.hero-imgwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,.55) 0%,rgba(12,12,13,.2) 40%,rgba(12,12,13,.85) 100%);z-index:1}
+.hero-fallback{position:absolute;inset:0;background:linear-gradient(135deg,#1a1416,#0c0c0d 60%,#241218);z-index:-1}
+.hero-content{position:relative;z-index:3;max-width:1200px;margin:0 auto;width:100%}
+.hero-kicker{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(20px,4vh,46px);flex-wrap:wrap;gap:18px}
+.hero-kicker .eyebrow{color:var(--cream);opacity:.92}
+.hero-kicker .eyebrow::before{background:var(--cream)}
+.hero-season{font-family:var(--grotesk);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+#hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(74px,18vw,260px);line-height:.84;letter-spacing:-.02em;color:var(--cream);text-transform:uppercase}
+#hero h1 em{font-style:italic;font-weight:400;display:inline-block}
+.hero-sub{display:flex;justify-content:space-between;align-items:flex-start;margin-top:clamp(24px,4vh,52px);gap:40px;flex-wrap:wrap}
+.hero-sub p{max-width:430px;font-size:clamp(15px,1.4vw,18px);color:var(--cream);opacity:.84;font-weight:300}
+.hero-collection{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,26px);color:var(--cream);white-space:nowrap}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--grotesk);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.scroll-hint .bar{width:1px;height:54px;background:linear-gradient(var(--cream),transparent);animation:scrolldown 2.4s var(--ease) infinite}
+@keyframes scrolldown{0%{transform:scaleY(0);transform-origin:top}40%{transform:scaleY(1);transform-origin:top}60%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ STATEMENT ============ */
+.statement{padding:clamp(110px,16vh,200px) 0;text-align:center}
+.statement .big{font-family:var(--serif);font-weight:300;font-size:clamp(30px,5.2vw,76px);line-height:1.08;letter-spacing:-.01em;max-width:18ch;margin:0 auto}
+.statement .big em{font-style:italic;color:var(--oxblood-bright)}
+.on-cream-sec .statement .big em{color:var(--oxblood)}
+.statement .meta{margin-top:48px;display:flex;justify-content:center;gap:clamp(24px,6vw,90px);flex-wrap:wrap;font-family:var(--grotesk);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.statement .meta b{display:block;font-family:var(--serif);font-size:30px;letter-spacing:0;color:var(--fg);margin-bottom:6px;font-weight:500;text-transform:none}
+
+/* ============ HORIZONTALE LOOKBOOK-GALERIE ============ */
+.h-gallery{padding:clamp(70px,10vh,120px) 0;overflow:hidden}
+.h-gallery .head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 clamp(20px,4vw,56px);margin-bottom:clamp(36px,6vh,66px);gap:24px;flex-wrap:wrap}
+.h-gallery h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6vw,86px);line-height:.96}
+.h-gallery .head p{max-width:320px;color:var(--muted);font-size:15px;font-weight:300}
+.h-track-vp{overflow:hidden}
+.h-track{display:flex;gap:clamp(20px,2.6vw,40px);padding:0 clamp(20px,4vw,56px);will-change:transform}
+.h-card{flex:0 0 auto;width:clamp(280px,34vw,460px)}
+.h-card .frame{position:relative;overflow:hidden;aspect-ratio:3/4;background:linear-gradient(135deg,#1a1416,#0c0c0d)}
+.h-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter 1.2s var(--ease);filter:grayscale(12%) contrast(1.04)}
+.h-card:hover img{transform:scale(1.05);filter:grayscale(0%) contrast(1.08)}
+.h-card .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-bottom:14px;border-bottom:1px solid var(--line-dark)}
+.on-cream-sec .h-card .cap{border-color:var(--line-light)}
+.h-card .cap .t{font-family:var(--serif);font-style:italic;font-size:19px}
+.h-card .cap .n{font-family:var(--grotesk);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.h-card .look-no{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--grotesk);font-size:11px;letter-spacing:.2em;color:var(--cream);background:rgba(12,12,13,.55);padding:5px 11px;backdrop-filter:blur(6px)}
+
+/* ============ EDITORIAL / KAMPAGNE ============ */
+.editorial{padding:clamp(90px,14vh,170px) 0}
+.editorial .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,70px);align-items:center}
+.editorial .grid.flip{direction:rtl}
+.editorial .grid.flip>*{direction:ltr}
+.ed-img{position:relative;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,#1a1416,#0c0c0d)}
+.ed-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(10%) contrast(1.05);transition:transform 1.4s var(--ease)}
+.ed-img:hover img{transform:scale(1.04)}
+.ed-img .tag{position:absolute;bottom:18px;left:18px;font-family:var(--grotesk);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);background:rgba(12,12,13,.5);padding:7px 14px;backdrop-filter:blur(6px)}
+.ed-text h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5vw,68px);line-height:1.0;margin:22px 0 28px}
+.ed-text h2 em{font-style:italic;color:var(--oxblood-bright)}
+.on-cream-sec .ed-text h2 em{color:var(--oxblood)}
+.ed-text p{color:var(--muted);font-size:clamp(15px,1.4vw,17px);margin-bottom:20px;font-weight:300;max-width:48ch}
+.ed-text .line{margin-top:34px;padding-top:30px;border-top:1px solid var(--line-dark);display:flex;gap:44px;flex-wrap:wrap}
+.on-cream-sec .ed-text .line{border-color:var(--line-light)}
+.ed-text .line div{font-family:var(--grotesk);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ed-text .line b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:0;color:var(--fg);text-transform:none;margin-bottom:4px;font-weight:500}
+
+/* ============ MATERIALIEN / HANDWERK ============ */
+.craft{padding:clamp(90px,14vh,170px) 0}
+.craft .top{max-width:760px;margin-bottom:clamp(50px,8vh,90px)}
+.craft h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,84px);line-height:.98;margin:22px 0 26px}
+.craft .top p{color:var(--muted);font-size:clamp(16px,1.5vw,19px);font-weight:300}
+.craft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+.craft-card{position:relative}
+.craft-card .ph{position:relative;overflow:hidden;aspect-ratio:1/1;background:linear-gradient(135deg,#1a1416,#0c0c0d);margin-bottom:22px}
+.craft-card .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(20%) contrast(1.05);transition:transform 1.2s var(--ease)}
+.craft-card:hover .ph img{transform:scale(1.06)}
+.craft-card .no{font-family:var(--grotesk);font-size:12px;letter-spacing:.2em;color:var(--oxblood-bright);margin-bottom:10px}
+.on-cream-sec .craft-card .no{color:var(--oxblood)}
+.craft-card h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,30px);margin-bottom:12px;line-height:1.05}
+.craft-card p{color:var(--muted);font-size:15px;font-weight:300}
+
+/* ============ ATELIERS ============ */
+.atelier{padding:clamp(90px,14vh,170px) 0}
+.atelier .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(46px,7vh,80px);gap:30px;flex-wrap:wrap}
+.atelier h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6vw,84px);line-height:.96}
+.atelier .head p{max-width:340px;color:var(--muted);font-weight:300;font-size:15px}
+.atelier-row{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,3vw,44px);margin-bottom:clamp(20px,3vw,44px)}
+.atelier-feat{position:relative;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#1a1416,#0c0c0d)}
+.atelier-feat img{width:100%;height:100%;object-fit:cover;filter:grayscale(15%) contrast(1.05);transition:transform 1.4s var(--ease)}
+.atelier-feat:hover img{transform:scale(1.04)}
+.atelier-feat .label{position:absolute;left:24px;bottom:24px;z-index:2}
+.atelier-feat .label .city{font-family:var(--serif);font-size:clamp(26px,3vw,42px);color:var(--cream);font-weight:400;line-height:1}
+.atelier-feat .label .role{font-family:var(--grotesk);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.atelier-feat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,12,13,.75));z-index:1}
+.atelier-side{display:flex;flex-direction:column;justify-content:center;gap:26px}
+.atelier-side .it{padding-bottom:24px;border-bottom:1px solid var(--line-dark)}
+.on-cream-sec .atelier-side .it{border-color:var(--line-light)}
+.atelier-side .it:last-child{border-bottom:none}
+.atelier-side .it h4{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);font-weight:500;margin-bottom:8px}
+.atelier-side .it p{color:var(--muted);font-size:14px;font-weight:300}
+
+/* ============ MASONRY LOOKBOOK GRID ============ */
+.lookgrid{padding:clamp(90px,14vh,170px) 0}
+.lookgrid .head{margin-bottom:clamp(46px,7vh,80px);max-width:680px}
+.lookgrid h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,84px);line-height:.98;margin:20px 0 22px}
+.lookgrid .head p{color:var(--muted);font-weight:300;font-size:16px}
+.masonry{column-count:3;column-gap:clamp(16px,2.4vw,32px)}
+.m-item{break-inside:avoid;margin-bottom:clamp(16px,2.4vw,32px);position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1416,#0c0c0d)}
+.m-item img{width:100%;height:auto;object-fit:cover;filter:grayscale(14%) contrast(1.04);transition:transform 1.2s var(--ease),filter 1.2s var(--ease);display:block}
+.m-item:hover img{transform:scale(1.05);filter:grayscale(0%)}
+.m-item .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;opacity:0;transition:opacity .5s var(--ease);background:linear-gradient(transparent,rgba(12,12,13,.8))}
+.m-item:hover .ov{opacity:1}
+.m-item .ov .t{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--cream)}
+.m-item .ov .n{font-family:var(--grotesk);font-size:11px;letter-spacing:.18em;color:var(--muted);margin-top:6px}
+
+/* ============ PRESSE ============ */
+.press{padding:clamp(90px,14vh,170px) 0}
+.press .head{text-align:center;margin-bottom:clamp(46px,7vh,80px)}
+.press h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6vw,78px);margin:18px 0;line-height:1}
+.press-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px)}
+.press-card{padding:clamp(34px,4vw,52px);border:1px solid var(--line-dark);transition:background-color .5s,border-color .5s}
+.on-cream-sec .press-card{border-color:var(--line-light)}
+.press-card:hover{background:rgba(125,34,48,.06)}
+.press-card .quote{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(20px,2.4vw,30px);line-height:1.32;margin-bottom:30px}
+.press-card .src{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid var(--line-dark)}
+.on-cream-sec .press-card .src{border-color:var(--line-light)}
+.press-card .src .mag{font-family:var(--grotesk);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+.press-card .src .iss{font-family:var(--grotesk);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.press-logos{margin-top:clamp(46px,6vh,72px);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(30px,6vw,80px);opacity:.6}
+.press-logos span{font-family:var(--serif);font-size:clamp(18px,2.4vw,28px);letter-spacing:.06em;font-weight:500}
+
+/* ============ STORES ============ */
+.stores{padding:clamp(90px,14vh,170px) 0}
+.stores .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(46px,7vh,80px);gap:30px;flex-wrap:wrap}
+.stores h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6vw,84px);line-height:.96}
+.stores .head p{max-width:330px;color:var(--muted);font-weight:300;font-size:15px}
+.store-list{border-top:1px solid var(--line-dark)}
+.on-cream-sec .store-list{border-color:var(--line-light)}
+.store{display:grid;grid-template-columns:.5fr 1.4fr 1.4fr .8fr;gap:24px;align-items:center;padding:clamp(22px,3vw,34px) 0;border-bottom:1px solid var(--line-dark);transition:padding-left .5s var(--ease),color .4s;position:relative}
+.on-cream-sec .store{border-color:var(--line-light)}
+.store::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--oxblood-bright);transition:width .5s var(--ease);opacity:.08}
+.store:hover::before{width:100%}
+.store:hover{padding-left:clamp(14px,2vw,28px)}
+.store .idx{font-family:var(--grotesk);font-size:12px;color:var(--muted)}
+.store .city{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);font-weight:400}
+.store .addr{color:var(--muted);font-size:14px;font-weight:300}
+.store .type{font-family:var(--grotesk);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:right;color:var(--oxblood-bright)}
+.on-cream-sec .store .type{color:var(--oxblood)}
+
+/* ============ NEWSLETTER / ANFRAGE ============ */
+.contact{padding:clamp(100px,15vh,190px) 0}
+.contact-inner{max-width:920px;margin:0 auto;text-align:center}
+.contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,7vw,108px);line-height:.94;margin:24px 0 26px;letter-spacing:-.01em}
+.contact h2 em{font-style:italic;color:var(--oxblood-bright)}
+.on-cream-sec .contact h2 em{color:var(--oxblood)}
+.contact p.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:54ch;margin:0 auto 46px;font-weight:300}
+.cform{display:flex;gap:14px;max-width:560px;margin:0 auto 18px;flex-wrap:wrap}
+.cform input{flex:1;min-width:220px;background:transparent;border:none;border-bottom:1px solid var(--line-dark);color:var(--fg);padding:16px 4px;font-family:var(--body);font-size:16px;outline:none;transition:border-color .4s}
+.on-cream-sec .cform input{border-color:var(--line-light)}
+.cform input::placeholder{color:var(--muted)}
+.cform input:focus{border-color:var(--oxblood-bright)}
+.cform button{background:var(--oxblood);color:var(--cream);border:none;padding:16px 38px;font-family:var(--grotesk);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background-color .4s,transform .3s}
+.cform button:hover{background:var(--oxblood-bright);transform:translateY(-2px)}
+.contact .small{font-family:var(--grotesk);font-size:11px;letter-spacing:.1em;color:var(--muted);margin-top:10px}
+.contact .channels{margin-top:clamp(50px,7vh,80px);display:flex;justify-content:center;gap:clamp(30px,6vw,80px);flex-wrap:wrap;padding-top:clamp(40px,5vh,60px);border-top:1px solid var(--line-dark)}
+.on-cream-sec .contact .channels{border-color:var(--line-light)}
+.contact .channels div .k{font-family:var(--grotesk);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.contact .channels div .v{font-family:var(--serif);font-size:clamp(17px,2vw,22px)}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:var(--cream);padding:clamp(70px,10vh,120px) 0 40px;border-top:1px solid var(--line-dark);position:relative;z-index:2}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(30px,5vw,70px);padding-bottom:clamp(50px,7vh,80px);border-bottom:1px solid var(--line-dark)}
+.foot-brand .lg{font-family:var(--serif);font-size:clamp(40px,7vw,90px);font-weight:300;letter-spacing:.16em;line-height:1}
+.foot-brand p{color:var(--muted);max-width:40ch;margin-top:20px;font-weight:300;font-size:15px}
+.foot-col h5{font-family:var(--grotesk);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.foot-col a{display:block;color:var(--cream);opacity:.82;margin-bottom:13px;font-size:15px;transition:opacity .3s,transform .3s}
+.foot-col a:hover{opacity:1;transform:translateX(5px)}
+.foot-bottom{padding-top:36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.pagecraft-credit{display:flex;align-items:center;gap:12px}
+.pagecraft-credit svg{flex-shrink:0}
+.pagecraft-credit .pc{font-family:var(--grotesk);font-weight:700;letter-spacing:.04em;font-size:15px}
+.pagecraft-credit .by{font-size:12px;color:var(--muted);margin-top:2px}
+.foot-bottom .right{text-align:right;font-size:12px;color:var(--muted)}
+.foot-bottom .right a{color:var(--oxblood-bright)}
+.disclaimer{margin-top:30px;padding-top:24px;border-top:1px solid var(--line-dark);font-size:11.5px;color:var(--muted);line-height:1.6;max-width:90ch}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--grotesk);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);margin-bottom:30px;opacity:.8;transition:opacity .3s,gap .3s}
+.back-link:hover{opacity:1;gap:14px}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .craft-grid{grid-template-columns:1fr 1fr}
+  .masonry{column-count:2}
+  .press-grid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  nav{display:none}
+  .burger{display:flex}
+  .editorial .grid,.editorial .grid.flip{grid-template-columns:1fr;direction:ltr;gap:30px}
+  .atelier-row{grid-template-columns:1fr}
+  .store{grid-template-columns:.4fr 1.6fr;gap:8px 18px}
+  .store .addr,.store .type{grid-column:2}
+  .store .type{text-align:left}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+  /* Horizontale Galerie -> normales scroll-snap */
+  .h-track-vp{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .h-track{transform:none!important}
+  .h-card{scroll-snap-align:start;width:78vw}
+}
+@media (max-width:620px){
+  .craft-grid{grid-template-columns:1fr}
+  .masonry{column-count:1}
+  .store{grid-template-columns:1fr}
+  .store .idx{display:none}
+  .store .addr,.store .type{grid-column:1}
+  .foot-top{grid-template-columns:1fr}
+  .statement .meta{gap:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .depth{transform:none!important}
+  .h-track{transform:none!important}
+  .hero-img.is-shown{opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="stage-bg"></div>
+<div id="stage-grain"></div>
+<div id="progress"></div>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<!-- ============ NAV ============ -->
+<header id="header">
+  <a href="#hero" class="brand">VESPER</a>
+  <nav>
+    <a href="#kollektion">Kollektion</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#handwerk">Handwerk</a>
+    <a href="#ateliers">Ateliers</a>
+    <a href="#presse">Presse</a>
+    <a href="#stores">Stores</a>
+    <a href="#anfrage" class="nav-cta">Anfrage</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+</header>
+
+<div id="mobile-menu">
+  <a href="#kollektion">Kollektion</a>
+  <a href="#lookbook">Lookbook</a>
+  <a href="#handwerk">Handwerk</a>
+  <a href="#ateliers">Ateliers</a>
+  <a href="#presse">Presse</a>
+  <a href="#stores">Stores</a>
+  <a href="#anfrage">Anfrage</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero" data-bg="ink">
+  <div class="hero-imgwrap">
+    <div class="hero-fallback"></div>
+    <img class="hero-img" data-src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=80" alt="Editorial Mode-Lookbook" loading="eager" decoding="async" onerror="this.style.opacity=0">
+    <img class="hero-img" data-src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=80" alt="Runway-Silhouette in Schwarz" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+    <img class="hero-img" data-src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=1800&q=80" alt="Mode-Porträt cinematisch" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+  </div>
+  <div class="hero-content">
+    <div class="hero-kicker depth" data-depth="0.06">
+      <span class="eyebrow">Modehaus seit MCMXCVII</span>
+      <span class="hero-season">N°IV — Herbst / Winter</span>
+    </div>
+    <h1 class="depth" data-depth="0.12">VES<em>per</em></h1>
+    <div class="hero-sub depth" data-depth="0.04">
+      <p>Eine Studie über Schatten und Stoff. Kollektion N°IV bewegt sich zwischen strenger Architektur und der Weichheit handgewählter Materialien — getragen vom Licht der späten Stunde.</p>
+      <span class="hero-collection">„Kollektion N°IV — Die blaue Stunde"</span>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="bar"></span><span>Scrollen</span></div>
+</section>
+
+<!-- ============ STATEMENT (KOLLEKTION) ============ -->
+<section id="kollektion" class="statement" data-bg="cream">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="justify-content:center;margin-bottom:34px">Das Statement</p>
+    <h2 class="big reveal r-d1 depth" data-depth="0.05">Mode ist die <em>Sprache</em>, in der Stille am lautesten spricht.</h2>
+    <div class="meta reveal r-d2">
+      <div><b>42</b>Looks in N°IV</div>
+      <div><b>9</b>Handwerks&shy;ateliers</div>
+      <div><b>1997</b>gegründet</div>
+      <div><b>∞</b>Stunden am Schnitt</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KOLLEKTIONS-STATEMENT (EDITORIAL) ============ -->
+<section class="editorial" data-bg="cream">
+  <div class="wrap">
+    <div class="grid">
+      <div class="ed-img depth reveal" data-depth="0.07">
+        <img data-src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1800&q=80" alt="Editorial Kampagnenbild" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <span class="tag">Kampagne N°IV · Tafel 01</span>
+      </div>
+      <div class="ed-text reveal r-d1">
+        <span class="eyebrow">Das Kollektions-Statement</span>
+        <h2>Zwischen Strenge und <em>Auflösung</em></h2>
+        <p>N°IV beginnt dort, wo der Tag endet. Tiefes Schwarz trifft auf gebrochenes Creme, scharfe Schultern lösen sich in fließende Volumen auf. Jedes Stück trägt einen inneren Widerspruch — und genau darin liegt seine Eleganz.</p>
+        <p>Wir haben für diese Kollektion eine Palette gewählt, die das Licht der Dämmerung einfängt: nachtblaue Wolle, Oxblood-Seide, rohe Leinen. Materialien, die altern dürfen und dabei schöner werden.</p>
+        <div class="line">
+          <div><b>Saison</b>Herbst / Winter</div>
+          <div><b>Palette</b>Ink · Creme · Oxblood</div>
+          <div><b>Linie</b>Atelier-Konfektion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HORIZONTALE LOOKBOOK-GALERIE ============ -->
+<section id="lookbook" class="h-gallery" data-bg="ink">
+  <div class="head reveal">
+    <h2 class="depth" data-depth="0.04">Das Lookbook</h2>
+    <p>Zweiundvierzig Looks, eine Erzählung. Bewegen Sie sich durch die Strecke — von der ersten Silhouette bis zum letzten Schimmer.</p>
+  </div>
+  <div class="h-track-vp">
+    <div class="h-track" id="hTrack">
+      <article class="h-card">
+        <div class="frame"><span class="look-no">Look 01</span><img data-src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" alt="Look 01" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="cap"><span class="t">Mantel „Penumbra"</span><span class="n">N°IV · 01</span></div>
+      </article>
+      <article class="h-card">
+        <div class="frame"><span class="look-no">Look 07</span><img data-src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80" alt="Look 07" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="cap"><span class="t">Kleid „Crépuscule"</span><span class="n">N°IV · 07</span></div>
+      </article>
+      <article class="h-card">
+        <div class="frame"><span class="look-no">Look 12</span><img data-src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80" alt="Look 12" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="cap"><span class="t">Anzug „Nocturne"</span><span class="n">N°IV · 12</span></div>
+      </article>
+      <article class="h-card">
+        <div class="frame"><span class="look-no">Look 18</span><img data-src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80" alt="Look 18" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="cap"><span class="t">Cape „Oxblood"</span><span class="n">N°IV · 18</span></div>
+      </article>
+      <article class="h-card">
+        <div class="frame"><span class="look-no">Look 24</span><img data-src="https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=1200&q=80" alt="Look 24" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="cap"><span class="t">Bluse „Vesper"</span><span class="n">N°IV · 24</span></div>
+      </article>
+      <article class="h-card">
+        <div class="frame"><span class="look-no">Look 31</span><img data-src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=1200&q=80" alt="Look 31" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="cap"><span class="t">Robe „Silentium"</span><span class="n">N°IV · 31</span></div>
+      </article>
+      <article class="h-card">
+        <div class="frame"><span class="look-no">Look 38</span><img data-src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80" alt="Look 38" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="cap"><span class="t">Trench „Aurore"</span><span class="n">N°IV · 38</span></div>
+      </article>
+      <article class="h-card">
+        <div class="frame"><span class="look-no">Look 42</span><img data-src="https://images.unsplash.com/photo-1485231183945-fffde7cc051e?auto=format&fit=crop&w=1200&q=80" alt="Look 42" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="cap"><span class="t">Finale „L'Heure"</span><span class="n">N°IV · 42</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KAMPAGNE / EDITORIAL-STRECKE ============ -->
+<section class="editorial" data-bg="ink">
+  <div class="wrap">
+    <div class="grid flip">
+      <div class="ed-img depth reveal" data-depth="0.07">
+        <img data-src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1800&q=80" alt="Kampagnenstrecke Editorial" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <span class="tag">Editorial · Die blaue Stunde</span>
+      </div>
+      <div class="ed-text reveal r-d1">
+        <span class="eyebrow">Die Kampagne</span>
+        <h2>Aufgenommen im <em>letzten Licht</em></h2>
+        <p>Die Kampagnenstrecke zu N°IV entstand an drei aufeinanderfolgenden Abenden, jeweils in den vierzig Minuten der Dämmerung. Kein künstliches Licht, keine Korrektur — nur Stoff, Haut und die fallende Sonne.</p>
+        <p>Fotografie und Styling folgten einem einzigen Grundsatz: Nichts inszenieren, was sich nicht von selbst zeigt. Die Modelle bewegen sich frei, der Wind gehört zur Choreografie.</p>
+        <div class="line">
+          <div><b>Drei Abende</b>Outdoor, ohne Kunstlicht</div>
+          <div><b>Analog</b>Mittelformat-Film</div>
+          <div><b>Ort</b>Küstenlinie (fiktiv)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATERIALIEN & HANDWERK ============ -->
+<section id="handwerk" class="craft" data-bg="cream">
+  <div class="wrap">
+    <div class="top reveal">
+      <span class="eyebrow">Materialien &amp; Handwerk</span>
+      <h2 class="depth" data-depth="0.04">Die Sprache des Materials</h2>
+      <p>Wir verarbeiten ausschließlich Stoffe, deren Herkunft wir kennen. Jede Faser ist gewählt, nicht gefunden — und jedes Stück darf die Spuren seiner Entstehung tragen.</p>
+    </div>
+    <div class="craft-grid">
+      <article class="craft-card reveal">
+        <div class="ph depth" data-depth="0.05"><img data-src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80" alt="Wolle Detail" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="no">N°01 — Faser</div>
+        <h3>Nachtblaue Wolle</h3>
+        <p>Schwere Kammgarn-Wolle, dreifach gewalkt, mit einem Fall, der erst nach Stunden des Tragens seine endgültige Form findet.</p>
+      </article>
+      <article class="craft-card reveal r-d1">
+        <div class="ph depth" data-depth="0.05"><img data-src="https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?auto=format&fit=crop&w=1000&q=80" alt="Seide Detail" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="no">N°02 — Glanz</div>
+        <h3>Oxblood-Seide</h3>
+        <p>Pflanzlich gefärbte Seide in tiefem Oxblood. Der Ton verändert sich mit dem Einfallswinkel des Lichts — von Burgund bis fast Schwarz.</p>
+      </article>
+      <article class="craft-card reveal r-d2">
+        <div class="ph depth" data-depth="0.05"><img data-src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1000&q=80" alt="Leinen Detail" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="no">N°03 — Struktur</div>
+        <h3>Rohes Leinen</h3>
+        <p>Ungebleichtes Leinen mit sichtbarer Webung. Es knittert bewusst — eine Erinnerung daran, dass Kleidung gelebt werden soll.</p>
+      </article>
+      <article class="craft-card reveal">
+        <div class="ph depth" data-depth="0.05"><img data-src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1000&q=80" alt="Naht Detail" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="no">N°04 — Naht</div>
+        <h3>Handgesetzte Säume</h3>
+        <p>Innensäume werden von Hand gesetzt — eine Technik, die acht Stunden pro Mantel fordert und dem Stoff seine Ruhe gibt.</p>
+      </article>
+      <article class="craft-card reveal r-d1">
+        <div class="ph depth" data-depth="0.05"><img data-src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=80" alt="Knopf Detail" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="no">N°05 — Detail</div>
+        <h3>Hornknöpfe</h3>
+        <p>Jeder Knopf wird einzeln geschliffen und poliert. Kein Stück gleicht dem anderen — Unregelmäßigkeit als Signatur.</p>
+      </article>
+      <article class="craft-card reveal r-d2">
+        <div class="ph depth" data-depth="0.05"><img data-src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1000&q=80" alt="Stoffrolle Detail" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>
+        <div class="no">N°06 — Farbe</div>
+        <h3>Natürliche Färbung</h3>
+        <p>Wir färben in kleinen Bädern mit pflanzlichen Pigmenten. Charge für Charge — minimale Abweichungen sind Teil des Charakters.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATELIERS ============ -->
+<section id="ateliers" class="atelier" data-bg="cream">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="depth" data-depth="0.04">Unsere Ateliers</h2>
+      <p>Drei Werkstätten, eine Handschrift. Jedes Atelier verantwortet einen Teil der Kollektion — vom Schnitt bis zur letzten Naht.</p>
+    </div>
+    <div class="atelier-row reveal">
+      <div class="atelier-feat depth" data-depth="0.05">
+        <img data-src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1800&q=80" alt="Hauptatelier" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <div class="label"><div class="city">Atelier Nord</div><div class="role">Schnitt &amp; Konstruktion</div></div>
+      </div>
+      <div class="atelier-side">
+        <div class="it"><h4>Die Schnittwerkstatt</h4><p>Hier entstehen die Grundformen. Jeder Schnitt wird zunächst als Toile aus rohem Baumwollnessel gefertigt und am Körper geprüft, bevor der erste Stoff zugeschnitten wird.</p></div>
+        <div class="it"><h4>Die Näherei</h4><p>Acht Hände, die seit Jahren zusammenarbeiten. Geschwindigkeit ist hier kein Wert — Präzision ist der einzige Maßstab.</p></div>
+        <div class="it"><h4>Die Färberei</h4><p>Kleine Bäder, natürliche Pigmente, langsame Prozesse. Farbe entsteht bei uns über Stunden, nicht über Minuten.</p></div>
+      </div>
+    </div>
+    <div class="atelier-row reveal r-d1">
+      <div class="atelier-feat depth" data-depth="0.05" style="order:2">
+        <img data-src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=1800&q=80" alt="Atelier Süd" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <div class="label"><div class="city">Atelier Süd</div><div class="role">Veredelung &amp; Finish</div></div>
+      </div>
+      <div class="atelier-side" style="order:1">
+        <div class="it"><h4>Die Bügelei</h4><p>Form entsteht nicht nur durch Schnitt, sondern durch Wärme und Geduld. Jedes Revers wird von Hand in Form gebracht.</p></div>
+        <div class="it"><h4>Die Endkontrolle</h4><p>Bevor ein Stück das Haus verlässt, durchläuft es eine letzte Prüfung an einundzwanzig Punkten. Erst dann trägt es das VESPER-Etikett.</p></div>
+        <div class="it"><h4>Die Reparatur</h4><p>Wir reparieren, was wir gefertigt haben — ein Leben lang. Mode soll bleiben dürfen, nicht ersetzt werden.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MASONRY LOOKBOOK GRID ============ -->
+<section class="lookgrid" data-bg="ink">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Das Archiv</span>
+      <h2 class="depth" data-depth="0.04">Lookbook-Galerie</h2>
+      <p>Eine Auswahl aus N°IV und vorangegangenen Kollektionen — als fortlaufende Erzählung des Hauses.</p>
+    </div>
+    <div class="masonry">
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80" alt="Look A" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„Crépuscule"</span><span class="n">N°IV · 07</span></div></div>
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&w=900&q=80" alt="Look B" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„Silentium"</span><span class="n">N°IV · 31</span></div></div>
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=900&q=80" alt="Look C" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„Penumbra"</span><span class="n">N°IV · 01</span></div></div>
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=900&q=80" alt="Look D" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„Nocturne"</span><span class="n">N°IV · 12</span></div></div>
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=80" alt="Look E" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„Aurore"</span><span class="n">N°IV · 38</span></div></div>
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1475180098004-ca77a66827be?auto=format&fit=crop&w=900&q=80" alt="Look F" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„Oxblood"</span><span class="n">N°IV · 18</span></div></div>
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=80" alt="Look G" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„Vesper"</span><span class="n">N°IV · 24</span></div></div>
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80" alt="Look H" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„L'Heure"</span><span class="n">N°IV · 42</span></div></div>
+      <div class="m-item reveal"><img data-src="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?auto=format&fit=crop&w=900&q=80" alt="Look I" loading="lazy" decoding="async" onerror="this.style.opacity=0"><div class="ov"><span class="t">„Ombre"</span><span class="n">N°III · 19</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESSE ============ -->
+<section id="presse" class="press" data-bg="cream">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" style="justify-content:center">Presse &amp; Stimmen</span>
+      <h2 class="depth" data-depth="0.03">Was über VESPER geschrieben wird</h2>
+    </div>
+    <div class="press-grid">
+      <article class="press-card reveal"><p class="quote">„VESPER beweist, dass Zurückhaltung die radikalste Form von Luxus ist. N°IV ist eine der durchdachtesten Kollektionen der Saison."</p><div class="src"><span class="mag">Atlas Mode</span><span class="iss">Ausgabe 214</span></div></article>
+      <article class="press-card reveal r-d1"><p class="quote">„Selten verschmelzen Handwerk und Haltung so vollständig. Hier wird nicht für den Moment, sondern für die Dauer entworfen."</p><div class="src"><span class="mag">Revue Noir</span><span class="iss">Herbst-Edition</span></div></article>
+      <article class="press-card reveal"><p class="quote">„Die blaue Stunde als Kollektion gedacht — und vollständig eingelöst. VESPER versteht Licht wie kaum ein anderes Haus."</p><div class="src"><span class="mag">Tableau</span><span class="iss">N° 88</span></div></article>
+      <article class="press-card reveal r-d1"><p class="quote">„Oxblood-Seide, die das Licht trinkt; Wolle, die fällt wie Stille. Diese Kollektion liest sich wie ein Gedicht."</p><div class="src"><span class="mag">Maison Quarterly</span><span class="iss">Vol. 12</span></div></article>
+    </div>
+    <div class="press-logos reveal r-d2">
+      <span>Atlas Mode</span><span>Revue Noir</span><span>Tableau</span><span>Maison Quarterly</span><span>Édition Grise</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORES ============ -->
+<section id="stores" class="stores" data-bg="ink">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="depth" data-depth="0.04">Boutiquen &amp; Stores</h2>
+      <p>VESPER ist in ausgewählten Häusern erhältlich. Jede Boutique ist nach den Prinzipien der Kollektion gestaltet.</p>
+    </div>
+    <div class="store-list">
+      <div class="store reveal"><span class="idx">01</span><span class="city">Musterstadt</span><span class="addr">Beispielstraße 1, 10000 Musterstadt</span><span class="type">Flagship</span></div>
+      <div class="store reveal"><span class="idx">02</span><span class="city">Beispielheim</span><span class="addr">Demoallee 24, 20000 Beispielheim</span><span class="type">Boutique</span></div>
+      <div class="store reveal"><span class="idx">03</span><span class="city">Platzhausen</span><span class="addr">Vorlagenring 7, 30000 Platzhausen</span><span class="type">Showroom</span></div>
+      <div class="store reveal"><span class="idx">04</span><span class="city">Mustertal</span><span class="addr">Konzeptweg 12, 40000 Mustertal</span><span class="type">Boutique</span></div>
+      <div class="store reveal"><span class="idx">05</span><span class="city">Beispielfurt</span><span class="addr">Atelierplatz 3, 50000 Beispielfurt</span><span class="type">Concept Store</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER / ANFRAGE ============ -->
+<section id="anfrage" class="contact" data-bg="cream">
+  <div class="wrap">
+    <div class="contact-inner">
+      <span class="eyebrow" style="justify-content:center">Newsletter &amp; Anfrage</span>
+      <h2 class="depth reveal" data-depth="0.03">Bleiben Sie <em>nah</em> am Haus.</h2>
+      <p class="lead reveal r-d1">Erhalten Sie Einblicke in kommende Kollektionen, private Atelier-Termine und stille Verkaufstage — lange bevor sie öffentlich werden.</p>
+      <form class="cform reveal r-d2" onsubmit="event.preventDefault();this.querySelector('button').textContent='Notiert ·';">
+        <input type="email" placeholder="Ihre E-Mail-Adresse" aria-label="E-Mail" required>
+        <button type="submit">Eintragen</button>
+      </form>
+      <p class="small reveal r-d2">Kein Spam. Nur, was zählt. Jederzeit kündbar.</p>
+      <div class="channels reveal r-d3">
+        <div><div class="k">Atelier-Anfragen</div><div class="v">atelier@vesper.demo</div></div>
+        <div><div class="k">Presse</div><div class="v">presse@vesper.demo</div></div>
+        <div><div class="k">Telefon</div><div class="v">000 / 000 00 00</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer data-bg="ink">
+  <div class="wrap">
+    <a href="../portfolio.html" class="back-link">← Alle Referenzen</a>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="lg">VESPER</div>
+        <p>Modehaus für editoriale Konfektion. Gegründet aus der Überzeugung, dass Kleidung bleiben darf — und schöner wird mit der Zeit.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Haus</h5>
+        <a href="#kollektion">Kollektion N°IV</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#handwerk">Handwerk</a>
+        <a href="#ateliers">Ateliers</a>
+      </div>
+      <div class="foot-col">
+        <h5>Kontakt</h5>
+        <a href="#stores">Stores</a>
+        <a href="#presse">Presse</a>
+        <a href="#anfrage">Newsletter</a>
+        <a href="#anfrage">atelier@vesper.demo</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="pagecraft-credit">
+        <svg viewBox="0 0 44 42" width="30" height="29"><rect x="6" y="0" width="28" height="30" rx="5" fill="#D9B68C" opacity="0.1"/><rect x="6" y="0" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><text x="20" y="21.5" text-anchor="middle" fill="#E6CBA4" font-family="'DM Serif Display','Georgia',serif" font-size="21">P</text><rect x="0" y="6" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><circle cx="34" cy="29" r="3.4" fill="#D6432A"/></svg>
+        <div>
+          <div class="pc">Pagecraft</div>
+          <div class="by">Konzipiert &amp; gestaltet von Pagecraft — page-craft.de</div>
+        </div>
+      </div>
+      <div class="right">© <span id="yr"></span> Pagecraft. Alle Rechte vorbehalten.<br><a href="https://page-craft.de">page-craft.de</a></div>
+    </div>
+    <p class="disclaimer">Hinweis: VESPER ist ein fiktives Demo-/Konzeptprojekt von Pagecraft zu Referenzzwecken. Alle Namen, Angaben, Preise und Bilder sind frei erfunden bzw. Platzhalter.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var richMotion=!reduce && window.matchMedia('(hover:hover)').matches && window.innerWidth>880;
+
+  /* ---------- LAZY: data-src -> src ---------- */
+  function loadImg(img){
+    if(img.dataset.src && !img.src){ img.src=img.dataset.src; }
+  }
+  var imgs=document.querySelectorAll('img[data-src]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ loadImg(e.target); io.unobserve(e.target); }
+      });
+    },{rootMargin:'400px'});
+    imgs.forEach(function(i){io.observe(i);});
+  } else {
+    imgs.forEach(loadImg);
+  }
+
+  /* ---------- HERO BILD-MORPH (CSS opacity toggle) ---------- */
+  var heroImgs=document.querySelectorAll('.hero-img');
+  if(heroImgs.length){
+    loadImg(heroImgs[0]);
+    var hi=0;
+    heroImgs[0].classList.add('is-shown');
+    if(richMotion) heroImgs[0].classList.add('kb');
+    if(heroImgs.length>1 && !reduce){
+      setInterval(function(){
+        var nx=(hi+1)%heroImgs.length;
+        loadImg(heroImgs[nx]);
+        heroImgs[hi].classList.remove('is-shown','kb');
+        heroImgs[nx].classList.add('is-shown');
+        if(richMotion) heroImgs[nx].classList.add('kb');
+        hi=nx;
+      },5200);
+    }
+  }
+
+  /* ---------- REVEALS ---------- */
+  var reveals=document.querySelectorAll('.reveal');
+  if(reduce){
+    reveals.forEach(function(r){r.classList.add('reveal-in');});
+  } else if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('reveal-in'); ro.unobserve(e.target); }
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(r){ro.observe(r);});
+  } else {
+    reveals.forEach(function(r){r.classList.add('reveal-in');});
+  }
+
+  /* ---------- HEADER STATE + PROGRESS + BÜHNE ---------- */
+  var header=document.getElementById('header');
+  var progress=document.getElementById('progress');
+  var stageBg=document.getElementById('stage-bg');
+  var sections=[].slice.call(document.querySelectorAll('[data-bg]'));
+  var INK={r:12,g:12,b:13}, CREAM={r:242,g:237,b:228};
+
+  function lerpColor(a,b,t){
+    return 'rgb('+Math.round(a.r+(b.r-a.r)*t)+','+Math.round(a.g+(b.g-a.g)*t)+','+Math.round(a.b+(b.b-a.b)*t)+')';
+  }
+
+  function curBgInfo(){
+    // bestimmt welche zwei sektionen den viewport-mittelpunkt umgeben -> weicher übergang
+    var vh=window.innerHeight, mid=vh*0.5;
+    var current='ink', next='ink', t=0, found=false;
+    for(var i=0;i<sections.length;i++){
+      var r=sections[i].getBoundingClientRect();
+      if(r.top<=mid && r.bottom>=mid){
+        current=sections[i].dataset.bg;
+        // übergangsbereich nahe unterkante
+        var nextEl=sections[i+1];
+        next=nextEl?nextEl.dataset.bg:current;
+        var zone=Math.min(vh*0.5, r.height*0.5);
+        var distToBottom=r.bottom-mid;
+        if(distToBottom<zone){ t=1-(distToBottom/zone); } else { t=0; }
+        found=true;
+        break;
+      }
+    }
+    if(!found){ current=sections[0]?sections[0].dataset.bg:'ink'; next=current; }
+    return {current:current,next:next,t:t};
+  }
+
+  function applyStage(){
+    var info=curBgInfo();
+    var cCol=info.current==='cream'?CREAM:INK;
+    var nCol=info.next==='cream'?CREAM:INK;
+    var col=lerpColor(cCol,nCol,info.t);
+    stageBg.style.backgroundColor=col;
+    // mittelwert helligkeit -> on-cream toggling
+    var isCream = (info.t<0.5? info.current : info.next)==='cream';
+    document.body.classList.toggle('on-cream', isCream);
+    header.classList.toggle('on-cream', isCream);
+    // textfarbe der creme-sektionen
+  }
+
+  /* ON-CREAM klassen auf sektionen für lokale styles */
+  sections.forEach(function(s){
+    if(s.dataset.bg==='cream'){ s.classList.add('on-cream-sec'); s.style.color='var(--ink)'; }
+  });
+
+  /* ---------- PARALLAX lerp ---------- */
+  var depthEls=[].slice.call(document.querySelectorAll('.depth')).map(function(el){
+    return {el:el, depth:parseFloat(el.dataset.depth)||0.05, cur:0, tgt:0};
+  });
+
+  /* ---------- HORIZONTALE GALERIE ---------- */
+  var hGallery=document.querySelector('.h-gallery');
+  var hTrack=document.getElementById('hTrack');
+  var hMax=0;
+  function measureH(){
+    if(!richMotion||!hTrack){return;}
+    hMax=hTrack.scrollWidth - hTrack.clientWidth;
+    if(hMax<0)hMax=0;
+  }
+
+  var vh=window.innerHeight;
+  function computeTargets(){
+    vh=window.innerHeight;
+    for(var i=0;i<depthEls.length;i++){
+      var o=depthEls[i];
+      var r=o.el.getBoundingClientRect();
+      o.tgt=(r.top+r.height/2 - vh/2)*-o.depth;
+    }
+  }
+
+  var hTrackTgt=0, hTrackCur=0;
+  function computeHTarget(){
+    if(!richMotion||!hGallery||hMax<=0){return;}
+    var r=hGallery.getBoundingClientRect();
+    // progress: sektion durchläuft viewport
+    var total=r.height+vh;
+    var p=(vh - r.top)/total;
+    p=Math.max(0,Math.min(1,p));
+    hTrackTgt=-p*hMax;
+  }
+
+  var ticking=false;
+  function onScroll(){
+    // progress bar
+    var st=window.pageYOffset||document.documentElement.scrollTop;
+    var docH=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(docH>0?(st/docH*100):0)+'%';
+    header.classList.toggle('scrolled', st>40);
+    applyStage();
+    if(richMotion){
+      computeTargets();
+      computeHTarget();
+      requestRAF();
+    }
+  }
+
+  var rafId=null;
+  function requestRAF(){ if(rafId===null){ rafId=requestAnimationFrame(tick); } }
+  function tick(){
+    rafId=null;
+    var moving=false;
+    for(var i=0;i<depthEls.length;i++){
+      var o=depthEls[i];
+      o.cur+=(o.tgt-o.cur)*0.08;
+      if(Math.abs(o.tgt-o.cur)>0.1){moving=true;}
+      o.el.style.transform='translate3d(0,'+o.cur.toFixed(2)+'px,0)';
+    }
+    if(hTrack && hMax>0){
+      hTrackCur+=(hTrackTgt-hTrackCur)*0.08;
+      if(Math.abs(hTrackTgt-hTrackCur)>0.1){moving=true;}
+      hTrack.style.transform='translate3d('+hTrackCur.toFixed(2)+'px,0,0)';
+    }
+    if(moving){ requestRAF(); }
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', function(){
+    vh=window.innerHeight;
+    measureH();
+    computeTargets();
+    computeHTarget();
+    onScroll();
+  }, {passive:true});
+
+  /* init */
+  measureH();
+  applyStage();
+  if(richMotion){ computeTargets(); computeHTarget(); requestRAF(); }
+  // re-measure horizontale galerie nach bildladen
+  window.addEventListener('load', function(){ measureH(); computeHTarget(); });
+
+  /* ---------- BURGER ---------- */
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('mobile-menu');
+  burger.addEventListener('click', function(){
+    var open=menu.classList.toggle('open');
+    burger.classList.toggle('open',open);
+    document.body.style.overflow=open?'hidden':'';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open');
+      burger.classList.remove('open');
+      document.body.style.overflow='';
+    });
+  });
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  if(richMotion){
+    var cur=document.getElementById('cursor'), dot=document.getElementById('cursor-dot');
+    cur.style.display='block'; dot.style.display='block';
+    var cx=0,cy=0,dx=0,dy=0;
+    document.addEventListener('mousemove',function(e){
+      dot.style.left=e.clientX+'px'; dot.style.top=e.clientY+'px';
+      cx=e.clientX; cy=e.clientY;
+    },{passive:true});
+    function curLoop(){
+      dx+=(cx-dx)*0.18; dy+=(cy-dy)*0.18;
+      cur.style.left=dx+'px'; cur.style.top=dy+'px';
+      requestAnimationFrame(curLoop);
+    }
+    curLoop();
+    document.querySelectorAll('a,button,.h-card,.m-item,.store').forEach(function(el){
+      el.addEventListener('mouseenter',function(){cur.classList.add('grow');});
+      el.addEventListener('mouseleave',function(){cur.classList.remove('grow');});
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARÉ — Boutique-Resort am Meer</title>
+<meta name="description" content="MARÉ — ein fiktives Boutique-Resort an der Küste. Lichtdurchflutete Suiten, feine Küche, Spa und Meer. Ein Demo-Konzept von Pagecraft.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232f7e8f'/%3E%3Cpath d='M16 64c10 0 10-10 20-10s10 10 20 10 10-10 20-10 10 10 8 10' stroke='%23f7f4ef' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='30' r='10' fill='%23e9c879'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MARÉ — Boutique-Resort  ·  Single-File Demo
+   Konzipiert & gestaltet von Pagecraft — page-craft.de
+   ============================================================ */
+
+:root{
+  --bg:#f7f4ef;
+  --bg-warm:#f1ebe1;
+  --white:#ffffff;
+  --ink:#1c2430;
+  --ink-soft:#465160;
+  --ink-faint:#7b8696;
+  --azur:#2f7e8f;
+  --azur-bright:#4aa3b3;
+  --azur-deep:#1f5d6b;
+  --sand:#e9c879;
+  --sand-soft:#d9b86a;
+  --line:#e4ddd1;
+  --line-soft:#efe9df;
+  --shadow-sm:0 2px 14px rgba(28,36,48,.06);
+  --shadow-md:0 18px 50px rgba(28,36,48,.10);
+  --shadow-lg:0 40px 90px rgba(28,36,48,.16);
+  --r-sm:10px;
+  --r-md:18px;
+  --r-lg:28px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --maxw:1280px;
+  --pad:clamp(20px,5vw,80px);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img{display:block;max-width:100%;transition:opacity .9s var(--ease)}
+
+h1,h2,h3,h4,.serif{font-family:'Fraunces',Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+
+.eyebrow{
+  font-family:'Inter',sans-serif;
+  font-size:.74rem;
+  font-weight:500;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--azur);
+}
+
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ---------- Scroll-Progressbar ---------- */
+#progress{
+  position:fixed;top:0;left:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--azur),var(--sand));
+  z-index:2000;transition:width .1s linear;
+}
+
+/* ---------- Custom Cursor ---------- */
+#cursor,#cursor-dot{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:3000;
+  border-radius:50%;mix-blend-mode:multiply;display:none;
+}
+#cursor{width:36px;height:36px;border:1.5px solid var(--azur);transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease),background .25s var(--ease)}
+#cursor-dot{width:6px;height:6px;background:var(--azur);transform:translate(-50%,-50%)}
+#cursor.grow{width:64px;height:64px;background:rgba(47,126,143,.08)}
+body.cursor-on{cursor:none}
+body.cursor-on a,body.cursor-on button{cursor:none}
+
+/* ---------- Navigation ---------- */
+header.nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1500;
+  padding:22px 0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.38) 0%,transparent 100%);
+  transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease);
+}
+header.nav:not(.scrolled) .brand-name{color:#fff}
+header.nav:not(.scrolled) .brand-name small{color:rgba(255,255,255,.75)}
+header.nav:not(.scrolled) .nav-links a{color:rgba(255,255,255,.88)}
+header.nav:not(.scrolled) .nav-links a:hover{color:#fff}
+header.nav:not(.scrolled) .nav-cta{border-color:rgba(255,255,255,.75);color:#fff!important}
+header.nav:not(.scrolled) .nav-cta:hover{background:rgba(255,255,255,.2);border-color:#fff}
+header.nav.scrolled{
+  background:rgba(247,244,239,.86);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  padding:13px 0;box-shadow:0 1px 0 var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;z-index:20}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-name{
+  font-family:'Fraunces',serif;font-size:1.5rem;letter-spacing:.16em;
+  color:var(--ink);transition:color .4s;font-weight:500;
+}
+.brand-name small{font-size:.5em;letter-spacing:.3em;display:block;color:var(--azur);font-family:'Inter';font-weight:500;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{
+  font-size:.86rem;font-weight:500;color:var(--ink-soft);
+  position:relative;letter-spacing:.02em;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-5px;width:0;height:1.5px;
+  background:var(--azur);transition:width .35s var(--ease);
+}
+.nav-links a:hover{color:var(--azur)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  padding:11px 24px;border:1.5px solid var(--azur);border-radius:40px;
+  color:var(--azur)!important;font-weight:500;transition:all .35s var(--ease);
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--azur);color:#fff!important;box-shadow:0 10px 30px rgba(47,126,143,.3)}
+
+.burger{display:none;flex-direction:column;gap:6px;background:none;border:none;cursor:pointer;z-index:20;padding:6px}
+.burger span{width:26px;height:2px;background:var(--ink);transition:.4s var(--ease);border-radius:2px}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;background:var(--bg);z-index:1400;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;pointer-events:none;transition:opacity .5s var(--ease);
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-family:'Fraunces',serif;font-size:2rem;color:var(--ink);padding:10px;transition:color .3s}
+.mobile-menu a:hover{color:var(--azur)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:flex-end;
+  overflow:hidden;background:var(--ink);
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;transition:opacity 1.8s var(--ease);
+  background-size:cover;background-position:center;
+}
+.hero-slide.is-shown{opacity:1}
+.hero-slide img{
+  width:100%;height:120%;object-fit:cover;
+  transform:scale(1.04);transition:transform 7s linear;
+  backface-visibility:hidden;
+}
+.hero-slide.is-shown img{transform:scale(1.12)}
+.hero-veil{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(15,28,36,.34) 0%,rgba(15,28,36,.05) 36%,rgba(15,28,36,.16) 62%,rgba(15,28,36,.72) 100%);
+}
+.hero-content{position:relative;z-index:3;width:100%;padding-bottom:clamp(48px,9vh,110px)}
+.hero-eyebrow{color:rgba(255,255,255,.85);margin-bottom:22px;opacity:0;transform:translateY(20px)}
+.hero h1{
+  color:#fff;font-size:clamp(3.4rem,11vw,9.5rem);font-weight:300;
+  line-height:.92;letter-spacing:.04em;margin-bottom:6px;
+}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60px) rotate(4deg)}
+.hero-sub{
+  color:rgba(255,255,255,.92);font-family:'Fraunces',serif;font-style:italic;
+  font-size:clamp(1.1rem,2.6vw,1.7rem);font-weight:300;
+  max-width:540px;margin-top:18px;opacity:0;transform:translateY(20px);
+}
+.hero-actions{display:flex;gap:18px;flex-wrap:wrap;margin-top:38px;opacity:0;transform:translateY(20px)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 34px;border-radius:46px;font-weight:500;font-size:.92rem;
+  letter-spacing:.02em;transition:all .4s var(--ease);cursor:pointer;border:none;
+}
+.btn-primary{background:var(--white);color:var(--ink)}
+.btn-primary:hover{background:var(--sand);transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);border-color:#fff;transform:translateY(-3px)}
+.btn-dark{background:var(--azur);color:#fff}
+.btn-dark:hover{background:var(--azur-deep);transform:translateY(-3px);box-shadow:0 18px 40px rgba(47,126,143,.35)}
+.btn .arr{transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+
+.hero-scroll{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,.8);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+}
+.hero-scroll .line{width:1px;height:46px;background:rgba(255,255,255,.5);overflow:hidden;position:relative}
+.hero-scroll .line::after{content:'';position:absolute;top:-46px;left:0;width:100%;height:46px;background:#fff;animation:scrollLine 2.4s var(--ease) infinite}
+@keyframes scrollLine{0%{top:-46px}60%,100%{top:46px}}
+.hero-dots{position:absolute;bottom:40px;right:var(--pad);z-index:4;display:flex;gap:10px}
+.hero-dots button{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.4);cursor:pointer;transition:.4s var(--ease)}
+.hero-dots button.active{background:#fff;width:26px;border-radius:5px}
+
+/* ---------- Section base ---------- */
+section{position:relative}
+.sect{padding:clamp(80px,12vh,150px) 0}
+.sect-head{max-width:660px;margin-bottom:clamp(40px,6vh,72px)}
+.sect-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sect-head .eyebrow{display:inline-block;margin-bottom:18px}
+.sect-head h2{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:400;color:var(--ink);margin-bottom:20px}
+.sect-head h2 em{font-style:italic;color:var(--azur)}
+.sect-head p{font-size:clamp(1rem,1.6vw,1.16rem);color:var(--ink-soft);font-weight:300}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.reveal-in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}
+.reveal-d4{transition-delay:.4s}
+
+/* parallax layer wrapper */
+.px{will-change:transform;backface-visibility:hidden}
+
+/* ---------- Intro / Lage-Statement ---------- */
+.intro{background:var(--white);text-align:center}
+.intro .wrap{max-width:920px}
+.intro .stmt{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(1.6rem,4.2vw,3rem);line-height:1.28;color:var(--ink);
+  letter-spacing:-.01em;
+}
+.intro .stmt em{font-style:italic;color:var(--azur)}
+.intro .meta{
+  display:flex;gap:clamp(30px,6vw,80px);justify-content:center;flex-wrap:wrap;
+  margin-top:clamp(48px,7vh,84px);
+}
+.intro .meta .it{text-align:center}
+.intro .meta .num{font-family:'Fraunces',serif;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--azur);line-height:1}
+.intro .meta .lbl{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-top:10px}
+
+/* ---------- Split feature (Lage) ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.split.rev{direction:rtl}
+.split.rev>*{direction:ltr}
+.split-img{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/5}
+.split-img img{width:100%;height:115%;object-fit:cover;transform:translateY(-6%)}
+.split-img .badge{
+  position:absolute;left:24px;bottom:24px;z-index:3;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  padding:14px 22px;border-radius:46px;font-size:.82rem;font-weight:500;color:var(--ink);
+  box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:9px;
+}
+.split-img .badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--azur)}
+.split-txt h3{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:22px;color:var(--ink)}
+.split-txt p{color:var(--ink-soft);font-weight:300;margin-bottom:18px;font-size:1.04rem}
+.split-txt .feat{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.split-txt .feat li{display:flex;gap:14px;align-items:flex-start;color:var(--ink);font-size:.98rem}
+.split-txt .feat .ic{
+  flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg-warm);
+  display:flex;align-items:center;justify-content:center;color:var(--azur);
+}
+.split-txt .feat .ic svg{width:18px;height:18px}
+
+/* ---------- Suiten ---------- */
+.suites{background:var(--white)}
+.suite-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.suite-card{
+  background:var(--bg);border-radius:var(--r-md);overflow:hidden;
+  box-shadow:var(--shadow-sm);transition:transform .55s var(--ease),box-shadow .55s var(--ease);
+  display:flex;flex-direction:column;
+}
+.suite-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-md)}
+.suite-media{position:relative;aspect-ratio:4/3;overflow:hidden}
+.suite-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.suite-card:hover .suite-media img{transform:scale(1.07)}
+.suite-tag{
+  position:absolute;top:16px;left:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  padding:7px 15px;border-radius:30px;font-size:.72rem;font-weight:500;letter-spacing:.04em;color:var(--azur);
+}
+.suite-body{padding:26px 26px 30px;flex:1;display:flex;flex-direction:column}
+.suite-body h3{font-size:1.55rem;margin-bottom:8px}
+.suite-body .desc{color:var(--ink-soft);font-weight:300;font-size:.94rem;flex:1;margin-bottom:20px}
+.suite-specs{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:22px;font-size:.8rem;color:var(--ink-faint)}
+.suite-specs span{display:flex;align-items:center;gap:6px}
+.suite-specs svg{width:15px;height:15px;color:var(--azur)}
+.suite-foot{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.suite-price b{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--ink);font-weight:500}
+.suite-price small{display:block;font-size:.74rem;color:var(--ink-faint);letter-spacing:.04em}
+.suite-link{font-size:.84rem;font-weight:500;color:var(--azur);display:flex;align-items:center;gap:6px;transition:gap .3s}
+.suite-link:hover{gap:11px}
+
+/* ---------- Kulinarik ---------- */
+.dine{background:var(--bg-warm);overflow:hidden}
+.dine-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,5vw,80px);align-items:center}
+.dine-imgs{position:relative;height:clamp(440px,60vh,640px)}
+.dine-imgs .di{position:absolute;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-md)}
+.dine-imgs .di img{width:100%;height:100%;object-fit:cover}
+.dine-imgs .di1{top:0;left:0;width:62%;height:64%;z-index:2}
+.dine-imgs .di2{bottom:0;right:0;width:56%;height:58%;z-index:3;box-shadow:var(--shadow-lg)}
+.dine-imgs .di3{top:42%;left:46%;width:30%;height:30%;z-index:4;border-radius:50%;box-shadow:var(--shadow-lg)}
+.dine-txt h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:22px}
+.dine-txt h2 em{font-style:italic;color:var(--azur)}
+.dine-txt p{color:var(--ink-soft);font-weight:300;margin-bottom:18px;font-size:1.05rem}
+.menu-list{margin-top:30px;display:flex;flex-direction:column;gap:0}
+.menu-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.menu-row .mn{font-family:'Fraunces',serif;font-size:1.18rem;color:var(--ink)}
+.menu-row .md{font-size:.84rem;color:var(--ink-faint);font-weight:300}
+.menu-row .mp{font-family:'Fraunces',serif;color:var(--azur);font-size:1.1rem;white-space:nowrap}
+.menu-row .mtxt{flex:1}
+
+/* ---------- Spa ---------- */
+.spa{position:relative;color:#fff;overflow:hidden;background:var(--azur-deep)}
+.spa-bg{position:absolute;inset:0;z-index:0}
+.spa-bg img{width:100%;height:118%;object-fit:cover;transform:translateY(-7%)}
+.spa-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(15,52,61,.86),rgba(31,93,107,.55))}
+.spa .wrap{position:relative;z-index:2}
+.spa .sect-head h2{color:#fff}
+.spa .sect-head .eyebrow{color:var(--sand)}
+.spa .sect-head p{color:rgba(255,255,255,.85)}
+.spa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:20px}
+.spa-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);border-radius:var(--r-md);padding:30px 26px;
+  transition:background .45s var(--ease),transform .45s var(--ease);
+}
+.spa-card:hover{background:rgba(255,255,255,.15);transform:translateY(-8px)}
+.spa-card .ic{width:50px;height:50px;border-radius:50%;background:rgba(233,200,121,.2);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--sand)}
+.spa-card .ic svg{width:26px;height:26px}
+.spa-card h3{font-size:1.3rem;margin-bottom:10px;color:#fff}
+.spa-card p{color:rgba(255,255,255,.78);font-size:.9rem;font-weight:300}
+
+/* ---------- Erlebnisse ---------- */
+.exp{background:var(--white)}
+.exp-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:230px;gap:20px}
+.exp-cell{position:relative;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-sm)}
+.exp-cell img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.exp-cell:hover img{transform:scale(1.08)}
+.exp-cell::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,28,36,.78))}
+.exp-cell .cap{position:absolute;left:24px;bottom:22px;z-index:2;color:#fff}
+.exp-cell .cap .et{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sand);margin-bottom:6px}
+.exp-cell .cap h3{font-size:1.4rem;color:#fff}
+.exp-cell .cap p{font-size:.84rem;color:rgba(255,255,255,.82);font-weight:300;max-width:300px;opacity:0;max-height:0;transition:opacity .5s var(--ease),max-height .5s var(--ease),margin .5s}
+.exp-cell:hover .cap p{opacity:1;max-height:80px;margin-top:8px}
+.exp-a{grid-column:span 4;grid-row:span 2}
+.exp-b{grid-column:span 2}
+.exp-c{grid-column:span 2}
+.exp-d{grid-column:span 2}
+.exp-e{grid-column:span 2}
+.exp-f{grid-column:span 2}
+
+/* ---------- Ken-Burns Galerie ---------- */
+.gallery{background:var(--bg-warm);overflow:hidden}
+.kb-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kb{position:relative;overflow:hidden;border-radius:var(--r-md);aspect-ratio:3/4;box-shadow:var(--shadow-sm)}
+.kb.tall{aspect-ratio:3/5}
+.kb img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 9s linear}
+.kb.kb-anim img{transform:scale(1.05)}
+.kb .kb-num{position:absolute;top:14px;left:16px;z-index:2;color:rgba(255,255,255,.9);font-family:'Fraunces',serif;font-size:.9rem;letter-spacing:.1em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.kb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 30%)}
+
+/* ---------- Gästestimmen ---------- */
+.testi{background:var(--white)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.testi-card{
+  background:var(--bg);border-radius:var(--r-md);padding:38px 34px;
+  box-shadow:var(--shadow-sm);position:relative;display:flex;flex-direction:column;
+}
+.testi-card .quote-mark{font-family:'Fraunces',serif;font-size:4.5rem;color:var(--sand);line-height:.6;height:34px}
+.testi-card .stars{color:var(--sand);letter-spacing:3px;font-size:.92rem;margin-bottom:16px}
+.testi-card p{color:var(--ink-soft);font-style:italic;font-family:'Fraunces',serif;font-size:1.1rem;line-height:1.55;font-weight:300;flex:1;margin-bottom:24px}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-author .av{width:48px;height:48px;border-radius:50%;background:var(--azur);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.1rem}
+.testi-author .who b{display:block;font-family:'Inter';font-weight:600;color:var(--ink);font-size:.94rem}
+.testi-author .who small{color:var(--ink-faint);font-size:.8rem}
+
+/* ---------- Lage & Anreise ---------- */
+.locate{background:var(--bg-warm)}
+.locate-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px);align-items:center}
+.locate-map{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:1/1;background:linear-gradient(160deg,#cfe4e8,#a9d0d6)}
+.locate-map img{width:100%;height:100%;object-fit:cover}
+.locate-map .pin{
+  position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);z-index:3;
+}
+.locate-map .pin .dot{width:18px;height:18px;background:var(--azur);border:3px solid #fff;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.3);position:relative;z-index:2}
+.locate-map .pin .pulse{position:absolute;top:50%;left:50%;width:18px;height:18px;border-radius:50%;background:rgba(47,126,143,.4);transform:translate(-50%,-50%);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{width:18px;height:18px;opacity:.7}100%{width:80px;height:80px;opacity:0}}
+.locate-info h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:20px}
+.locate-info h2 em{font-style:italic;color:var(--azur)}
+.locate-info p{color:var(--ink-soft);font-weight:300;margin-bottom:24px;font-size:1.04rem}
+.locate-list{list-style:none;display:flex;flex-direction:column;gap:20px;margin-top:8px}
+.locate-list li{display:flex;gap:18px;align-items:flex-start}
+.locate-list .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--white);display:flex;align-items:center;justify-content:center;color:var(--azur);box-shadow:var(--shadow-sm)}
+.locate-list .ic svg{width:22px;height:22px}
+.locate-list b{display:block;color:var(--ink);font-size:.98rem;margin-bottom:2px}
+.locate-list span{color:var(--ink-soft);font-size:.9rem;font-weight:300}
+
+/* ---------- Buchung ---------- */
+.book{position:relative;overflow:hidden;color:#fff;background:var(--ink)}
+.book-bg{position:absolute;inset:0;z-index:0}
+.book-bg img{width:100%;height:116%;object-fit:cover;transform:translateY(-6%)}
+.book-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(15,28,36,.92) 30%,rgba(15,28,36,.55))}
+.book .wrap{position:relative;z-index:2}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,5vw,80px);align-items:center}
+.book-intro .eyebrow{color:var(--sand)}
+.book-intro h2{font-size:clamp(2.2rem,5vw,3.8rem);color:#fff;margin:18px 0 22px}
+.book-intro h2 em{font-style:italic;color:var(--azur-bright)}
+.book-intro p{color:rgba(255,255,255,.82);font-weight:300;font-size:1.05rem;margin-bottom:30px;max-width:420px}
+.book-intro .contact{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.book-intro .contact a{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.9);font-size:.95rem;transition:color .3s}
+.book-intro .contact a:hover{color:var(--sand)}
+.book-intro .contact svg{width:20px;height:20px;color:var(--sand)}
+.book-form{
+  background:rgba(255,255,255,.97);border-radius:var(--r-lg);padding:clamp(28px,4vw,46px);
+  box-shadow:var(--shadow-lg);color:var(--ink);
+}
+.book-form h3{font-size:1.6rem;margin-bottom:6px}
+.book-form .fsub{color:var(--ink-faint);font-size:.9rem;margin-bottom:26px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.field input,.field select,.field textarea{
+  width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-sm);
+  font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);transition:border .3s,box-shadow .3s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--azur);box-shadow:0 0 0 4px rgba(47,126,143,.12);background:#fff}
+.field textarea{resize:vertical;min-height:88px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.book-form .btn{width:100%;justify-content:center;margin-top:8px}
+.form-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin-top:16px;line-height:1.5}
+.form-ok{display:none;text-align:center;padding:30px 10px}
+.form-ok.show{display:block}
+.form-ok .ok-ic{width:64px;height:64px;border-radius:50%;background:var(--azur);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.form-ok h3{margin-bottom:8px}
+.form-ok p{color:var(--ink-soft);font-weight:300}
+
+/* ---------- Footer ---------- */
+footer{background:#11181f;color:rgba(255,255,255,.7);padding:clamp(60px,9vh,96px) 0 36px}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-brand .brand-name{color:#fff}
+.foot-brand p{margin-top:18px;font-weight:300;font-size:.92rem;max-width:280px;color:rgba(255,255,255,.6)}
+.foot-col h4{font-family:'Inter';font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-bottom:18px;font-weight:600}
+.foot-col a,.foot-col p{display:block;color:rgba(255,255,255,.65);font-size:.9rem;font-weight:300;margin-bottom:11px;transition:color .3s}
+.foot-col a:hover{color:#fff}
+.foot-credit{padding:34px 0 6px;text-align:center}
+.foot-credit .pc{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px}
+.foot-credit .pc span{font-family:'Fraunces',serif;font-size:1.2rem;color:#fff;letter-spacing:.04em}
+.foot-credit .made{font-size:.9rem;color:rgba(255,255,255,.7);margin-bottom:6px}
+.foot-credit .made a{color:var(--sand)}
+.foot-credit .copy{font-size:.82rem;color:rgba(255,255,255,.45)}
+.foot-back{display:inline-block;margin-top:18px;font-size:.86rem;color:var(--azur-bright);transition:color .3s}
+.foot-back:hover{color:#fff}
+.foot-disc{
+  max-width:760px;margin:26px auto 0;text-align:center;
+  font-size:.76rem;line-height:1.6;color:rgba(255,255,255,.4);font-weight:300;
+  padding-top:22px;border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1080px){
+  .suite-grid{grid-template-columns:repeat(2,1fr)}
+  .spa-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr;max-width:600px;margin:0 auto;gap:22px}
+  .exp-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:220px}
+  .exp-a{grid-column:span 2;grid-row:span 1}
+  .kb-row{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .split,.dine-grid,.locate-grid,.book-grid{grid-template-columns:1fr;gap:46px}
+  .split.rev{direction:ltr}
+  .split-img{aspect-ratio:4/3;max-width:560px;margin:0 auto;width:100%}
+  .dine-imgs{height:440px;max-width:520px;margin:0 auto;width:100%}
+  .locate-map{max-width:520px;margin:0 auto;width:100%}
+  .book-form{order:-1}
+}
+@media(max-width:600px){
+  .suite-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  .spa-grid{grid-template-columns:1fr}
+  .exp-grid{grid-template-columns:1fr}
+  .exp-a,.exp-b,.exp-c,.exp-d,.exp-e,.exp-f{grid-column:span 1;grid-row:span 1}
+  .kb-row{grid-template-columns:1fr;max-width:380px;margin:0 auto}
+  .field-row{grid-template-columns:1fr}
+  .intro .meta{gap:30px}
+  .hero-dots{right:20px}
+  .hero-actions .btn{flex:1;justify-content:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .px{transform:none!important}
+  .hero h1 .ch,.hero-eyebrow,.hero-sub,.hero-actions{opacity:1!important;transform:none!important}
+  .hero-slide img{transform:scale(1.04)!important}
+  .kb img{transform:scale(1)!important}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="MARÉ Startseite">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="24" fill="#2f7e8f"/>
+        <path d="M14 66c10 0 10-11 21-11s11 11 21 11 11-11 21-11 11 11 9 11" stroke="#f7f4ef" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="76" cy="30" r="10" fill="#e9c879"/>
+      </svg>
+      <span class="brand-name">MARÉ<small>Boutique-Resort</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#suiten">Suiten</a>
+      <a href="#kulinarik">Kulinarik</a>
+      <a href="#spa">Spa</a>
+      <a href="#erlebnisse">Erlebnisse</a>
+      <a href="#lage">Lage</a>
+      <a href="#buchung" class="nav-cta">Anfragen</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#suiten">Suiten</a>
+  <a href="#kulinarik">Kulinarik</a>
+  <a href="#spa">Spa &amp; Wellness</a>
+  <a href="#erlebnisse">Erlebnisse</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#lage">Lage &amp; Anreise</a>
+  <a href="#buchung">Anfragen</a>
+</div>
+
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg">
+    <div class="hero-slide is-shown" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=1800&q=80" alt="Türkisfarbenes Meer an einer ruhigen Küste" loading="eager" decoding="async" onerror="this.style.opacity=0">
+    </div>
+    <div class="hero-slide" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1800&q=80" alt="Helle, luftige Suite mit Meerblick" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+    </div>
+    <div class="hero-slide" data-slide="2">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80" alt="Goldener Sonnenuntergang über dem Strand" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+    </div>
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-content">
+    <div class="wrap">
+      <div class="hero-eyebrow eyebrow" id="heroEye">Beispielbucht · Musterinsel</div>
+      <h1 id="heroTitle" aria-label="MARÉ">
+        <span class="ch">M</span><span class="ch">A</span><span class="ch">R</span><span class="ch">É</span>
+      </h1>
+      <p class="hero-sub" id="heroSub">Ein Boutique-Resort, in dem das Licht des Meeres den Tag bestimmt — und die Stille den Abend.</p>
+      <div class="hero-actions" id="heroActions">
+        <a href="#buchung" class="btn btn-primary" data-hover>Aufenthalt anfragen <span class="arr">→</span></a>
+        <a href="#suiten" class="btn btn-ghost" data-hover>Suiten entdecken</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scrollen</span><span class="line"></span></div>
+  <div class="hero-dots" id="heroDots" aria-hidden="true">
+    <button class="active" data-dot="0" aria-label="Bild 1"></button>
+    <button data-dot="1" aria-label="Bild 2"></button>
+    <button data-dot="2" aria-label="Bild 3"></button>
+  </div>
+</section>
+
+<!-- ============ INTRO / LAGE-STATEMENT ============ -->
+<section class="sect intro" id="intro">
+  <div class="wrap">
+    <p class="stmt reveal">Zwischen weißem Sand und endlosem Horizont liegt ein Ort, der <em>langsamer atmet</em>. MARÉ ist kein großes Hotel — es ist ein Versteck mit nur 24 Suiten, in dem jeder Sonnenaufgang Ihnen allein zu gehören scheint.</p>
+    <div class="meta">
+      <div class="it reveal reveal-d1"><div class="num">24</div><div class="lbl">Suiten &amp; Villen</div></div>
+      <div class="it reveal reveal-d2"><div class="num">300m</div><div class="lbl">Privatstrand</div></div>
+      <div class="it reveal reveal-d3"><div class="num">1:3</div><div class="lbl">Gäste pro Gastgeber</div></div>
+      <div class="it reveal reveal-d4"><div class="num">∞</div><div class="lbl">Meerblick</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAGE / SPLIT FEATURE ============ -->
+<section class="sect" id="philosophie">
+  <div class="wrap split">
+    <div class="split-img reveal">
+      <div class="px" data-depth="0.06" style="height:100%">
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=80" alt="Liegestühle am ruhigen Privatstrand von MARÉ" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="badge">Direkt am Wasser</div>
+    </div>
+    <div class="split-txt reveal reveal-d1">
+      <span class="eyebrow">Die Philosophie</span>
+      <h3>Ein Haus, das dem Rhythmus<br>der Gezeiten folgt.</h3>
+      <p>MARÉ wurde aus einem alten Küstenanwesen heraus behutsam neu gedacht. Wir haben nichts hinzugefügt, was nicht der Ruhe dient: keine grellen Lobbys, keine künstliche Eile. Nur Naturstein, geöltes Holz, Leinen und das Licht, das durch hohe Fenster fällt.</p>
+      <p>Unsere Gastgeber kennen jeden Gast beim Namen. Was Sie morgens zum Frühstück trinken, müssen Sie nur einmal sagen.</p>
+      <ul class="feat">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18" stroke-linecap="round"/></svg></span><div><b>Architektur des Lichts</b> — bodentiefe Fenster in jeder Suite, ausgerichtet auf Sonnenauf- oder -untergang.</div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></span><div><b>Stille Lage</b> — am Ende einer geschützten Bucht, fernab der Hauptstraße.</div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Nachhaltig gedacht</b> — regionale Küche, eigener Kräutergarten, Solarwärme.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUITEN ============ -->
+<section class="sect suites" id="suiten">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow reveal">Wohnen</span>
+      <h2 class="reveal reveal-d1">Suiten &amp; <em>Villen</em></h2>
+      <p class="reveal reveal-d2">Vierundzwanzig Räume, kein einziger gleicht dem anderen. Jeder mit eigenem Charakter, alle mit Blick aufs Meer.</p>
+    </div>
+    <div class="suite-grid">
+
+      <article class="suite-card reveal">
+        <div class="suite-media">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=80" alt="Helle Dünen-Suite mit Doppelbett und Meerblick" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+          <span class="suite-tag">Beliebt</span>
+        </div>
+        <div class="suite-body">
+          <h3>Dünen-Suite</h3>
+          <p class="desc">Lichtdurchflutet, in Sand- und Leinentönen, mit eigener Terrasse zum Garten. Ideal für ruhige Tage zu zweit.</p>
+          <div class="suite-specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M3 11V8a2 2 0 012-2h14a2 2 0 012 2v3"/></svg>42 m²</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg>2 Gäste</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l5-5 4 4 7-7" stroke-linecap="round"/></svg>Gartenblick</span>
+          </div>
+          <div class="suite-foot">
+            <div class="suite-price"><b>290 €</b><small>pro Nacht, inkl. Frühstück</small></div>
+            <a href="#buchung" class="suite-link" data-hover>Anfragen →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="suite-card reveal reveal-d1">
+        <div class="suite-media">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1100&q=80" alt="Meerblick-Suite mit großem Fenster zum Ozean" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+          <span class="suite-tag">Meerblick</span>
+        </div>
+        <div class="suite-body">
+          <h3>Azur-Suite</h3>
+          <p class="desc">Bodentiefe Fenster mit direktem Blick auf die Bucht, freistehende Wanne und ein Balkon über dem Wasser.</p>
+          <div class="suite-specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M3 11V8a2 2 0 012-2h14a2 2 0 012 2v3"/></svg>58 m²</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg>2 Gäste</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l5-5 4 4 7-7" stroke-linecap="round"/></svg>Frontblick Meer</span>
+          </div>
+          <div class="suite-foot">
+            <div class="suite-price"><b>420 €</b><small>pro Nacht, inkl. Frühstück</small></div>
+            <a href="#buchung" class="suite-link" data-hover>Anfragen →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="suite-card reveal reveal-d2">
+        <div class="suite-media">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=80" alt="Großzügige Strandvilla mit privatem Pool" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+          <span class="suite-tag">Signature</span>
+        </div>
+        <div class="suite-body">
+          <h3>Horizont-Villa</h3>
+          <p class="desc">Unsere größte Unterkunft: privater Infinity-Pool, zwei Schlafräume, eigene Terrasse mit Außendusche und Butlerservice.</p>
+          <div class="suite-specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M3 11V8a2 2 0 012-2h14a2 2 0 012 2v3"/></svg>110 m²</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg>4 Gäste</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l5-5 4 4 7-7" stroke-linecap="round"/></svg>Privatpool</span>
+          </div>
+          <div class="suite-foot">
+            <div class="suite-price"><b>780 €</b><small>pro Nacht, inkl. Frühstück</small></div>
+            <a href="#buchung" class="suite-link" data-hover>Anfragen →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="suite-card reveal">
+        <div class="suite-media">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1100&q=80" alt="Ruhige Gartensuite mit Naturholz und hellen Stoffen" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+          <span class="suite-tag">Ruhig</span>
+        </div>
+        <div class="suite-body">
+          <h3>Olivenhain-Suite</h3>
+          <p class="desc">Eingebettet zwischen alten Olivenbäumen, kühl und still — der ideale Rückzug an heißen Tagen.</p>
+          <div class="suite-specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M3 11V8a2 2 0 012-2h14a2 2 0 012 2v3"/></svg>46 m²</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg>2 Gäste</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l5-5 4 4 7-7" stroke-linecap="round"/></svg>Hainblick</span>
+          </div>
+          <div class="suite-foot">
+            <div class="suite-price"><b>320 €</b><small>pro Nacht, inkl. Frühstück</small></div>
+            <a href="#buchung" class="suite-link" data-hover>Anfragen →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="suite-card reveal reveal-d1">
+        <div class="suite-media">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1100&q=80" alt="Helle Familiensuite mit zwei Bereichen und Balkon" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+          <span class="suite-tag">Für Familien</span>
+        </div>
+        <div class="suite-body">
+          <h3>Lagunen-Suite</h3>
+          <p class="desc">Zwei verbundene Räume mit gemeinsamem Balkon. Großzügig, hell und nur wenige Schritte vom Sand entfernt.</p>
+          <div class="suite-specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M3 11V8a2 2 0 012-2h14a2 2 0 012 2v3"/></svg>72 m²</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg>3 Gäste</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l5-5 4 4 7-7" stroke-linecap="round"/></svg>Seitlicher Meerblick</span>
+          </div>
+          <div class="suite-foot">
+            <div class="suite-price"><b>510 €</b><small>pro Nacht, inkl. Frühstück</small></div>
+            <a href="#buchung" class="suite-link" data-hover>Anfragen →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="suite-card reveal reveal-d2">
+        <div class="suite-media">
+          <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1100&q=80" alt="Penthouse-Suite mit Dachterrasse und Panoramablick" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+          <span class="suite-tag">Panorama</span>
+        </div>
+        <div class="suite-body">
+          <h3>Leuchtturm-Suite</h3>
+          <p class="desc">Im obersten Geschoss gelegen, mit privater Dachterrasse und 270°-Panorama über Bucht und Horizont.</p>
+          <div class="suite-specs">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M3 11V8a2 2 0 012-2h14a2 2 0 012 2v3"/></svg>64 m²</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg>2 Gäste</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l5-5 4 4 7-7" stroke-linecap="round"/></svg>Dachterrasse</span>
+          </div>
+          <div class="suite-foot">
+            <div class="suite-price"><b>590 €</b><small>pro Nacht, inkl. Frühstück</small></div>
+            <a href="#buchung" class="suite-link" data-hover>Anfragen →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ KULINARIK ============ -->
+<section class="sect dine" id="kulinarik">
+  <div class="wrap dine-grid">
+    <div class="dine-imgs reveal">
+      <div class="di di1 px" data-depth="0.04">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=80" alt="Elegant gedeckter Tisch im Restaurant am Meer" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="di di2 px" data-depth="0.08">
+        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1100&q=80" alt="Frisch zubereiteter Fischteller mit Kräutern" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="di di3 px" data-depth="0.12">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80" alt="Glas Wein im Abendlicht" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+    </div>
+    <div class="dine-txt reveal reveal-d1">
+      <span class="eyebrow">Kulinarik</span>
+      <h2>Das Restaurant <em>Salz &amp; Licht</em></h2>
+      <p>Unsere Küche denkt vom Meer her. Was die Fischer der Beispielbucht am Morgen bringen, steht am Abend auf Ihrem Teller — begleitet von Kräutern aus dem eigenen Garten und Öl aus dem benachbarten Hain.</p>
+      <p>Gespeist wird unter freiem Himmel, wenn die Sonne sinkt und die Lichterketten angehen.</p>
+      <div class="menu-list">
+        <div class="menu-row">
+          <div class="mtxt"><div class="mn">Ceviche von der Dorade</div><div class="md">Zitrus, Fenchel, Olivenöl aus dem Hain</div></div>
+          <div class="mp">18 €</div>
+        </div>
+        <div class="menu-row">
+          <div class="mtxt"><div class="mn">Linguine alle Vongole</div><div class="md">Venusmuscheln, Knoblauch, Gartenkräuter</div></div>
+          <div class="mp">24 €</div>
+        </div>
+        <div class="menu-row">
+          <div class="mtxt"><div class="mn">Gegrillter Wolfsbarsch</div><div class="md">Geschmortes Gemüse, Safranjus</div></div>
+          <div class="mp">32 €</div>
+        </div>
+        <div class="menu-row">
+          <div class="mtxt"><div class="mn">Mandel &amp; Honig</div><div class="md">Dessert aus eigenem Bienenstock, Feigen</div></div>
+          <div class="mp">14 €</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPA ============ -->
+<section class="sect spa" id="spa">
+  <div class="spa-bg px" data-depth="0.05">
+    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=80" alt="Ruhiger Spa-Bereich mit Wasserbecken und gedämpftem Licht" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+  </div>
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow reveal">Spa &amp; Wellness</span>
+      <h2 class="reveal reveal-d1">Wo der Körper<br>zur Ruhe kommt</h2>
+      <p class="reveal reveal-d2">Das MARÉ Spa arbeitet mit Salz, Wasser und Wärme — und mit dem Klang der Wellen, der durch jeden Raum trägt.</p>
+    </div>
+    <div class="spa-grid">
+      <div class="spa-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c2 4 4 6 4 10a4 4 0 11-8 0c0-4 2-6 4-10z"/></svg></div>
+        <h3>Thalasso-Becken</h3>
+        <p>Warmes Meerwasser im Innen- und Außenbecken, mit Blick auf die Bucht.</p>
+      </div>
+      <div class="spa-card reveal reveal-d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke-linecap="round"/></svg></div>
+        <h3>Salzsauna</h3>
+        <p>Aufgüsse mit Meersalz und Kräutern aus unserem Garten, sanft temperiert.</p>
+      </div>
+      <div class="spa-card reveal reveal-d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14c2-2 4-2 6 0M14 14c2-2 4-2 6 0M3 9h18M7 9V6M17 9V6"/></svg></div>
+        <h3>Massagen</h3>
+        <p>Behandlungen mit warmem Öl, auch direkt am Strand unter freiem Himmel.</p>
+      </div>
+      <div class="spa-card reveal reveal-d3">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 21c0-5 6-6 6-12 0 6 6 7 6 12M9 4c1 1 2 1 3 0M12 2v2"/></svg></div>
+        <h3>Yoga &amp; Stille</h3>
+        <p>Morgendliche Sessions auf der Klippen-Plattform, begleitet vom Sonnenaufgang.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ERLEBNISSE ============ -->
+<section class="sect exp" id="erlebnisse">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="eyebrow reveal">Erlebnisse</span>
+      <h2 class="reveal reveal-d1">Tage, die in <em>Erinnerung</em> bleiben</h2>
+      <p class="reveal reveal-d2">Von der Segeltour im Morgenlicht bis zum Picknick in versteckten Buchten — unsere Gastgeber stellen jeden Ausflug persönlich zusammen.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-cell exp-a reveal">
+        <img src="https://images.unsplash.com/photo-1500514966906-fe245eea9344?auto=format&fit=crop&w=1400&q=80" alt="Segelboot bei Sonnenuntergang auf ruhigem Meer" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <div class="cap"><div class="et">Auf dem Wasser</div><h3>Segeln bei Sonnenuntergang</h3><p>Drei Stunden auf einem klassischen Holzsegler, mit Apéro und Blick auf die untergehende Sonne.</p></div>
+      </div>
+      <div class="exp-cell exp-b reveal reveal-d1">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" alt="Schnorcheln über farbenfrohem Riff" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <div class="cap"><div class="et">Unter Wasser</div><h3>Schnorchel-Tour</h3><p>Geführte Touren zu den Riffen der Bucht, inkl. Ausrüstung.</p></div>
+      </div>
+      <div class="exp-cell exp-c reveal reveal-d2">
+        <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=900&q=80" alt="Wanderweg entlang grüner Küstenklippen" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <div class="cap"><div class="et">An Land</div><h3>Küstenwanderung</h3><p>Frühmorgens über die Klippen, mit Stopp an einem versteckten Aussichtspunkt.</p></div>
+      </div>
+      <div class="exp-cell exp-d reveal">
+        <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=900&q=80" alt="Frische Zutaten für einen Kochkurs" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <div class="cap"><div class="et">In der Küche</div><h3>Kochkurs am Hafen</h3><p>Gemeinsam mit unserem Küchenchef vom Markt zum Tisch.</p></div>
+      </div>
+      <div class="exp-cell exp-e reveal reveal-d1">
+        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80" alt="Picknick-Korb an einem einsamen Strand" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <div class="cap"><div class="et">Für sich allein</div><h3>Picknick in der Bucht</h3><p>Wir bringen Sie per Boot zu einem stillen Strand — nur Sie und das Meer.</p></div>
+      </div>
+      <div class="exp-cell exp-f reveal reveal-d2">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80" alt="Weinprobe im Abendlicht auf der Terrasse" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+        <div class="cap"><div class="et">Am Abend</div><h3>Weinprobe</h3><p>Regionale Tropfen, begleitet vom Sommelier auf der Klippenterrasse.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE (KEN BURNS) ============ -->
+<section class="sect gallery" id="galerie">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow reveal">Impressionen</span>
+      <h2 class="reveal reveal-d1">MARÉ in <em>Bildern</em></h2>
+      <p class="reveal reveal-d2">Ein Eindruck von Licht, Wasser und Stille — eingefangen über den Lauf eines Tages.</p>
+    </div>
+    <div class="kb-row">
+      <div class="kb reveal">
+        <span class="kb-num">01</span>
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80" alt="Weiße Architektur vor blauem Himmel" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="kb tall reveal reveal-d1">
+        <span class="kb-num">02</span>
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" alt="Ruhiger Innenhof mit Liegen" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="kb reveal reveal-d2">
+        <span class="kb-num">03</span>
+        <img src="https://images.unsplash.com/photo-1535827841776-24afc1e255ac?auto=format&fit=crop&w=900&q=80" alt="Detail einer hellen Suite mit Leinen" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="kb tall reveal reveal-d3">
+        <span class="kb-num">04</span>
+        <img src="https://images.unsplash.com/photo-1763236606675-d5268a92a0e1?auto=format&fit=crop&w=900&q=80" alt="Küstenstadt im Abendlicht" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="kb tall reveal">
+        <span class="kb-num">05</span>
+        <img src="https://images.unsplash.com/photo-1679394900352-05fd1ed3ed48?auto=format&fit=crop&w=900&q=80" alt="Terrasse mit Meerblick" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="kb reveal reveal-d1">
+        <span class="kb-num">06</span>
+        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=900&q=80" alt="Klares Wasser über hellem Sand" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="kb reveal reveal-d2">
+        <span class="kb-num">07</span>
+        <img src="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=900&q=80" alt="Frühstück auf der Terrasse" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="kb tall reveal reveal-d3">
+        <span class="kb-num">08</span>
+        <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80" alt="Sonnenuntergang über dem Wasser" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GÄSTESTIMMEN ============ -->
+<section class="sect testi" id="stimmen">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow reveal">Gästestimmen</span>
+      <h2 class="reveal reveal-d1">Was unsere <em>Gäste</em> sagen</h2>
+      <p class="reveal reveal-d2">Stimmen von Menschen, die MARÉ besucht haben. (Alle Zitate sind für dieses Demo frei erfunden.)</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars">★★★★★</div>
+        <p>Wir kamen für drei Tage und blieben eine Woche. Das Licht in der Azur-Suite am Morgen vergisst man nicht. Und niemand hat uns je gedrängt — alles geschah genau im richtigen Moment.</p>
+        <div class="testi-author"><div class="av">LM</div><div class="who"><b>Lena &amp; Mark</b><small>Aus Hamburg · Azur-Suite</small></div></div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars">★★★★★</div>
+        <p>Das Restaurant Salz &amp; Licht allein ist die Reise wert. Wir saßen jeden Abend draußen, als die Sonne unterging, und probierten uns durch die Karte. Selten so frischen Fisch gegessen.</p>
+        <div class="testi-author"><div class="av">SR</div><div class="who"><b>Sofia Reuter</b><small>Aus Wien · Horizont-Villa</small></div></div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars">★★★★★</div>
+        <p>Wir reisen viel, aber MARÉ fühlt sich nicht an wie ein Hotel — eher wie das Haus eines Freundes, der zufällig den schönsten Platz am Meer besitzt. Wir kommen wieder.</p>
+        <div class="testi-author"><div class="av">JK</div><div class="who"><b>Jonas Keller</b><small>Aus Zürich · Leuchtturm-Suite</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAGE & ANREISE ============ -->
+<section class="sect locate" id="lage">
+  <div class="wrap locate-grid">
+    <div class="locate-map reveal">
+      <div class="px" data-depth="0.05" style="height:100%">
+        <img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?auto=format&fit=crop&w=1100&q=80" alt="Luftaufnahme einer geschützten Küstenbucht" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+      </div>
+      <div class="pin"><span class="pulse"></span><span class="dot"></span></div>
+    </div>
+    <div class="locate-info reveal reveal-d1">
+      <span class="eyebrow">Lage &amp; Anreise</span>
+      <h2>Am Ende einer<br><em>stillen Bucht</em></h2>
+      <p>MARÉ liegt zurückgezogen am Westufer der Musterinsel, dort wo die Küstenstraße in einen Pinienweg übergeht. Nah genug, um leicht anzureisen — weit genug, um die Welt hinter sich zu lassen.</p>
+      <ul class="locate-list">
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></span>
+          <div><b>Adresse (fiktiv)</b><span>Pinienweg 1, Beispielbucht, 10000 Musterinsel</span></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l4-9 4 5 4-7 8 11z"/><circle cx="18" cy="6" r="2"/></svg></span>
+          <div><b>Anreise per Flug</b><span>Vom Regionalflughafen ca. 45 Minuten Fahrt — Transfer auf Anfrage.</span></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4" stroke-linecap="round"/></svg></span>
+          <div><b>Mit der Fähre</b><span>Vom Festland zweimal täglich; ab Hafen weitere 20 Minuten.</span></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></span>
+          <div><b>Check-in / Check-out</b><span>Anreise ab 15:00 Uhr · Abreise bis 11:00 Uhr</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUCHUNG ============ -->
+<section class="sect book" id="buchung">
+  <div class="book-bg px" data-depth="0.04">
+    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1800&q=80" alt="Romantisch beleuchtete Resort-Terrasse am Abend" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+  </div>
+  <div class="wrap">
+    <div class="book-grid">
+      <div class="book-intro reveal">
+        <span class="eyebrow">Reservierung</span>
+        <h2>Ihr Aufenthalt<br>bei <em>MARÉ</em></h2>
+        <p>Senden Sie uns eine unverbindliche Anfrage. Unsere Gastgeber melden sich persönlich mit einem Vorschlag, der zu Ihnen passt.</p>
+        <div class="contact">
+          <a href="mailto:reservierung@mare.demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> reservierung@mare.demo</a>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg> (Beispiel)</span>
+          <a href="#lage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg> Pinienweg 1, Beispielbucht</a>
+        </div>
+      </div>
+      <div class="book-form reveal reveal-d1">
+        <form id="bookForm" novalidate>
+          <h3>Anfrage senden</h3>
+          <p class="fsub">Alle Felder sind unverbindlich — wir reservieren erst nach Ihrer Bestätigung.</p>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input type="text" id="f-name" name="name" placeholder="Ihr vollständiger Name" required>
+          </div>
+          <div class="field">
+            <label for="f-mail">E-Mail</label>
+            <input type="email" id="f-mail" name="email" placeholder="name@beispiel.de" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-in">Anreise</label>
+              <input type="date" id="f-in" name="anreise" required>
+            </div>
+            <div class="field">
+              <label for="f-out">Abreise</label>
+              <input type="date" id="f-out" name="abreise" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-guests">Gäste</label>
+              <select id="f-guests" name="gaeste">
+                <option>1 Gast</option>
+                <option selected>2 Gäste</option>
+                <option>3 Gäste</option>
+                <option>4 Gäste</option>
+                <option>5+ Gäste</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-suite">Suite</label>
+              <select id="f-suite" name="suite">
+                <option>Dünen-Suite</option>
+                <option selected>Azur-Suite</option>
+                <option>Horizont-Villa</option>
+                <option>Olivenhain-Suite</option>
+                <option>Lagunen-Suite</option>
+                <option>Leuchtturm-Suite</option>
+                <option>Noch unentschlossen</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Ihre Nachricht</label>
+            <textarea id="f-msg" name="nachricht" placeholder="Anlass, Wünsche, besondere Anlässe …"></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark" data-hover>Anfrage absenden <span class="arr">→</span></button>
+          <p class="form-note">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur Bearbeitung der Anfrage zu. Demo-Formular — es werden keine Daten übermittelt.</p>
+        </form>
+        <div class="form-ok" id="formOk">
+          <div class="ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="30" height="30"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Vielen Dank!</h3>
+          <p>Ihre Anfrage ist eingegangen. Da dies ein Demo ist, wurde nichts wirklich versendet — wir würden uns aber persönlich bei Ihnen melden.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" rx="24" fill="#2f7e8f"/>
+            <path d="M14 66c10 0 10-11 21-11s11 11 21 11 11-11 21-11 11 11 9 11" stroke="#f7f4ef" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="76" cy="30" r="10" fill="#e9c879"/>
+          </svg>
+          <span class="brand-name">MARÉ</span>
+        </div>
+        <p>Ein Boutique-Resort am Meer, in dem das Licht den Tag bestimmt. Ein fiktives Konzept zur Demonstration.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Entdecken</h4>
+        <a href="#suiten">Suiten &amp; Villen</a>
+        <a href="#kulinarik">Kulinarik</a>
+        <a href="#spa">Spa &amp; Wellness</a>
+        <a href="#erlebnisse">Erlebnisse</a>
+        <a href="#galerie">Galerie</a>
+      </div>
+      <div class="foot-col">
+        <h4>Kontakt</h4>
+        <a href="mailto:reservierung@mare.demo">reservierung@mare.demo</a>
+        <span>(Beispiel)</span>
+        <p>Pinienweg 1<br>Beispielbucht<br>10000 Musterinsel</p>
+      </div>
+      <div class="foot-col">
+        <h4>Service</h4>
+        <a href="#buchung">Anfrage senden</a>
+        <a href="#lage">Anreise</a>
+        <p>Check-in ab 15:00 Uhr</p>
+        <p>Check-out bis 11:00 Uhr</p>
+      </div>
+    </div>
+    <div class="foot-credit">
+      <div class="pc">
+        <svg viewBox="0 0 44 42" width="30" height="29" aria-hidden="true"><rect x="6" y="0" width="28" height="30" rx="5" fill="#D9B68C" opacity="0.1"/><rect x="6" y="0" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><text x="20" y="21.5" text-anchor="middle" fill="#E6CBA4" font-family="'DM Serif Display','Georgia',serif" font-size="21">P</text><rect x="0" y="6" width="28" height="30" rx="5" fill="none" stroke="#D9B68C" stroke-width="2"/><circle cx="34" cy="29" r="3.4" fill="#D6432A"/></svg>
+        <span>Pagecraft</span>
+      </div>
+      <p class="made">Konzipiert &amp; gestaltet von Pagecraft — <a href="https://page-craft.de" target="_blank" rel="noopener">page-craft.de</a></p>
+      <p class="copy">© <span id="yr"></span> Pagecraft. Alle Rechte vorbehalten.</p>
+      <a href="../portfolio.html" class="foot-back">← Alle Referenzen</a>
+      <p class="foot-disc">Hinweis: MARÉ ist ein fiktives Demo-/Konzeptprojekt von Pagecraft zu Referenzzwecken. Alle Namen, Angaben, Preise und Bilder sind frei erfunden bzw. Platzhalter.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Jahr ---------- */
+  var yr=document.getElementById('yr');
+  if(yr) yr.textContent=new Date().getFullYear();
+
+  /* ---------- Motion-Fähigkeit ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var richMotion = !reduce && window.matchMedia('(hover:hover)').matches && window.innerWidth>880;
+
+  /* ---------- Scroll-Progressbar ---------- */
+  var progress=document.getElementById('progress');
+  function updateProgress(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    progress.style.width=p+'%';
+  }
+
+  /* ---------- Nav scrolled ---------- */
+  var nav=document.getElementById('nav');
+  function updateNav(){
+    if(window.scrollY>40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+
+  /* ---------- Burger / Mobile ---------- */
+  var burger=document.getElementById('burger');
+  var mobileMenu=document.getElementById('mobileMenu');
+  function closeMenu(){
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+  burger.addEventListener('click',function(){
+    var open=burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    document.body.style.overflow=open?'hidden':'';
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',closeMenu);
+  });
+
+  /* ---------- IntersectionObserver Reveals ---------- */
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('reveal-in');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){io.observe(el);});
+  } else {
+    reveals.forEach(function(el){el.classList.add('reveal-in');});
+  }
+
+  /* ---------- Ken-Burns aktivieren bei Sichtbarkeit ---------- */
+  var kbs=document.querySelectorAll('.kb');
+  if(richMotion && 'IntersectionObserver' in window){
+    var kbio=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting) e.target.classList.add('kb-anim');
+        else e.target.classList.remove('kb-anim');
+      });
+    },{threshold:0.25});
+    kbs.forEach(function(el){kbio.observe(el);});
+  }
+
+  /* ---------- Hero Slideshow (CSS-Crossfade) ---------- */
+  var slides=document.querySelectorAll('.hero-slide');
+  var dots=document.querySelectorAll('#heroDots button');
+  var cur=0, heroTimer=null;
+  function showSlide(i){
+    slides.forEach(function(s,idx){s.classList.toggle('is-shown',idx===i);});
+    dots.forEach(function(d,idx){d.classList.toggle('active',idx===i);});
+    cur=i;
+  }
+  function nextSlide(){showSlide((cur+1)%slides.length);}
+  function startHero(){
+    if(reduce) return;
+    stopHero();
+    heroTimer=setInterval(nextSlide,5500);
+  }
+  function stopHero(){if(heroTimer){clearInterval(heroTimer);heroTimer=null;}}
+  dots.forEach(function(d){
+    d.addEventListener('click',function(){
+      showSlide(parseInt(d.getAttribute('data-dot'),10));
+      startHero();
+    });
+  });
+  startHero();
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden) stopHero(); else startHero();
+  });
+
+  /* ---------- Hero Intro-Animation ---------- */
+  function heroIntro(){
+    if(reduce) return;
+    var chs=document.querySelectorAll('#heroTitle .ch');
+    chs.forEach(function(ch,i){
+      ch.style.transition='opacity 1s var(--ease) '+(0.3+i*0.09)+'s, transform 1.1s var(--ease) '+(0.3+i*0.09)+'s';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        ch.style.opacity='1';ch.style.transform='none';
+      });});
+    });
+    [['#heroEye',0.15],['#heroSub',0.75],['#heroActions',0.95]].forEach(function(pair){
+      var el=document.querySelector(pair[0]); if(!el) return;
+      el.style.transition='opacity 1s var(--ease) '+pair[1]+'s, transform 1s var(--ease) '+pair[1]+'s';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        el.style.opacity='1';el.style.transform='none';
+      });});
+    });
+  }
+  heroIntro();
+
+  /* ---------- Parallax (lerp + translate3d) ---------- */
+  var pxEls=[];
+  document.querySelectorAll('.px').forEach(function(el){
+    pxEls.push({el:el,depth:parseFloat(el.getAttribute('data-depth'))||0.05,cur:0,tgt:0});
+  });
+  var vh=window.innerHeight;
+  function computeTargets(){
+    vh=window.innerHeight;
+    for(var i=0;i<pxEls.length;i++){
+      var o=pxEls[i];
+      var r=o.el.getBoundingClientRect();
+      o.tgt=(r.top+r.height/2 - vh/2)*-o.depth;
+    }
+  }
+  var rafActive=false;
+  function rafLoop(){
+    var moving=false;
+    for(var i=0;i<pxEls.length;i++){
+      var o=pxEls[i];
+      o.cur+=(o.tgt-o.cur)*0.08;
+      if(Math.abs(o.tgt-o.cur)>0.1) moving=true;
+      o.el.style.transform='translate3d(0,'+o.cur.toFixed(2)+'px,0)';
+    }
+    if(moving){requestAnimationFrame(rafLoop);}
+    else{rafActive=false;}
+  }
+  function kickRaf(){
+    if(!rafActive){rafActive=true;requestAnimationFrame(rafLoop);}
+  }
+
+  /* ---------- Scroll-Handler (passiv) ---------- */
+  var ticking=false;
+  function onScroll(){
+    if(!ticking){
+      requestAnimationFrame(function(){
+        updateProgress();
+        updateNav();
+        if(richMotion){computeTargets();kickRaf();}
+        ticking=false;
+      });
+      ticking=true;
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){
+    vh=window.innerHeight;
+    if(richMotion){computeTargets();kickRaf();}
+    updateProgress();
+  },{passive:true});
+
+  if(richMotion){computeTargets();kickRaf();}
+  updateProgress();
+  updateNav();
+
+  /* ---------- Custom Cursor ---------- */
+  if(richMotion){
+    var cursor=document.getElementById('cursor');
+    var dot=document.getElementById('cursor-dot');
+    document.body.classList.add('cursor-on');
+    cursor.style.display='block';dot.style.display='block';
+    var cx=0,cy=0,dx=0,dy=0,tx=0,ty=0;
+    window.addEventListener('mousemove',function(e){
+      tx=e.clientX;ty=e.clientY;
+      dot.style.transform='translate('+tx+'px,'+ty+'px) translate(-50%,-50%)';
+    },{passive:true});
+    (function cursorLoop(){
+      cx+=(tx-cx)*0.18;cy+=(ty-cy)*0.18;
+      cursor.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';
+      requestAnimationFrame(cursorLoop);
+    })();
+    document.querySelectorAll('a,button,[data-hover]').forEach(function(el){
+      el.addEventListener('mouseenter',function(){cursor.classList.add('grow');});
+      el.addEventListener('mouseleave',function(){cursor.classList.remove('grow');});
+    });
+  }
+
+  /* ---------- Smooth Anchor (nativ via CSS, hier nur Menü schließen) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id.length>1){
+        var t=document.querySelector(id);
+        if(t){
+          e.preventDefault();
+          var y=t.getBoundingClientRect().top+window.scrollY-(nav.classList.contains('scrolled')?60:80);
+          window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+        }
+      }
+    });
+  });
+
+  /* ---------- Buchungsformular ---------- */
+  var form=document.getElementById('bookForm');
+  var ok=document.getElementById('formOk');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=form.querySelector('#f-name');
+      var mail=form.querySelector('#f-mail');
+      var valid=true;
+      [name,mail].forEach(function(f){
+        if(!f.value.trim()){f.style.borderColor='#d6453b';valid=false;}
+        else{f.style.borderColor='';}
+      });
+      if(mail.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value)){
+        mail.style.borderColor='#d6453b';valid=false;
+      }
+      if(!valid) return;
+      form.style.display='none';
+      ok.classList.add('show');
+    });
+  }
+
+})();
+</script>
+</body>
+</html>

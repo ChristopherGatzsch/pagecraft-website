@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Pagecraft Website-Mockup">
+  <rect width="800" height="500" fill="#FAFAF8"/>
+
+  <!-- Top-Nav-Streifen -->
+  <rect x="0" y="0" width="800" height="56" fill="#1A1A22"/>
+  <rect x="32" y="22" width="90" height="12" rx="2" fill="#DCBC8E"/>
+  <g fill="#FAFAFA" opacity="0.7">
+    <rect x="500" y="24" width="36" height="8" rx="1"/>
+    <rect x="552" y="24" width="36" height="8" rx="1"/>
+    <rect x="604" y="24" width="36" height="8" rx="1"/>
+    <rect x="656" y="24" width="36" height="8" rx="1"/>
+  </g>
+  <rect x="708" y="16" width="60" height="24" rx="2" fill="#DCBC8E"/>
+
+  <!-- Hero-Bereich -->
+  <text x="32" y="120" font-family="Inter, sans-serif" font-size="11" fill="#7A7A88" letter-spacing="2">WEBSEITEN, DIE WIRKEN</text>
+  <text x="32" y="172" font-family="Inter, sans-serif" font-size="38" fill="#1A1A22" font-weight="700">Schnell live.</text>
+  <text x="32" y="216" font-family="Times New Roman, serif" font-style="italic" font-size="38" fill="#1A1A22">Günstiger.</text>
+  <text x="32" y="252" font-family="Inter, sans-serif" font-size="13" fill="#7A7A88">Moderne, mobil-optimierte Webseiten — schneller &amp; günstiger als andere Agenturen.</text>
+
+  <rect x="32" y="280" width="140" height="38" fill="#DCBC8E"/>
+  <text x="48" y="304" font-family="Inter, sans-serif" font-size="12" fill="#1A1A22" font-weight="600">Anfrage starten →</text>
+  <rect x="184" y="280" width="120" height="38" fill="none" stroke="#1A1A22" stroke-width="1"/>
+  <text x="200" y="304" font-family="Inter, sans-serif" font-size="12" fill="#1A1A22">Pakete ansehen</text>
+
+  <!-- Stat-Strip (KEINE Geldbetraege) -->
+  <line x1="32" y1="370" x2="768" y2="370" stroke="#E5E5E0"/>
+  <line x1="32" y1="450" x2="768" y2="450" stroke="#E5E5E0"/>
+  <g font-family="Times New Roman, serif" font-style="italic" font-size="28" fill="#1A1A22">
+    <text x="60" y="412">3–10</text>
+    <text x="240" y="412">günstiger</text>
+    <text x="430" y="412">modern</text>
+    <text x="630" y="412">Add-ons</text>
+  </g>
+  <g font-family="Inter, sans-serif" font-size="9" fill="#7A7A88" letter-spacing="1.4">
+    <text x="60" y="432">WERKTAGE STATT MONATE</text>
+    <text x="240" y="432">ALS ANDERE AGENTUREN</text>
+    <text x="430" y="432">NEUESTE TECHNIK</text>
+    <text x="630" y="432">FAIR &amp; GÜNSTIG</text>
+  </g>
+
+  <!-- Mock-Mockup rechts -->
+  <rect x="540" y="80" width="220" height="160" fill="#1A1A22" rx="4"/>
+  <rect x="552" y="92" width="40" height="6" rx="1" fill="#DCBC8E"/>
+  <rect x="552" y="108" width="80" height="4" rx="1" fill="#FAFAFA" opacity="0.6"/>
+  <rect x="552" y="120" width="120" height="3" rx="1" fill="#FAFAFA" opacity="0.3"/>
+  <rect x="552" y="130" width="100" height="3" rx="1" fill="#FAFAFA" opacity="0.3"/>
+  <rect x="552" y="150" width="60" height="20" rx="2" fill="#DCBC8E"/>
+  <rect x="552" y="184" width="196" height="44" rx="2" fill="none" stroke="#DCBC8E" stroke-width="1" opacity="0.5"/>
+</svg>

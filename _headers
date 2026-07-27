@@ -1,0 +1,20 @@
+# Netlify-Header. Reproduziert die exakten Sicherheits-Header der Live-Seite
+# page-craft.de (per HTTP gemessen am 2026-06-28) und lockert sie GEZIELT nur
+# fuer /portfolio-demos/*, damit die eingebetteten Demo-Seiten (Inline-Skripte,
+# Google Fonts, same-origin-Framing in der Lightbox) funktionieren.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; font-src 'self' data: https://fonts.bunny.net; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), interest-cohort=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+
+# Nur die Demo-Seiten: Inline-Skripte + Google Fonts erlauben, same-origin-Framing zulassen.
+/portfolio-demos/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net; font-src 'self' data: https://fonts.gstatic.com https://fonts.bunny.net; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff

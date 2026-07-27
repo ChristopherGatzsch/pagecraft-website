@@ -1,0 +1,186 @@
+/* ===========================================================================
+   Pagecraft — Custom-Paket-Konfigurator (Pakete-Seite)
+   Eigenständig, nutzt nur bestehende Design-Tokens aus styles.css.
+   =========================================================================== */
+
+/* Voll-breite „04 · Custom"-Karte unter dem 3er-Raster */
+.custom-teaser{
+  margin-top:20px;background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px 28px;display:flex;align-items:center;
+  gap:24px;flex-wrap:wrap;justify-content:space-between;
+}
+.custom-teaser > *{position:relative;z-index:1}
+.custom-teaser .ct-main{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.custom-teaser .ct-tier{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-tertiary)}
+.custom-teaser .ct-name{font-size:26px;font-weight:600;letter-spacing:-0.02em;color:var(--text-primary);line-height:1.1}
+.custom-teaser .ct-desc{color:var(--text-secondary);font-size:15.5px}
+.custom-teaser .ct-price{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:140px}
+.custom-teaser .ct-price .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-tertiary)}
+.custom-teaser .ct-price .num{font-size:22px;font-weight:600;color:var(--text-secondary)}
+.custom-teaser .ct-cta{flex:0 0 auto}
+@media(max-width:640px){
+  .custom-teaser{flex-direction:column;align-items:flex-start;gap:18px}
+  .custom-teaser .ct-price{align-items:flex-start}
+  .custom-teaser .ct-cta,.custom-teaser .ct-cta .btn{width:100%;text-align:center;justify-content:center}
+}
+
+/* Konfigurator-Layout */
+.cc-wrap{display:grid;grid-template-columns:1fr;gap:22px;margin-top:40px}
+/* Custom-Modal (öffnet über die Custom-Karte, wie die anderen Pakete) */
+.cc-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:24px}
+.cc-modal.open{display:flex}
+.cc-modal-backdrop{position:absolute;inset:0;background:rgba(11,15,26,.55);backdrop-filter:blur(3px)}
+.cc-modal-panel{position:relative;margin:auto;width:100%;max-width:1120px;max-height:calc(100vh - 48px);overflow:auto;background:var(--bg-primary);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:36px}
+.cc-modal-x{position:absolute;top:12px;right:16px;z-index:2;background:transparent;border:none;font-size:30px;line-height:1;color:var(--text-tertiary);cursor:pointer;padding:4px 8px}
+.cc-modal-x:hover{color:var(--text-primary)}
+.cc-modal-head{max-width:720px}
+.cc-modal-head h2{font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-0.02em;color:var(--text-primary);margin:8px 0}
+.cc-modal-head .accent{color:var(--accent)}
+.cc-modal-head p{color:var(--text-secondary);font-size:15.5px;line-height:1.6}
+.cc-modal .cc-wrap{margin-top:24px}
+.cc-modal .cc-summary{position:static}
+@media(max-width:640px){.cc-modal{padding:0}.cc-modal-panel{border-radius:0;max-height:100vh;padding:22px 16px}.cc-modal-x{top:8px;right:10px}}
+@media(min-width:980px){.cc-wrap{grid-template-columns:1.55fr 1fr;align-items:start}}
+
+.cc-config{display:flex;flex-direction:column;gap:18px;min-width:0}
+.cc-group{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:22px 24px;
+}
+.cc-group > .cc-gtitle{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px;
+}
+.cc-group .cc-gtitle h4{font-size:16px;font-weight:600;color:var(--text-primary);letter-spacing:-0.01em;margin:0}
+.cc-group .cc-gtitle .cc-gnote{font-size:12.5px;color:var(--text-tertiary)}
+.cc-group > .cc-gsub{font-size:13.5px;color:var(--text-tertiary);margin:2px 0 14px}
+
+/* Basis-Zeile (immer enthalten) */
+.cc-base{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.cc-base .cc-base-txt{color:var(--text-secondary);font-size:14px;max-width:70%}
+.cc-base .cc-incl{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent-deep);white-space:nowrap;font-weight:500}
+
+/* Auswahl-Optionen (Radio/Checkbox) */
+.cc-opt{
+  display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--border);
+  border-radius:var(--radius);cursor:pointer;transition:border-color .15s,background .15s;background:var(--bg-secondary);
+}
+.cc-opt + .cc-opt{margin-top:10px}
+.cc-opt:hover{border-color:var(--border-strong)}
+.cc-opt.is-on{border-color:var(--brand);background:var(--brand-soft)}
+.cc-opt input{margin-top:3px;width:17px;height:17px;accent-color:var(--brand);flex:0 0 auto}
+.cc-opt .cc-obody{flex:1;min-width:0}
+.cc-opt .cc-ohead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cc-opt .cc-oname{font-size:14.5px;font-weight:500;color:var(--text-primary)}
+.cc-opt .cc-oprice{font-family:'DM Mono',monospace;font-size:13px;color:var(--brand);white-space:nowrap;font-weight:500}
+.cc-opt .cc-oprice.free{color:var(--text-tertiary)}
+.cc-opt .cc-odesc{font-size:12.5px;color:var(--text-tertiary);margin-top:2px}
+
+/* Stepper (Mengen) */
+.cc-stepper-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.cc-stepper-row .cc-sr-txt{display:flex;flex-direction:column;gap:2px}
+.cc-stepper-row .cc-sr-name{font-size:14.5px;font-weight:500;color:var(--text-primary)}
+.cc-stepper-row .cc-sr-note{font-size:12.5px;color:var(--text-tertiary)}
+.cc-stepper{display:flex;align-items:center;gap:0;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;background:var(--bg-secondary)}
+.cc-stepper button{
+  width:38px;height:38px;border:none;background:transparent;color:var(--text-primary);font-size:20px;
+  cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .12s;
+}
+.cc-stepper button:hover:not(:disabled){background:var(--bg-card-hover)}
+.cc-stepper button:disabled{color:var(--text-quad);cursor:not-allowed}
+.cc-stepper .cc-val{min-width:36px;text-align:center;font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--text-primary)}
+
+/* Freitext */
+.cc-note-field label{display:block;font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:8px}
+.cc-note-field textarea{
+  width:100%;min-height:92px;padding:12px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);
+  background:var(--bg-secondary);color:var(--text-primary);font:inherit;font-size:14.5px;resize:vertical;
+}
+.cc-note-field textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+
+/* Zusammenfassung / Schätzung (sticky rechts) */
+.cc-summary{
+  background:var(--bg-card);border:1.5px solid var(--border-strong);border-radius:var(--radius-lg);
+  padding:24px;position:relative;
+}
+@media(min-width:980px){.cc-summary{position:sticky;top:96px}}
+.cc-summary h4{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-tertiary);font-weight:600;margin:0 0 14px}
+.cc-sumlist{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;max-height:230px;overflow:auto}
+.cc-sumlist .cc-si{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.cc-sumlist .cc-si .cc-si-l{color:var(--text-secondary)}
+.cc-sumlist .cc-si .cc-si-v{color:var(--text-primary);font-family:'DM Mono',monospace;white-space:nowrap}
+.cc-sumlist .cc-si.muted .cc-si-l,.cc-sumlist .cc-si.muted .cc-si-v{color:var(--text-tertiary)}
+
+.cc-total{border-top:1px solid var(--border);padding-top:16px;margin-top:4px}
+.cc-total .cc-t-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-tertiary)}
+.cc-total .cc-t-num{font-size:32px;font-weight:700;letter-spacing:-0.02em;color:var(--text-primary);line-height:1.15;margin-top:2px}
+.cc-total .cc-t-mo{font-size:14px;color:var(--brand);font-weight:500;margin-top:2px}
+.cc-total .cc-t-hint{font-size:12px;color:var(--text-tertiary);margin-top:10px;line-height:1.5}
+.cc-nudge{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--text-secondary);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--radius);padding:10px 12px}
+.cc-nudge strong{color:var(--accent-deep);font-weight:600}
+
+.cc-contact{margin-top:18px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--border);padding-top:18px}
+.cc-contact .cc-in{display:flex;flex-direction:column;gap:5px}
+.cc-contact label{font-size:12.5px;font-weight:500;color:var(--text-primary)}
+.cc-contact input[type=text],.cc-contact input[type=email]{
+  width:100%;padding:11px 13px;border:1px solid var(--border-strong);border-radius:var(--radius);
+  background:var(--bg-secondary);color:var(--text-primary);font:inherit;font-size:14.5px;
+}
+.cc-contact input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.cc-contact input.invalid{border-color:#D6432A;box-shadow:0 0 0 3px rgba(214,67,42,.14)}
+.cc-consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--text-secondary);line-height:1.5;cursor:pointer}
+.cc-consent input{margin-top:2px;width:16px;height:16px;accent-color:var(--brand);flex:0 0 auto}
+.cc-consent a{color:var(--brand)}
+.cc-send{width:100%;justify-content:center;margin-top:2px}
+.cc-status{font-size:13px;margin-top:4px;display:none}
+.cc-status.err{display:block;color:#C0341C}
+.cc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Bestätigung nach Absenden */
+.cc-done{text-align:center;padding:14px 4px}
+.cc-done .cc-check{width:52px;height:52px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:26px}
+.cc-done h4{font-size:19px;color:var(--text-primary);text-transform:none;letter-spacing:-0.01em;margin-bottom:8px}
+.cc-done p{font-size:14px;color:var(--text-secondary);line-height:1.6}
+.cc-done .cc-ordernum{font-family:'DM Mono',monospace;font-size:13px;color:var(--text-primary);background:var(--bg-tertiary);
+  border-radius:var(--radius);padding:8px 12px;display:inline-block;margin-top:12px}
+
+@media (prefers-reduced-motion: reduce){
+  .cc-opt,.cc-stepper button{transition:none}
+}
+
+
+/* ===================================================================
+   MOBIL-FIXES  ·  21.07.2026  (Paket-Konfigurator)
+   pc-custom.css laedt NACH styles.css, deshalb stehen die
+   Konfigurator-Korrekturen hier. Rueckrollbar: Block loeschen.
+   =================================================================== */
+
+/* iOS zoomt in Felder unter 16px hinein und kommt nicht mehr heraus.
+   Gemessen: Freitext und Kontaktfelder 14,5px.                      */
+.cc-note-field textarea,
+.cc-contact input[type=text],.cc-contact input[type=email]{font-size:16px}
+
+@media (pointer:coarse),(max-width:1024px){
+  /* Auswahl- und Zustimmungskaestchen: sichtbar groesser.
+     Die Zeile .cc-opt ist ein <label> mit 13px Innenabstand, die
+     Trefferflaeche ist damit ohnehin > 44px hoch.                   */
+  .cc-opt input{width:22px;height:22px;margin-top:1px}
+  .cc-consent input{width:22px;height:22px;margin-top:0}
+  .cc-consent{gap:12px;align-items:center}
+  /* Plus/Minus der Mengenwahl: 38 -> 44px (Apple HIG)              */
+  .cc-stepper button{width:44px;height:44px}
+  .cc-modal-x{width:44px;height:44px;display:grid;place-items:center;top:6px;right:8px}
+}
+
+/* Modal-Hoehe: 100vh ist auf iOS die Hoehe OHNE Adressleiste - das
+   Modal ragt darunter und der letzte Knopf wird unerreichbar.
+   svh = kleine Viewporthoehe, also die real sichtbare. Die vh-Zeile
+   bleibt als Fallback fuer alte Browser davor stehen.
+   Das Vollbild-Modal (<=640px) bleibt Vollbild, nur korrekt hoch.   */
+.cc-modal-panel{max-height:calc(100svh - 48px)}
+@media(max-width:640px){
+  .cc-modal-panel{
+    max-height:100svh;
+    padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  }
+}
